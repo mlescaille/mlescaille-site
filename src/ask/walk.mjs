@@ -373,7 +373,19 @@ function paragraphsFor(route, steps, cards, rows) {
   if (route.template === 'tools') {
     return rows.map(row => `${row.tool}, used in ${row.projects} project${row.projects === '1' ? '' : 's'}: ${row.usedIn}.`);
   }
-  return steps.map(step => step.impact).filter(Boolean);
+  return paragraphsByTarget(steps);
+}
+
+function paragraphsByTarget(steps) {
+  const seen = new Set();
+  const paragraphs = [];
+  for (const step of steps) {
+    const key = (step.to || step.from || '').toLowerCase();
+    if (!step.impact || seen.has(key)) continue;
+    seen.add(key);
+    paragraphs.push(step.impact);
+  }
+  return paragraphs;
 }
 
 function gapNote(route, steps, gapRows, rows) {

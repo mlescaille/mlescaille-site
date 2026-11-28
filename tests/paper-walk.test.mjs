@@ -67,6 +67,13 @@ test('leadership cites the public platform name and the confirmed edges', async 
   assert.equal(venus.length, 1);
   assert.equal(venus[0].confidence, '');
   assert.equal(answer.cards.some(card => /atOrganization|heldRole|documentedIn|ledTo|contributedTo/.test((card.relations || []).join(' '))), false);
+  const seen = new Set();
+  for (const step of answer.steps) {
+    if (!step.impact || !answer.paragraphs.includes(step.impact)) continue;
+    assert.equal(seen.has(step.to), false, step.to);
+    seen.add(step.to);
+  }
+  assert.equal(answer.paragraphs.filter(text => /platform service/i.test(text)).length, 1);
 });
 
 test('roles keep the dated jobs and call out missing dates', async () => {

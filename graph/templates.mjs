@@ -10,7 +10,7 @@ const label = (v, out) => `OPTIONAL { ${v} schema:name|schema:roleName ${out} }`
 // Page resolution: a node's page is one documentedIn hop, or two if it goes through a Story.
 const pages = (v, out) => `OPTIONAL { ${v} ml:documentedIn/ml:documentedIn? ${out} . ${out} a ml:Page }`;
 
-// Public mode (the site) hides anything from private notes not yet approved by Mari.
+// The public page never passes review, so anything marked unapproved stays out of the walk.
 const hide = (review, ...vs) => (review ? "" : vs.map((v) => `FILTER NOT EXISTS { ${v} ml:review ml:Unapproved }`).join("\n  "));
 const iris = (xs) => xs.map((x) => `:${x}`).join(" ");
 

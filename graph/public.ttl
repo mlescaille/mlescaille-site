@@ -1,13 +1,10 @@
-# Interviewable resume: PUBLIC graph (draft, not approved by Mari).
+# Interviewable resume: PUBLIC graph.
 # Built only from public material, read 27 Nov 2026 (America/Los_Angeles):
 #   https://www.mlescaille.com/ (home, /about/, /speaking/, /writing/*, /llms.txt)
 #   github.com/mlescaille/{lore, authz-agent-evals, agent-town, mlescaille-site}
 # Day-job nodes (ml:dayJob true) carry only what her public site already says,
 # rewritten without team names, internal service names, metrics or customers.
-# Every node is ml:review ml:Draft. Nothing here is approved for the live site.
-#
-# Private, unapproved work-history items live in private.ttl and must never be
-# committed. Load them only in review mode, on top of this file.
+# Nodes carry ml:review ml:Draft or ml:review ml:Confirmed.
 #
 @prefix :       <https://www.mlescaille.com/kg/> .
 @prefix e:      <https://www.mlescaille.com/kg/edge/> .

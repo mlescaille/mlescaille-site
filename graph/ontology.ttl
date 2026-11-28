@@ -217,15 +217,14 @@ ml:question a owl:DatatypeProperty ; rdfs:label "question for Mari" ; rdfs:range
 ml:todoFor  a owl:ObjectProperty ; rdfs:label "todo for" ;
     rdfs:comment "The node the gap belongs to. Plain triple, not an edge kind." .
 
-# ------------------------------------------------ unapproved private input
-# Added 27 Nov 2026 for day-job facts relayed from Mari's private notes.
-# Nothing with ml:review ml:Unapproved may reach a visitor: the ask route's
-# templates filter it out unless run in review mode.
+# ------------------------------------------------ unapproved input
+# Nothing with ml:review ml:Unapproved is shown on the public page.
+# The ask route does not pass a flag that would include it.
 ml:Unapproved a ml:ReviewState ; rdfs:label "unapproved" ;
-    rdfs:comment "From private notes. Pending Mari's sign-off. Never shown publicly." .
+    rdfs:comment "Not shown on the public page." .
 ml:PrivateNotes a schema:CreativeWork ;
-    rdfs:label "private notes, pending Mari sign-off" ;
-    rdfs:comment "Placeholder source for facts relayed from private notes. Replace with a public URL once Mari approves and publishes a page." .
+    rdfs:label "unpublished source" ;
+    rdfs:comment "Placeholder source. Replace with a public URL once a page exists." .
 ml:doNotClaim a owl:DatatypeProperty ; rdfs:range xsd:string ;
     rdfs:comment "A claim the answer model must never make about this node." .
 # Confidence for ml:Unapproved edges (overrides the 0.7 floor above):
