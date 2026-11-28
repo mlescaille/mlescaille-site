@@ -25,6 +25,47 @@ async function stepReview(edgeIri, objectName, roleName) {
   };
 }
 
+const KIND_LABEL = {
+  heldRole: 'role',
+  atOrganization: 'worked at',
+  led: 'led',
+  envisioned: 'envisioned',
+  owned: 'owned',
+  contributedTo: 'contributed to',
+  ledTo: 'led to',
+  unblocked: 'unblocked',
+  documentedIn: 'wrote about',
+  builtWith: 'built with',
+  hasRepo: 'repository',
+  held: 'role',
+};
+
+export function humanKind(kind) {
+  if (!kind) return '';
+  return KIND_LABEL[kind] || kind.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+}
+
+function shownConfidence(value) {
+  if (value == null || value === '') return '';
+  const number = Number(value);
+  if (!Number.isFinite(number) || number === 1) return '';
+  return String(value);
+}
+
+function splitTitledRole(name) {
+  const match = /^(Co-founder|Founder and host|Volunteer interviewer),\s+(.+)$/.exec(name || '');
+  if (!match) return null;
+  return { relation: match[1].toLowerCase(), entity: match[2] };
+}
+
+function dateNum(value) {
+  if (!value) return null;
+  const [year, month] = String(value).split('-');
+  const y = Number(year);
+  if (!Number.isFinite(y)) return null;
+  return y * 100 + (month ? Number(month) : 0);
+}
+
 function fileSlug(url) {
   const path = pagePath(url);
   const parts = path.split('/').filter(Boolean);
@@ -51,7 +92,8 @@ export async function answerQuestion(question) {
   const { rows, ms } = await runTemplate(route.template, route.slots);
   const gapRows = route.gaps ? (await runTemplate('gaps', { skills: route.gaps })).rows : [];
   const steps = await stepsFor(route, rows);
-  const paragraphs = paragraphsFor(route, steps, rows);
+  const cards = cardsFor(route, steps);
+  const paragraphs = paragraphsFor(route, steps, cards, rows);
   const gap = gapNote(route, steps, gapRows, rows);
   return {
     question,
@@ -61,6 +103,7 @@ export async function answerQuestion(question) {
     year: route.year ?? null,
     ms,
     steps,
+    cards,
     paragraphs,
     gap,
     files: await filePanel(steps),
@@ -104,7 +147,7 @@ async function stepsFor(route, rows) {
   if (route.template === 'roles') {
     const title = await currentTitle();
     const reviews = await Promise.all(rows.map(row => stepReview('', row.org, row.role)));
-    return rows.map((row, index) => {
+    const built = rows.map((row, index) => {
       const review = reviews[index];
       const open = Boolean(row.start) && !row.end;
       const current = open && row.role === title;
@@ -128,6 +171,17 @@ async function stepsFor(route, rows) {
         current,
       };
     });
+    built.sort((a, b) => {
+      const rank = step => {
+        if (!step.start && !step.end) return [-1, 0];
+        if (step.current) return [1_000_000, dateNum(step.start) || 0];
+        return [dateNum(step.end) ?? dateNum(step.start) ?? 0, dateNum(step.start) || 0];
+      };
+      const [a0, a1] = rank(a);
+      const [b0, b1] = rank(b);
+      return b0 - a0 || b1 - a1;
+    });
+    return built.map((step, index) => ({ ...step, n: index + 1 }));
   }
 
   const edgeIris = rows.map(row => row.edge).filter(Boolean);
@@ -161,35 +215,160 @@ async function stepsFor(route, rows) {
   });
 }
 
-function paragraphsFor(route, steps, rows) {
+function badgeFor(steps) {
+  return steps.some(step => step.confirmed) ? 'confirmed' : 'draft';
+}
+
+function roleProse(step) {
+  if (/consulting firm/i.test(step.from) && /consulting firm/i.test(step.to || '')) {
+    return 'Co-founder of a software consulting firm in Cuba (dates not written up yet).';
+  }
+  const titled = splitTitledRole(step.from);
+  const when = roleWhen(step);
+  if (titled) {
+    return when ? `${titled.relation.charAt(0).toUpperCase()}${titled.relation.slice(1)}, ${titled.entity}, ${when}.` : `${titled.relation}, ${titled.entity}.`;
+  }
+  const place = step.to ? ` at ${step.to}` : '';
+  if (step.gap) return `${step.from}${place}. Dates not written up yet.`;
+  if (step.current) return `${step.from}${place}, since ${step.start}. Current title.`;
+  if (step.start && !step.end) return `${step.from}${place}, from ${step.start}. End date not written up yet.`;
+  if (step.start && step.end) return `${step.from}${place}, ${step.start} – ${step.end}.`;
+  return `${step.from}${place}.`;
+}
+
+function roleWhen(step) {
+  if (step.gap || (!step.start && !step.end)) return 'dates not written up yet';
+  if (step.current) return `since ${step.start}`;
+  if (step.start && !step.end) return `from ${step.start}, end not written up yet`;
+  if (step.start && step.end) return `${step.start} – ${step.end}`;
+  return '';
+}
+
+function roleCard(step) {
+  const titled = splitTitledRole(step.from);
+  const title = titled ? titled.entity : step.from;
+  const relation = titled ? titled.relation : 'role';
+  const orgRepeatsEntity = titled && step.to && step.to.toLowerCase().includes(titled.entity.toLowerCase().slice(0, 16));
+  const detail = titled ? '' : (step.to || '');
+  const when = roleWhen(step);
+  return {
+    n: step.n,
+    title,
+    relations: [relation],
+    badge: step.confirmed ? 'confirmed' : 'draft',
+    detail: orgRepeatsEntity ? '' : detail,
+    when,
+    confidence: shownConfidence(step.conf),
+    pages: step.pages,
+    sources: step.sources,
+    gap: step.gap,
+    prose: roleProse(step),
+  };
+}
+
+function yearCards(steps) {
+  const groups = new Map();
+  const order = [];
+  for (const step of steps.filter(item => item.status === 'in')) {
+    const key = step.kind === 'heldRole' ? step.to : step.kind === 'atOrganization' ? step.from : `${step.from}|${step.to}`;
+    if (!groups.has(key)) {
+      groups.set(key, []);
+      order.push(key);
+    }
+    groups.get(key).push(step);
+  }
+  return order.map((key, index) => {
+    const group = groups.get(key);
+    const org = group.find(step => step.kind === 'atOrganization');
+    const held = group.find(step => step.kind === 'heldRole');
+    const sample = org || held || group[0];
+    const roleName = held ? held.to : (org ? org.from : (sample.to || sample.from));
+    const orgName = org ? org.to : '';
+    const orgAdds = orgName && !roleName.toLowerCase().includes(orgName.toLowerCase().slice(0, 18));
+    const when = sample.end ? `${sample.start} – ${sample.end}` : (sample.start ? `from ${sample.start}, end not written up yet` : '');
+    const relations = [];
+    if (held) relations.push('role');
+    if (org) relations.push('worked at');
+    for (const step of group) {
+      const label = humanKind(step.kind);
+      if (label && !relations.includes(label)) relations.push(label);
+    }
+    const prose = orgAdds
+      ? `${roleName} at ${orgName}${when ? `, ${when}` : ''}.`
+      : `${roleName}${when ? `, ${when}` : ''}.`;
+    return {
+      n: index + 1,
+      title: roleName,
+      relations,
+      badge: badgeFor(group),
+      detail: orgAdds ? orgName : '',
+      when,
+      confidence: '',
+      pages: [],
+      sources: [],
+      gap: false,
+      prose,
+    };
+  });
+}
+
+function evidenceCards(steps) {
+  const groups = new Map();
+  const order = [];
+  for (const step of steps) {
+    const key = (step.to || step.from || step.edge || String(step.n)).toLowerCase();
+    if (!groups.has(key)) {
+      groups.set(key, []);
+      order.push(key);
+    }
+    groups.get(key).push(step);
+  }
+  return order.map((key, index) => {
+    const group = groups.get(key);
+    const relations = [];
+    const pages = [];
+    const sources = [];
+    const froms = [];
+    for (const step of group) {
+      const label = humanKind(step.kind);
+      if (label && !relations.includes(label)) relations.push(label);
+      for (const page of step.pages) if (!pages.includes(page)) pages.push(page);
+      for (const source of step.sources) if (!sources.includes(source)) sources.push(source);
+      if (step.from && !froms.includes(step.from)) froms.push(step.from);
+    }
+    const shortFroms = froms.filter(name => name.length <= 40);
+    const confidences = group.map(step => shownConfidence(step.conf)).filter(Boolean);
+    return {
+      n: index + 1,
+      title: group[0].to || group[0].from,
+      relations,
+      badge: badgeFor(group),
+      detail: shortFroms.join(' · '),
+      when: '',
+      confidence: confidences[0] || '',
+      pages,
+      sources,
+      gap: group.every(step => step.gap),
+    };
+  });
+}
+
+function cardsFor(route, steps) {
+  if (route.template === 'roles') return steps.map(roleCard);
+  if (route.template === 'in_year') return yearCards(steps);
+  if (route.template === 'skill_evidence' || route.template === 'neighbors' || route.template === 'causes' || route.template === 'drove') {
+    return evidenceCards(steps);
+  }
+  return evidenceCards(steps);
+}
+
+function paragraphsFor(route, steps, cards, rows) {
   if (route.template === 'roles') {
-    return steps.map(step => {
-      const place = step.to ? ` at ${step.to}` : '';
-      if (step.gap) return `${step.from}${place}. Dates not written up yet.`;
-      if (step.current) return `${step.from}${place}, since ${step.start}. Current title.`;
-      if (step.start && !step.end) return `${step.from}${place}, from ${step.start}. End date not written up yet.`;
-      if (step.start && step.end) return `${step.from}${place}, ${step.start} – ${step.end}.`;
-      return `${step.from}${place}.`;
-    });
+    return cards.map(card => card.prose);
   }
   if (route.template === 'in_year') {
-    const inside = steps.filter(step => step.status === 'in');
-    const lines = inside.map(step => {
-      const verb = ({
-        heldRole: 'held',
-        atOrganization: 'at',
-        led: 'led',
-        envisioned: 'envisioned',
-        owned: 'owned',
-        contributedTo: 'contributed to',
-      })[step.kind] || step.kind;
-      const range = step.end ? `${step.start} – ${step.end}` : `from ${step.start}, end not written up yet`;
-      if (verb === 'at') return `${step.from} at ${step.to} (${range}).`;
-      if (verb === 'held') return `${step.from} held ${step.to} (${range}).`;
-      return `${step.from} ${verb} ${step.to} (${range}).`;
-    });
-    if (!lines.length) lines.push(`Nothing dated falls in ${route.year}.`);
-    return lines;
+    if (!cards.length) return [`Nothing dated falls in ${route.year}.`];
+    return cards.map(card => card.prose);
   }
   if (route.template === 'tools') {
     return rows.map(row => `${row.tool}, used in ${row.projects} project${row.projects === '1' ? '' : 's'}: ${row.usedIn}.`);
@@ -202,10 +381,10 @@ function gapNote(route, steps, gapRows, rows) {
     const unknown = rows.filter(row => row.status === 'dates unknown').length;
     const inside = rows.filter(row => row.status === 'in').length;
     if (!inside) {
-      return `Not written up yet for ${route.year}. ${unknown} edge${unknown === 1 ? '' : 's'} have no dates, so none of them are placed in that year.`;
+      return `Not written up yet for ${route.year}. ${unknown} dates not written up.`;
     }
     if (unknown) {
-      return `${unknown} other edge${unknown === 1 ? '' : 's'} have no dates, so they are not placed in ${route.year}.`;
+      return `${unknown} dates not written up.`;
     }
     return '';
   }

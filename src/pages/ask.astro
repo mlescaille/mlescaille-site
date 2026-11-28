@@ -52,7 +52,7 @@ import { STARTERS } from '../ask/questions.mjs';
   .slip.confirmed{box-shadow:2px 2px 0 var(--ink)}
   .slip.draft{border-style:dashed;border-color:var(--lav,var(--purple-strong))}
   .slip .n{font:10px "Silkscreen",monospace;color:var(--pink)}
-  .slip .kind{font-size:10px;letter-spacing:.04em;color:var(--lav,var(--purple-strong));text-transform:uppercase}
+  .slip .kind{font-size:11px;letter-spacing:.01em;color:var(--purple)}
   .slip .who{font-weight:700;font-size:12px;margin-top:2px}
   .slip .meta{color:var(--muted);font-size:11px;margin-top:3px}
   .badge{display:inline-block;border:1px solid var(--pink);color:var(--pink);font-size:9px;letter-spacing:.06em;padding:0 4px;margin-left:4px;text-transform:uppercase}
@@ -214,14 +214,9 @@ import { STARTERS } from '../ask/questions.mjs';
     head.append(el('span', null, `${counts.edges || 0} edges · ${counts.pages || 0} pages · ${body.ms || 0} ms`));
     card.append(head);
     const slips = el('div', 'slips');
-    const visible = (body.steps || []).filter(step => !step.gap).slice(0, 12);
-    const folded = (body.steps || []).filter(step => step.gap);
-    visible.forEach(step => slips.append(slip(step)));
-    folded.slice(0, 4).forEach(step => slips.append(slip(step)));
+    const cards = body.cards || (body.steps || []).filter(step => step.status !== 'dates unknown');
+    cards.forEach(card => slips.append(slip(card)));
     card.append(slips);
-    if (folded.length > 4) {
-      card.append(el('p', 'more', `+ ${folded.length - 4} more with dates not written up`));
-    }
     thread.append(card);
     const answer = el('div', 'ans');
     (body.paragraphs || []).forEach(text => {
@@ -249,21 +244,23 @@ import { STARTERS } from '../ask/questions.mjs';
   }
 
   function slip(step) {
-    const node = el('article', 'slip' + (step.confirmed ? ' confirmed' : '') + (step.draft ? ' draft' : ''));
+    const badgeName = step.badge || (step.confirmed ? 'confirmed' : 'draft');
+    const node = el('article', 'slip' + (badgeName === 'confirmed' ? ' confirmed' : ' draft'));
     const top = el('div', 'n', String(step.n).padStart(2, '0'));
-    if (step.confirmed) top.append(badge('confirmed', 'ok'));
-    else if (step.draft) top.append(badge('draft', ''));
-    if (step.objectDraft && step.confirmed) top.append(badge('draft node', ''));
+    top.append(badge(badgeName, badgeName === 'confirmed' ? 'ok' : ''));
     node.append(top);
-    node.append(el('div', 'kind', step.kind || step.status || 'walk'));
-    node.append(el('div', 'who', step.to || step.from || ''));
+    const relations = (step.relations && step.relations.length) ? step.relations : [humanKind(step.kind)].filter(Boolean);
+    node.append(el('div', 'kind', relations.join(' · ')));
+    node.append(el('div', 'who', step.title || step.to || step.from || ''));
     const bits = [];
-    if (step.from && step.to) bits.push(step.from);
-    if (step.conf) bits.push(step.conf);
-    if (step.start || step.end) bits.push([step.start, step.end].filter(Boolean).join(' – ') || 'dates unknown');
-    if (step.status === 'dates unknown') bits.push('dates unknown');
+    if (step.detail) bits.push(step.detail);
+    else if (step.from && step.to && step.from !== (step.title || step.to)) bits.push(step.from);
+    if (step.when) bits.push(step.when);
+    else if (step.start || step.end) bits.push([step.start, step.end].filter(Boolean).join(' – '));
+    const confidence = labeledConfidence(step.confidence || step.conf);
+    if (confidence) bits.push(confidence);
     if (step.usedIn) bits.push(step.usedIn);
-    node.append(el('div', 'meta', bits.join(' · ')));
+    if (bits.length) node.append(el('div', 'meta', bits.join(' · ')));
     const source = (step.pages && step.pages[0]) || (step.sources && step.sources.find(url => url.startsWith('https://')));
     if (source && safeHref(source)) {
       const link = document.createElement('a');
@@ -274,6 +271,22 @@ import { STARTERS } from '../ask/questions.mjs';
       node.append(link);
     }
     return node;
+  }
+
+  function humanKind(kind) {
+    const labels = {
+      heldRole: 'role', atOrganization: 'worked at', led: 'led', envisioned: 'envisioned',
+      owned: 'owned', contributedTo: 'contributed to', ledTo: 'led to', unblocked: 'unblocked',
+      documentedIn: 'wrote about', builtWith: 'built with', hasRepo: 'repository', held: 'role',
+    };
+    return labels[kind] || kind || '';
+  }
+
+  function labeledConfidence(value) {
+    if (value == null || value === '') return '';
+    const number = Number(value);
+    if (!Number.isFinite(number) || number === 1) return '';
+    return 'confidence ' + value;
   }
 
   function badge(text, extra) {

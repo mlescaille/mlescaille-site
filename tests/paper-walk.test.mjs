@@ -57,6 +57,16 @@ test('leadership cites the public platform name and the confirmed edges', async 
   assert.equal(envisioned.confirmed, true);
   assert.equal(led.draft, false);
   assert.equal(led.objectDraft, true);
+  const platform = answer.cards.filter(card => card.title === 'Platform service for relationships between core entities');
+  assert.equal(platform.length, 1);
+  assert.ok(platform[0].relations.includes('led'));
+  assert.ok(platform[0].relations.includes('envisioned'));
+  assert.equal(platform[0].badge, 'confirmed');
+  assert.equal(platform[0].confidence, '0.9');
+  const venus = answer.cards.filter(card => card.title === 'Venus IT');
+  assert.equal(venus.length, 1);
+  assert.equal(venus[0].confidence, '');
+  assert.equal(answer.cards.some(card => /atOrganization|heldRole|documentedIn|ledTo|contributedTo/.test((card.relations || []).join(' '))), false);
 });
 
 test('roles keep the dated jobs and call out missing dates', async () => {
@@ -65,20 +75,30 @@ test('roles keep the dated jobs and call out missing dates', async () => {
   assert.match(roles, /Staff Software Engineer at Netflix, since 2025-04\. Current title\./);
   assert.match(roles, /Senior Software Engineer at Netflix, 2020-09 – 2025\./);
   assert.match(roles, /Software Engineer at Survata \(now Upwave\), 2017-10 – 2020-09\./);
-  assert.match(roles, /Volunteer interviewer, Silicon Valley Internship Programme[\s\S]*End date not written up yet/);
-  assert.match(roles, /Co-founder, software consulting firm \(Cuba\)[\s\S]*Dates not written up yet/);
+  assert.match(roles, /Volunteer interviewer, Silicon Valley Internship Programme, from 2019, end not written up yet/);
+  assert.match(roles, /Co-founder of a software consulting firm in Cuba \(dates not written up yet\)\./);
   assert.equal(roles.includes('identity graph'), false);
+  assert.ok(roles.indexOf('Staff Software Engineer') < roles.indexOf('Senior Software Engineer'));
+  assert.ok(roles.indexOf('Senior Software Engineer') < roles.indexOf('Co-founder of a software consulting firm'));
+  const venus = answer.cards.find(card => card.title === 'Venus IT');
+  assert.ok(venus);
+  assert.equal(venus.title.includes('Universidad'), false);
+  assert.equal(venus.detail, '');
+  assert.deepEqual(answer.cards.map(card => card.badge).filter(badge => badge !== 'confirmed' && badge !== 'draft'), []);
 });
 
 test('2020 copy does not treat undated edges as that year', async () => {
   const answer = await answerQuestion('What was she doing in 2020?');
-  assert.match(answer.paragraphs.join(' '), /Senior Software Engineer/);
-  assert.match(answer.paragraphs.join(' '), /Netflix \(2020-09 – 2025\)/);
+  assert.match(answer.paragraphs.join(' '), /Senior Software Engineer at Netflix, 2020-09 – 2025/);
   assert.match(answer.paragraphs.join(' '), /Survata \(now Upwave\)/);
-  assert.match(answer.gap, /18 other edges have no dates/);
+  assert.match(answer.gap, /18 dates not written up/);
+  assert.equal(answer.cards.some(card => card.when === '' && /unknown/.test(card.title)), false);
+  assert.ok(answer.cards.every(card => card.badge === 'confirmed' || card.badge === 'draft'));
+  assert.equal(answer.cards.some(card => /ATORGANIZATION|HELDROLE|CONTRIBUTEDTO/.test((card.relations || []).join(' '))), false);
   const undated = answer.steps.filter(step => step.status === 'dates unknown');
   assert.equal(undated.length, 18);
   assert.ok(undated.every(step => step.gap));
+  assert.equal(answer.cards.length < undated.length, true);
 });
 
 test('2016 is only the date gap', async () => {
