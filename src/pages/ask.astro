@@ -261,7 +261,7 @@ import { STARTERS } from '../ask/questions.mjs';
     if (confidence) bits.push(confidence);
     if (step.usedIn) bits.push(step.usedIn);
     if (bits.length) node.append(el('div', 'meta', bits.join(' · ')));
-    const source = (step.pages && step.pages[0]) || (step.sources && step.sources.find(url => url.startsWith('https://')));
+    const source = (step.pages && step.pages[0]) || (step.sources && step.sources.find(citedUrl));
     if (source && safeHref(source)) {
       const link = document.createElement('a');
       link.className = 'src';
@@ -318,6 +318,17 @@ import { STARTERS } from '../ask/questions.mjs';
     if (String(file.url).startsWith('http')) { row.target = '_blank'; row.rel = 'noopener noreferrer'; }
     row.append(el('span', 'nm', file.name), el('span', 'k', file.kind), el('span', 'h', file.hop ? String(file.hop) : ''));
     return row;
+  }
+
+  function citedUrl(url) {
+    if (!url || !String(url).startsWith('https://')) return false;
+    try {
+      const parsed = new URL(url);
+      const site = parsed.hostname === 'www.mlescaille.com' || parsed.hostname === 'mlescaille.com';
+      return !(site && parsed.pathname.startsWith('/kg/'));
+    } catch {
+      return false;
+    }
   }
 
   function safeHref(url) {

@@ -32,7 +32,7 @@ WHERE {
   BIND(IF(?k IN (ml:led, ml:envisioned, ml:owned, ml:contributedTo), 0, IF(?k IN (ml:ledTo, ml:unblocked), 1, IF(?k = ml:documentedIn, 2, 3))) AS ?rank)
 }
 GROUP BY ?edge ?from ?kind ?to ?conf ?impact ?rank
-ORDER BY ?rank DESC(?conf) ?from LIMIT 12`,
+ORDER BY ?rank DESC(?conf) ?from LIMIT 20`,
 
   // T2: everything one hop from a node, strongest edges first.
   neighbors: ({ node, review }) => `SELECT ?dir ?kind ?other ?conf ?impact ?edge

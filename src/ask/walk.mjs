@@ -191,7 +191,8 @@ async function stepsFor(route, rows) {
     const pages = pagesOf(row);
     const review = reviews[index];
     const labelTo = row.to || row.what || row.other || row.cause || row.tool || '';
-    const noPage = route.template === 'skill_evidence' && pages.length === 0;
+    const httpSources = sources.get(row.edge) ?? [];
+    const noPage = route.template === 'skill_evidence' && pages.length === 0 && httpSources.length === 0;
     return {
       n: index + 1,
       from: row.from || row.who || row.cause || '',
@@ -200,7 +201,7 @@ async function stepsFor(route, rows) {
       conf: row.conf || '',
       impact: row.impact || '',
       pages,
-      sources: sources.get(row.edge) ?? [],
+      sources: httpSources,
       edge: edgeLabel(row.edge || ''),
       status: '',
       start: row.start || '',

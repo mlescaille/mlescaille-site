@@ -270,8 +270,8 @@
     ml:source <https://www.mlescaille.com/about/> ; ml:review ml:Draft .
 
 :proj-relationship-platform a ml:Project ; ml:dayJob true ;
-    schema:name "Platform service for relationships between core entities" ;
-    schema:description "One typed API for how core domain entities relate, sitting alongside existing services, with new relationship types added by configuration. In production." ;
+    schema:name "Identity connections platform" ;
+    schema:description "One typed API for how core identity entities connect, sitting alongside existing services, with new connection types added by configuration. In production." ;
     ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft .
 
 :proj-data-model-migration a ml:Project ; ml:dayJob true ;
@@ -401,16 +401,16 @@
 :confirmed-2026-11-27 a schema:CreativeWork ;
     schema:name "Mari's confirmation, 27 November 2026" ;
     schema:datePublished "2026-11-27"^^xsd:date ;
-    schema:description "Mari confirmed that she led and envisioned the platform service written up in Chop Wood, Carry Water." ;
+    schema:description "Mari confirmed that she led and envisioned the identity connections platform written up in Chop Wood, Carry Water." ;
     ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft .
 
 :mari ml:led :proj-relationship-platform ~ e:relplat-led {|
-    ml:impact "Led and envisioned a new platform service, and carried it through a long alignment; it is now in production." ;
+    ml:impact "Led and envisioned the identity connections platform, and carried it through a long alignment; it is now in production." ;
     ml:showsSkill :sk-technical-leadership, :sk-alignment, :sk-architecture ; ml:confidence 1.0 ;
     ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/>, :confirmed-2026-11-27 ; ml:review ml:Confirmed |} .
 
 :mari ml:envisioned :proj-relationship-platform ~ e:relplat-envisioned {|
-    ml:impact "Envisioned the platform service written up in Chop Wood, Carry Water, and led the work." ;
+    ml:impact "Envisioned the identity connections platform written up in Chop Wood, Carry Water, and led the work." ;
     ml:showsSkill :sk-technical-leadership, :sk-architecture ; ml:confidence 1.0 ;
     ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/>, :confirmed-2026-11-27 ; ml:review ml:Confirmed |} .
 
@@ -607,3 +607,112 @@
 :dec-check-outside-agent ml:documentedIn :repo-agent-town ~ e:doc-dec-outside {| ml:impact "README" ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Draft |} .
 :dec-open-ended-interviews ml:documentedIn <https://www.mlescaille.com/writing/ai-in-interviews/> ~ e:doc-dec-interview {| ml:impact "Essay" ; ml:showsSkill :sk-interviewing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ai-in-interviews/> ; ml:review ml:Draft |} .
 :dec-structured-data-model ml:documentedIn <https://www.mlescaille.com/writing/structure-adds-scalability/> ~ e:doc-dec-dm {| ml:impact "Last section" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/structure-adds-scalability/> ; ml:review ml:Draft |} .
+
+# ======================================================================
+# Leadership additions, 27 Nov 2026 (evening)
+# Mari: "there is more for leadership we should be able to show".
+# Two kinds of source:
+#   - her published essay (Chop Wood, Carry Water): confidence up to 1.0
+#   - her own account to her assistant, recorded 14 and 25 Nov 2026 and
+#     not published on mlescaille.com: confidence 0.8 to 0.9, Draft
+# Worded generically: no team or service names, no counts, no rates,
+# no incident stories, no stories about colleagues. See :todo-leadership-new.
+# ======================================================================
+
+:mari-account-2026-11 a schema:CreativeWork ;
+    schema:name "Mari's own account of this work, recorded 14 and 25 November 2026" ;
+    schema:description "Her description of this work to her assistant. Not published on mlescaille.com. The public wording is generic and pending her approval." ;
+    ml:review ml:Draft .
+
+:sk-cross-team-influence a ml:Skill ; schema:name "Leading across teams without authority" ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+:sk-growing-engineers a ml:Skill ; schema:name "Growing engineers" ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+
+# ---- Getting client teams to route sign-outs through one server API
+:proj-client-signout-coverage a ml:Project ; ml:dayJob true ;
+    schema:name "Getting every client team to send sign-outs through one server API" ;
+    schema:description "A multi-quarter effort across mobile, TV and web teams so that a member-facing list of signed-in devices matched reality." ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+
+:dec-one-owner-per-team a ml:Decision ; ml:dayJob true ;
+    schema:name "Ask each team for one named owner, and bring a written rationale and product backing" ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+
+:mari ml:led :proj-client-signout-coverage ~ e:signout-push-led {|
+    ml:impact "Led a multi-quarter effort across mobile, TV and web teams, none of them hers, so that every way of signing out reached one server API." ;
+    ml:showsSkill :sk-cross-team-influence, :sk-technical-leadership ; ml:confidence 0.9 ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+
+:mari ml:owned :dec-one-owner-per-team ~ e:one-owner-owned {|
+    ml:impact "Asked each team for one designated person to follow up with, instead of tracking 'the team'." ;
+    ml:showsSkill :sk-cross-team-influence, :sk-alignment ; ml:confidence 0.9 ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+
+:dec-one-owner-per-team ml:ledTo :proj-client-signout-coverage ~ e:one-owner-led-to {|
+    ml:impact "One owner per team made steady follow-up possible over several quarters." ;
+    ml:showsSkill :sk-cross-team-influence ; ml:confidence 0.9 ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+
+# ---- A long-term design for device names
+:proj-device-naming a ml:Project ; ml:dayJob true ;
+    schema:name "Member-facing device names, designed to last" ;
+    schema:description "The names members see for their own devices on an account page, later reused by another feature." ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+
+:dec-long-term-naming a ml:Decision ; ml:dayJob true ;
+    schema:name "Push for a long-term design for device naming instead of only a quick fix" ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+
+:mari ml:owned :dec-long-term-naming ~ e:naming-owned {|
+    ml:impact "Argued for the long-term design over a quick product fix; the team shipped both." ;
+    ml:showsSkill :sk-architecture, :sk-cross-team-influence ; ml:confidence 0.9 ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+
+:dec-long-term-naming ml:ledTo :proj-device-naming ~ e:naming-led-to {|
+    ml:impact "A later feature was built on the same design instead of starting over." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 0.8 ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+
+# ---- Growing engineers
+:proj-engineer-growth a ml:Project ; ml:dayJob true ;
+    schema:name "Mentoring early-career engineers" ;
+    schema:description "Design coaching, code review and sponsorship for engineers early in their careers." ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+
+:mari ml:owned :proj-engineer-growth ~ e:mentoring-owned {|
+    ml:impact "Mentored several engineers, most of them early in their careers, through promotion." ;
+    ml:showsSkill :sk-growing-engineers, :sk-technical-leadership ; ml:confidence 0.8 ;
+    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+
+# ---- More from the published Chop Wood essay
+:dec-narrow-scope a ml:Decision ; ml:dayJob true ;
+    schema:name "Narrow the scope while alignment was still in progress" ;
+    ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft .
+
+:dec-proposal-chain a ml:Decision ; ml:dayJob true ;
+    schema:name "Carry one proposal through a vision, a strategy, an architecture review and a formal recommendation across team boundaries" ;
+    ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft .
+
+:mari ml:owned :dec-narrow-scope ~ e:narrow-owned {|
+    ml:impact "Settled what to build first, what to evolve and what to defer, so the proposal could reach a decision." ;
+    ml:showsSkill :sk-alignment, :sk-technical-leadership ; ml:confidence 0.9 ;
+    ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
+
+:dec-narrow-scope ml:unblocked :proj-relationship-platform ~ e:narrow-unblocks {|
+    ml:impact "A narrower first scope made a stalled proposal decidable." ;
+    ml:showsSkill :sk-alignment ; ml:confidence 0.9 ;
+    ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
+
+:mari ml:owned :dec-proposal-chain ~ e:chain-owned {|
+    ml:impact "Took a proposal that crossed team ownership boundaries through a written vision, strategy, architecture design review and formal recommendation." ;
+    ml:showsSkill :sk-alignment, :sk-writing, :sk-technical-leadership ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
+
+:dec-proposal-chain ml:ledTo :proj-relationship-platform ~ e:chain-led-to {|
+    ml:impact "Every design decision had survived review before the build started." ;
+    ml:showsSkill :sk-alignment, :sk-writing ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
+
+:todo-leadership-new a ml:Todo ; ml:todoFor :mari ;
+    ml:question "Three new draft leadership items come from your own account, not a published page: the multi-quarter push across client teams, the long-term device-naming design, and mentoring. Approve the public wording, edit it, or drop each one." .

@@ -69,6 +69,19 @@ function safeIri(iri) {
   return iri;
 }
 
+// A graph node such as :mari-account-2026-11 is an IRI under /kg/ and has no page.
+export function isCitedUrl(url) {
+  if (!url || !url.startsWith('http')) return false;
+  try {
+    const parsed = new URL(url);
+    const site = parsed.hostname === 'www.mlescaille.com' || parsed.hostname === 'mlescaille.com';
+    if (site && parsed.pathname.startsWith('/kg/')) return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // Fixed lookups. The IRIs come from query results, never from the question.
 export async function sourcesFor(iris) {
   const safe = [...new Set(iris.map(safeIri).filter(Boolean))];
@@ -78,7 +91,7 @@ export async function sourcesFor(iris) {
   const rows = await runSparql(`${PREFIXES}
 SELECT ?edge ?source WHERE { VALUES ?edge { ${values} } ?edge ml:source ?source }`);
   for (const row of rows) {
-    if (!row.source.startsWith('http')) continue;
+    if (!isCitedUrl(row.source)) continue;
     const list = map.get(row.edge) ?? [];
     list.push(row.source);
     map.set(row.edge, list);

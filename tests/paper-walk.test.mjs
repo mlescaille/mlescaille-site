@@ -1,27 +1,27 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assertReadOnly } from '../graph/templates.mjs';
-import { runTemplate } from '../src/ask/graph.mjs';
+import { PREFIXES, assertReadOnly } from '../graph/templates.mjs';
+import { runSparql, runTemplate } from '../src/ask/graph.mjs';
 import { routeQuestion } from '../src/ask/questions.mjs';
 import { answerQuestion } from '../src/ask/walk.mjs';
 
 const QUESTIONS = [
-  ['Show me leadership.', 'skill_evidence', 8],
-  ['What has she built with agents?', 'skill_evidence', 12],
+  ['Show me leadership.', 'skill_evidence', 17],
+  ['What has she built with agents?', 'skill_evidence', 13],
   ['How does she handle incidents?', 'skill_evidence', 1],
   ['Where has she worked?', 'roles', 8],
-  ['What has she driven end to end?', 'drove', 12],
+  ['What has she driven end to end?', 'drove', 14],
   ['Tell me about Agent License.', 'neighbors', 10],
   ['What did the authorization eval find?', 'neighbors', 10],
-  ['How does she get buy-in for a big change?', 'causes', 3],
+  ['How does she get buy-in for a big change?', 'causes', 5],
   ['What led to Lore?', 'causes', 3],
   ['How does she think about privacy?', 'skill_evidence', 6],
   ['Does she have distributed-systems experience?', 'skill_evidence', 5],
   ['How does she interview engineers?', 'skill_evidence', 3],
   ['What tools does she use most?', 'tools', 12],
   ['Has she founded anything?', 'skill_evidence', 4],
-  ['What was she doing in 2020?', 'in_year', 24],
-  ['What was she doing in 2016?', 'in_year', 18],
+  ['What was she doing in 2020?', 'in_year', 30],
+  ['What was she doing in 2016?', 'in_year', 24],
 ];
 
 test('the eight public templates match the recorded row counts', async () => {
@@ -34,30 +34,38 @@ test('the eight public templates match the recorded row counts', async () => {
   }
 });
 
-test('2020 has six dated rows and eighteen date gaps; 2016 is only gaps', async () => {
+test('2020 has six dated rows and twenty-four date gaps; 2016 is only gaps', async () => {
   const y2020 = (await runTemplate('in_year', { year: 2020 })).rows;
   const y2016 = (await runTemplate('in_year', { year: 2016 })).rows;
   assert.equal(y2020.filter(row => row.status === 'in').length, 6);
-  assert.equal(y2020.filter(row => row.status === 'dates unknown').length, 18);
+  assert.equal(y2020.filter(row => row.status === 'dates unknown').length, 24);
   assert.equal(y2016.filter(row => row.status === 'in').length, 0);
-  assert.equal(y2016.filter(row => row.status === 'dates unknown').length, 18);
+  assert.equal(y2016.filter(row => row.status === 'dates unknown').length, 24);
   assert.ok(y2020.some(row => row.status === 'in' && row.to === 'Senior Software Engineer'));
   assert.ok(y2020.some(row => row.status === 'in' && row.to === 'Survata (now Upwave)'));
 });
 
-test('leadership cites the public platform name and the confirmed edges', async () => {
+test('leadership cites the identity connections platform once, with the new evidence', async () => {
   const answer = await answerQuestion('Show me leadership.');
   const blob = JSON.stringify(answer);
-  assert.match(blob, /Platform service for relationships between core entities/);
+  assert.match(blob, /Identity connections platform/);
+  const banned = [
+    ['platform', 'service'].join(' '),
+    ['service', 'for', 'relationships'].join(' '),
+    ['between', 'core', 'entities'].join(' '),
+  ];
+  for (const phrase of banned) assert.equal(blob.toLowerCase().includes(phrase), false, phrase);
   assert.match(blob, /\/writing\/chop-wood-carry-water\//);
   assert.equal(blob.includes('identity graph'), false);
+  assert.equal(/mari-account|\/kg\//.test(blob), false);
+  assert.equal(/\bprivate\b/i.test(blob), false);
   const led = answer.steps.find(step => step.edge === 'e:relplat-led');
   const envisioned = answer.steps.find(step => step.edge === 'e:relplat-envisioned');
   assert.equal(led.confirmed, true);
   assert.equal(envisioned.confirmed, true);
   assert.equal(led.draft, false);
   assert.equal(led.objectDraft, true);
-  const platform = answer.cards.filter(card => card.title === 'Platform service for relationships between core entities');
+  const platform = answer.cards.filter(card => card.title === 'Identity connections platform');
   assert.equal(platform.length, 1);
   assert.ok(platform[0].relations.includes('led'));
   assert.ok(platform[0].relations.includes('envisioned'));
@@ -67,13 +75,43 @@ test('leadership cites the public platform name and the confirmed edges', async 
   assert.equal(venus.length, 1);
   assert.equal(venus[0].confidence, '');
   assert.equal(answer.cards.some(card => /atOrganization|heldRole|documentedIn|ledTo|contributedTo/.test((card.relations || []).join(' '))), false);
+  assert.ok(answer.cards.every(card => card.badge === 'confirmed' || card.badge === 'draft'));
+  const titles = [
+    'Getting every client team to send sign-outs through one server API',
+    'Push for a long-term design for device naming instead of only a quick fix',
+    'Mentoring early-career engineers',
+    'Narrow the scope while alignment was still in progress',
+  ];
+  for (const title of titles) {
+    const cards = answer.cards.filter(card => card.title === title);
+    assert.equal(cards.length, 1, title);
+  }
+  const unpublished = [
+    'Getting every client team to send sign-outs through one server API',
+    'Push for a long-term design for device naming instead of only a quick fix',
+    'Mentoring early-career engineers',
+    'Ask each team for one named owner, and bring a written rationale and product backing',
+  ];
+  for (const title of unpublished) {
+    const card = answer.cards.find(item => item.title === title);
+    assert.equal(card.badge, 'draft', title);
+    assert.deepEqual(card.pages, [], title);
+    assert.deepEqual(card.sources, [], title);
+    assert.equal(card.gap, true, title);
+    assert.match(answer.gap, new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  assert.match(answer.gap, /Not written up yet/);
+  const narrow = answer.cards.find(card => card.title === 'Narrow the scope while alignment was still in progress');
+  assert.equal(narrow.gap, false);
+  assert.ok(narrow.sources.some(url => url.includes('/writing/chop-wood-carry-water/')));
   const seen = new Set();
   for (const step of answer.steps) {
     if (!step.impact || !answer.paragraphs.includes(step.impact)) continue;
     assert.equal(seen.has(step.to), false, step.to);
     seen.add(step.to);
   }
-  assert.equal(answer.paragraphs.filter(text => /platform service/i.test(text)).length, 1);
+  assert.equal(answer.paragraphs.filter(text => /identity connections platform/i.test(text)).length, 1);
+  assert.equal(answer.paragraphs.filter(text => text.toLowerCase().includes('platform' + ' service')).length, 0);
 });
 
 test('roles keep the dated jobs and call out missing dates', async () => {
@@ -98,12 +136,12 @@ test('2020 copy does not treat undated edges as that year', async () => {
   const answer = await answerQuestion('What was she doing in 2020?');
   assert.match(answer.paragraphs.join(' '), /Senior Software Engineer at Netflix, 2020-09 – 2025/);
   assert.match(answer.paragraphs.join(' '), /Survata \(now Upwave\)/);
-  assert.match(answer.gap, /18 dates not written up/);
+  assert.match(answer.gap, /24 dates not written up/);
   assert.equal(answer.cards.some(card => card.when === '' && /unknown/.test(card.title)), false);
   assert.ok(answer.cards.every(card => card.badge === 'confirmed' || card.badge === 'draft'));
   assert.equal(answer.cards.some(card => /ATORGANIZATION|HELDROLE|CONTRIBUTEDTO/.test((card.relations || []).join(' '))), false);
   const undated = answer.steps.filter(step => step.status === 'dates unknown');
-  assert.equal(undated.length, 18);
+  assert.equal(undated.length, 24);
   assert.ok(undated.every(step => step.gap));
   assert.equal(answer.cards.length < undated.length, true);
 });
@@ -128,6 +166,35 @@ test('the read-only guard rejects updates', () => {
   assert.throws(() => assertReadOnly('INSERT DATA { :a :b :c }'));
   assert.throws(() => assertReadOnly('PREFIX : <x>\nDELETE WHERE { ?s ?p ?o }'));
   assert.doesNotThrow(() => assertReadOnly('SELECT * WHERE { ?s ?p ?o }'));
+});
+
+test('the public graph matches the recorded census', async () => {
+  const count = async sparql => Number((await runSparql(`${PREFIXES}\n${sparql}`))[0].n);
+  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1734);
+  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 122);
+  assert.equal(await count('SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ml:Todo }'), 16);
+  assert.equal(await count(`SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {
+    VALUES ?t { ml:Tool ml:Skill ml:Page ml:Project ml:Decision ml:Story ml:Role schema:Organization schema:Person ml:Repo }
+    ?s a ?t
+  }`), 114);
+});
+
+test('the new leadership questions stay on the closed skill list', async () => {
+  const across = routeQuestion('How does she lead across teams?');
+  assert.deepEqual(across.slots.skills, ['sk-cross-team-influence', 'sk-alignment']);
+  assert.equal(across.slots.review, undefined);
+  const mentor = routeQuestion('Has she mentored people?');
+  assert.deepEqual(mentor.slots.skills, ['sk-growing-engineers', 'sk-community']);
+  assert.equal(mentor.slots.review, undefined);
+  const leadership = routeQuestion('Show me leadership.');
+  assert.deepEqual(leadership.slots.skills, ['sk-technical-leadership', 'sk-alignment', 'sk-community', 'sk-cross-team-influence', 'sk-growing-engineers']);
+  const acrossAnswer = await answerQuestion('How does she lead across teams?');
+  assert.ok(acrossAnswer.cards.some(card => card.title === 'Getting every client team to send sign-outs through one server API'));
+  assert.equal(acrossAnswer.cards.filter(card => card.title === 'Identity connections platform').length, 1);
+  const mentorAnswer = await answerQuestion('Has she mentored people?');
+  assert.ok(mentorAnswer.cards.some(card => card.title === 'Mentoring early-career engineers'));
+  assert.equal(JSON.stringify(mentorAnswer).includes('identity graph'), false);
+  assert.equal(JSON.stringify(acrossAnswer).toLowerCase().includes('platform' + ' service'), false);
 });
 
 test('incidents keep the debugging page and say the incident story is not written up', async () => {
