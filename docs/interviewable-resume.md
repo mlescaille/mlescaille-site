@@ -1,6 +1,6 @@
 # An interviewable resume
 
-Notes for the article. This is what phase 1 actually does, why, and what broke along the way. Newest notes are at the bottom.
+The window on `/ask` is the paper walk (28 Nov 2026). It answers from `graph/ontology.ttl` and `graph/public.ttl` only, using Oxigraph 0.5.13 and the vetted templates in `graph/templates.mjs`. A question may pick a template id and a slot from a closed list. It is never turned into SPARQL. Gaps say "not written up yet." Draft nodes wear a badge. Confirmed edges do not. The notes under this section are the first version of the page, which retrieved prose with a model. That path is no longer what `/ask` runs.
 
 ## What it is
 
