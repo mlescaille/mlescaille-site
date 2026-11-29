@@ -1,13 +1,14 @@
 // Closed catalog. A question selects a template id and slots from this list.
 // Nothing in the question text is copied into SPARQL.
 
-const LEADERSHIP = ['sk-technical-leadership', 'sk-alignment', 'sk-community', 'sk-cross-team-influence', 'sk-growing-engineers'];
+const LEADERSHIP = ['sk-technical-leadership', 'sk-alignment', 'sk-community', 'sk-cross-team-influence', 'sk-growing-engineers', 'sk-teaching'];
 
 export const STARTERS = [
   'What has she built with agents?',
   'Show me leadership.',
   'How does she lead across teams?',
   'Has she mentored people?',
+  'What has she taught?',
   'How does she handle incidents?',
   'What led to Lore?',
   'Where has she worked?',
@@ -51,15 +52,22 @@ const CATALOG = [
   {
     test: q => /\bmentor/.test(q),
     template: 'skill_evidence',
-    slots: { skills: ['sk-growing-engineers', 'sk-community'] },
-    searched: 'skills: growing engineers · community',
-    gaps: ['sk-growing-engineers', 'sk-community'],
+    slots: { skills: ['sk-growing-engineers', 'sk-community', 'sk-teaching'] },
+    searched: 'skills: growing engineers · community · teaching',
+    gaps: ['sk-growing-engineers', 'sk-community', 'sk-teaching'],
+  },
+  {
+    test: q => /\b(taught|teaching)\b/.test(q),
+    template: 'skill_evidence',
+    slots: { skills: ['sk-teaching', 'sk-growing-engineers'] },
+    searched: 'skills: teaching · growing engineers',
+    gaps: ['sk-teaching', 'sk-growing-engineers'],
   },
   {
     test: q => /\bleadership\b/.test(q),
     template: 'skill_evidence',
     slots: { skills: LEADERSHIP },
-    searched: 'skills: technical leadership · alignment · community · leading across teams · growing engineers',
+    searched: 'skills: technical leadership · alignment · community · leading across teams · growing engineers · teaching',
     gaps: LEADERSHIP,
   },
   {

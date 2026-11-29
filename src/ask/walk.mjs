@@ -53,7 +53,7 @@ function shownConfidence(value) {
 }
 
 function splitTitledRole(name) {
-  const match = /^(Co-founder|Founder and host|Volunteer interviewer),\s+(.+)$/.exec(name || '');
+  const match = /^(Co-founder|Founder and host|Volunteer interviewer|Volunteer mentor),\s+(.+)$/.exec(name || '');
   if (!match) return null;
   return { relation: match[1].toLowerCase(), entity: match[2] };
 }

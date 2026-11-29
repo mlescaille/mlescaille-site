@@ -716,3 +716,88 @@
 
 :todo-leadership-new a ml:Todo ; ml:todoFor :mari ;
     ml:question "Three new draft leadership items come from your own account, not a published page: the multi-quarter push across client teams, the long-term device-naming design, and mentoring. Approve the public wording, edit it, or drop each one." .
+
+# ======================================================================
+# 29 Nov 2026: Mari approved publishing the device migration, and the
+# volunteer teaching, API classes and workshops ("easy to showcase public
+# work"). Wording is taken from her resume and LinkedIn only. No figures:
+# the resume's cost percentage and every scale number are left out.
+# ======================================================================
+
+:confirmed-2026-11-29 a schema:CreativeWork ;
+    schema:name "Mari's decision, 29 November 2026" ;
+    schema:datePublished "2026-11-29"^^xsd:date ;
+    schema:description "Mari said the device migration is fine to publish because it is on her LinkedIn and resume, and that volunteer teaching, API classes and workshops must be public." ;
+    ml:review ml:Draft .
+
+:linkedin-profile-2026-10-23 a schema:CreativeWork ;
+    schema:name "Mari's LinkedIn profile, as captured 23 October 2026" ;
+    schema:description "Her public LinkedIn profile. Its volunteering section lists Venture 2 Impact mentor." ;
+    ml:review ml:Draft .
+
+:sk-teaching a ml:Skill ; schema:name "Teaching" ;
+    ml:source :resume-general ; ml:review ml:Draft .
+
+# ---- Device migration (resume wording)
+:proj-device-migration a ml:Project ; ml:dayJob true ;
+    schema:name "Zero-downtime migration of every member's device to a new device-management service" ;
+    schema:description "A migration to a new device-management service, data model and datastore, where a failure would have signed members out or blocked access. It made gaming single sign-on and the account access page possible." ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Draft .
+
+:mari ml:led :proj-device-migration ~ e:devmig-led {|
+    ml:impact "Led the zero-downtime migration of every member's device to a new device-management service, data model and datastore, where a failure would have signed members out or blocked access." ;
+    ml:showsSkill :sk-migration, :sk-technical-leadership, :sk-distributed-systems ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+
+:todo-devmig-dates a ml:Todo ; ml:todoFor :proj-device-migration ;
+    ml:question "The device migration has no start and end dates in the graph. What years did it run?" .
+
+# ---- Venture 2 Impact (LinkedIn names it)
+:org-v2i a schema:Organization ; schema:name "Venture 2 Impact" ;
+    ml:source :linkedin-profile-2026-10-23 ; ml:review ml:Draft .
+
+:role-v2i-mentor a ml:Role ;
+    schema:roleName "Volunteer mentor, Venture 2 Impact" ;
+    ml:source :linkedin-profile-2026-10-23 ; ml:review ml:Draft .
+
+:mari ml:heldRole :role-v2i-mentor ~ e:held-v2i {|
+    ml:confidence 0.9 ; ml:source :linkedin-profile-2026-10-23, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+:role-v2i-mentor ml:atOrganization :org-v2i ~ e:at-v2i {|
+    ml:confidence 0.9 ; ml:source :linkedin-profile-2026-10-23, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+
+:todo-v2i-dates a ml:Todo ; ml:todoFor :role-v2i-mentor ;
+    ml:question "When did you start mentoring with Venture 2 Impact, and are you still doing it?" .
+
+# ---- Teaching and workshops
+:proj-api-class a ml:Project ;
+    schema:name "Intro to APIs class for HBCU students" ;
+    schema:description "A class she taught for students at historically Black colleges and universities, in 2022 and 2023." ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Draft .
+
+:proj-v2i-workshop a ml:Project ;
+    schema:name "Software workshop for entrepreneurs in Panama, with Venture 2 Impact" ;
+    schema:description "A volunteer workshop on managing inventory with simple software, taught in person to a group of entrepreneurs, with each person leaving with a plan for their business." ;
+    ml:source :linkedin-profile-2026-10-23, :confirmed-2026-11-29 ; ml:review ml:Draft .
+
+:proj-student-mentoring a ml:Project ;
+    schema:name "One-to-one mentoring of a university student on leading team projects" ;
+    schema:description "Mentoring that began after her API class: how to set up and split the work in a team project, and how to grow into a leader." ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Draft .
+
+:mari ml:led :proj-api-class ~ e:api-class-led {|
+    ml:impact "Taught Intro to APIs to students at historically Black colleges and universities, in 2022 and 2023." ;
+    ml:showsSkill :sk-teaching, :sk-growing-engineers, :sk-community ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed ;
+    ml:validFrom "2022"^^xsd:gYear ; ml:validUntil "2023"^^xsd:gYear |} .
+
+:mari ml:led :proj-v2i-workshop ~ e:v2i-workshop-led {|
+    ml:impact "Wrote and taught a software workshop for entrepreneurs in Panama as a Venture 2 Impact volunteer." ;
+    ml:showsSkill :sk-teaching, :sk-community ; ml:confidence 0.9 ;
+    ml:source :linkedin-profile-2026-10-23, :confirmed-2026-11-29 ; ml:review ml:Draft ;
+    ml:validFrom "2025-03"^^xsd:gYearMonth ; ml:validUntil "2025-03"^^xsd:gYearMonth |} .
+
+:mari ml:owned :proj-student-mentoring ~ e:student-mentoring-owned {|
+    ml:impact "Mentored a university student one to one on leading team projects, after her API class." ;
+    ml:showsSkill :sk-growing-engineers, :sk-teaching ; ml:confidence 0.8 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Draft ;
+    ml:validFrom "2023"^^xsd:gYear ; ml:validUntil "2025"^^xsd:gYear |} .
