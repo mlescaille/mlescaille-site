@@ -7,7 +7,6 @@ const RETIRED = [
   'What has she taught?',
   'How does she handle incidents?',
   'How does she debug?',
-  'What led to Lore?',
   'Where has she worked?',
   'How does she interview?',
   'Tools she uses most',

@@ -11,6 +11,7 @@ export const STARTERS = [
   'Show me leadership.',
   'How does she lead across teams?',
   'Has she mentored people?',
+  'What led to Lore?',
 ];
 
 const CATALOG = [

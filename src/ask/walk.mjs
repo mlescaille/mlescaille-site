@@ -5,6 +5,7 @@ import {
   pagePath,
   reviewByIri,
   reviewByName,
+  orgEdgeReview,
   roleEdgeReview,
   runTemplate,
   sourcesFor,
@@ -120,9 +121,14 @@ async function stepsFor(route, rows) {
     const known = rows.filter(row => row.status === 'in');
     const unknown = rows.filter(row => row.status === 'dates unknown');
     const roles = await roleEdgeReview();
+    const orgs = await orgEdgeReview();
     const names = await reviewByName();
     return [...known, ...unknown].map((row, index) => {
-      const edgeState = row.kind === 'heldRole' ? roles.get(row.to) : '';
+      const edgeState = row.kind === 'heldRole'
+        ? roles.get(row.to)
+        : row.kind === 'atOrganization'
+          ? orgs.get(row.from)
+          : '';
       return {
         n: index + 1,
         from: row.from,

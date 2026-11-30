@@ -102,6 +102,7 @@ SELECT ?edge ?source WHERE { VALUES ?edge { ${values} } ?edge ml:source ?source 
 let reviews;
 let names;
 let roleEdges;
+let orgEdges;
 let title;
 let files;
 
@@ -140,6 +141,18 @@ SELECT ?role ?state WHERE {
 }`);
   roleEdges = new Map(rows.map(row => [row.role, localName(row.state)]));
   return roleEdges;
+}
+
+export async function orgEdgeReview() {
+  if (orgEdges) return orgEdges;
+  const rows = await runSparql(`${PREFIXES}
+SELECT ?role ?state WHERE {
+  ?r ml:atOrganization ?o ~ ?e .
+  ?r schema:roleName ?role .
+  ?e ml:review ?state .
+}`);
+  orgEdges = new Map(rows.map(row => [row.role, localName(row.state)]));
+  return orgEdges;
 }
 
 export async function currentTitle() {
