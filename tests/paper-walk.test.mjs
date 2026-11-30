@@ -7,10 +7,10 @@ import { answerQuestion } from '../src/ask/walk.mjs';
 
 const QUESTIONS = [
   ['Show me leadership.', 'skill_evidence', 25],
-  ['What has she built with agents?', 'skill_evidence', 14],
+  ['What has she built with agents?', 'skill_evidence', 17],
   ['How does she handle incidents?', 'skill_evidence', 1],
   ['Where has she worked?', 'roles', 9],
-  ['What has she driven end to end?', 'drove', 21],
+  ['What has she driven end to end?', 'drove', 24],
   ['Tell me about Agent License.', 'neighbors', 10],
   ['What did the authorization eval find?', 'neighbors', 10],
   ['How does she get buy-in for a big change?', 'causes', 5],
@@ -20,8 +20,8 @@ const QUESTIONS = [
   ['How does she interview engineers?', 'skill_evidence', 3],
   ['What tools does she use most?', 'tools', 12],
   ['Has she founded anything?', 'skill_evidence', 6],
-  ['What was she doing in 2020?', 'in_year', 37],
-  ['What was she doing in 2016?', 'in_year', 31],
+  ['What was she doing in 2020?', 'in_year', 40],
+  ['What was she doing in 2016?', 'in_year', 34],
 ];
 
 test('the eight public templates match the recorded row counts', async () => {
@@ -34,13 +34,13 @@ test('the eight public templates match the recorded row counts', async () => {
   }
 });
 
-test('2020 has six dated rows and thirty-one date gaps; 2016 is only gaps', async () => {
+test('2020 has six dated rows and thirty-four date gaps; 2016 is only gaps', async () => {
   const y2020 = (await runTemplate('in_year', { year: 2020 })).rows;
   const y2016 = (await runTemplate('in_year', { year: 2016 })).rows;
   assert.equal(y2020.filter(row => row.status === 'in').length, 6);
-  assert.equal(y2020.filter(row => row.status === 'dates unknown').length, 31);
+  assert.equal(y2020.filter(row => row.status === 'dates unknown').length, 34);
   assert.equal(y2016.filter(row => row.status === 'in').length, 0);
-  assert.equal(y2016.filter(row => row.status === 'dates unknown').length, 31);
+  assert.equal(y2016.filter(row => row.status === 'dates unknown').length, 34);
   assert.ok(y2020.some(row => row.status === 'in' && row.to === 'Senior Software Engineer'));
   assert.ok(y2020.some(row => row.status === 'in' && row.to === 'Survata (now Upwave)'));
 });
@@ -183,12 +183,12 @@ test('2020 copy does not treat undated edges as that year', async () => {
   assert.equal(confirmedRow('heldRole', 'Senior Software Engineer').start, '2020-09-28');
   assert.equal(confirmedRow('heldRole', 'Software Engineer').end, '2020-08');
   assert.match(answer.paragraphs.join(' '), /Survata \(now Upwave\)/);
-  assert.match(answer.gap, /31 dates not written up/);
+  assert.match(answer.gap, /34 dates not written up/);
   assert.equal(answer.cards.some(card => card.when === '' && /unknown/.test(card.title)), false);
   assert.ok(answer.cards.every(card => card.badge === 'confirmed' || card.badge === 'draft'));
   assert.equal(answer.cards.some(card => /ATORGANIZATION|HELDROLE|CONTRIBUTEDTO/.test((card.relations || []).join(' '))), false);
   const undated = answer.steps.filter(step => step.status === 'dates unknown');
-  assert.equal(undated.length, 31);
+  assert.equal(undated.length, 34);
   assert.ok(undated.every(step => step.gap));
   assert.equal(answer.cards.length < undated.length, true);
 });
@@ -217,13 +217,13 @@ test('the read-only guard rejects updates', () => {
 
 test('the public graph matches the recorded census', async () => {
   const count = async sparql => Number((await runSparql(`${PREFIXES}\n${sparql}`))[0].n);
-  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1949);
-  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 132);
+  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1995);
+  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 135);
   assert.equal(await count('SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ml:Todo }'), 18);
   assert.equal(await count(`SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {
     VALUES ?t { ml:Tool ml:Skill ml:Page ml:Project ml:Decision ml:Story ml:Role schema:Organization schema:Person ml:Repo }
     ?s a ?t
-  }`), 126);
+  }`), 130);
 });
 
 test('the new leadership questions stay on the closed skill list', async () => {
@@ -264,6 +264,33 @@ test('the new leadership questions stay on the closed skill list', async () => {
   assert.ok(y2025.some(row => row.status === 'in' && row.to === 'Software workshop for entrepreneurs in Panama, with Venture 2 Impact'));
   assert.ok(y2025.some(row => row.status === 'in' && row.to === 'One-to-one mentoring of a university student on leading team projects'));
   assert.equal(JSON.stringify(acrossAnswer).toLowerCase().includes('platform' + ' service'), false);
+});
+
+test('agent work includes the two admin UIs and the LLM translation', async () => {
+  const answer = await answerQuestion('What has she built with agents?');
+  assert.equal(answer.steps.length, 17);
+  const titles = [
+    'Admin UI for a third-party identifier platform',
+    'Admin UI for the identity connections platform',
+    'LLM translation of plain-English questions into queries over an RDF knowledge graph',
+  ];
+  for (const title of titles) {
+    const cards = answer.cards.filter(card => card.title === title);
+    assert.equal(cards.length, 1, title);
+    assert.equal(cards[0].badge, 'confirmed', title);
+    assert.equal(cards[0].confidence, '', title);
+    assert.deepEqual(cards[0].sources, [], title);
+    assert.deepEqual(cards[0].pages, [], title);
+  }
+  const blob = JSON.stringify(answer);
+  assert.equal(blob.includes('identity graph'), false);
+  assert.equal(blob.toLowerCase().includes(['platform', 'service'].join(' ')), false);
+  assert.equal(/\/kg\//.test(blob), false);
+  const drove = await answerQuestion('What has she driven end to end?');
+  assert.equal(drove.steps.length, 24);
+  for (const title of titles) {
+    assert.equal(drove.steps.filter(step => step.to === title).length, 1, title);
+  }
 });
 
 test('debugging questions keep the essay and say the incident story is not written up', async () => {
