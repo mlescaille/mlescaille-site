@@ -1,0 +1,233 @@
+# Interviewable resume: public ontology
+# Namespace: https://www.mlescaille.com/ns#  (prefix ml:)
+# Vocabulary: schema.org for people, pages, code and names; ml: only for
+# career-specific relations and the edge annotations. Nothing here is modeled
+# on any employer's systems. Status: DRAFT, not reviewed by Mari.
+#
+# ---------------------------------------------------------------------------
+# Why edges are annotated with RDF 1.2 reifiers (the successor to RDF-star)
+# ---------------------------------------------------------------------------
+# The egafni post (x.com/egafni/status/2125756257697227088) argues for
+# annotating edges along several axes and then traversing by picking the
+# strongest edge. Here every relation between two nodes is written as
+#
+#   :a ml:led :b ~ :edge-id {| ml:impact "…" ; ml:showsSkill :s ;
+#                              ml:confidence 0.9 ; ml:source <url> |} .
+#
+# That is Turtle 1.2 annotation syntax. It does three things at once:
+#   1. asserts the plain triple  :a ml:led :b  (so ordinary one-hop SPARQL,
+#      e.g. { ?x ml:led ?y }, still works and stays cheap);
+#   2. creates a NAMED reifier  :edge-id rdf:reifies <<( :a ml:led :b )>>;
+#   3. hangs the annotations on that reifier.
+#
+# Chosen over the alternatives because:
+#   - Classic rdf:Statement reification takes 4 extra triples per edge and
+#     does not assert the edge, so every query has to join through it.
+#   - A hand-rolled "edge node" (n-ary pattern) works everywhere but invents
+#     a second shape for the same fact and loses the link to the triple.
+#   - Old RDF-star quoted triples (<< s p o >> as a subject) gave ONE identity
+#     per triple, so two sources for the same edge collapsed together. RDF 1.2
+#     reifiers are named, so the same edge can carry two citations with
+#     different confidence.
+#   - It runs on the agreed runtime: oxigraph 0.5.13 on npm (and pyoxigraph
+#     0.5.13) parse the syntax and answer SPARQL 1.2 patterns such as
+#     { ?a ml:led ?b ~ ?e {| ml:confidence ?c |} }. Tested 27 Nov 2026.
+#     N3.js 2.x also parses it, so a build-time validator can use it.
+#   - Edge ids are stable IRIs, so the chat's "searched" step can list
+#     "edge e:lore-owned" and link it to its source.
+#   Fallback if a future engine lacks RDF 1.2: a build step rewrites each
+#   reifier into an n-ary ml:Edge node (ml:from / ml:kind / ml:to) mechanically.
+#
+# ---------------------------------------------------------------------------
+# Provenance rule ("every triple cites its source")
+# ---------------------------------------------------------------------------
+#   - Every node-to-node triple is reified and carries ml:source (one or more
+#     public URLs) and ml:confidence.
+#   - A node's own literal triples (type, name, description, dates, url) are
+#     covered by that node's ml:source. If two literals come from different
+#     pages, the node lists both.
+#   - Anything not stated in a public source is NOT asserted. It becomes an
+#     ml:Todo node for Mari, linked with ml:todoFor.
+# ---------------------------------------------------------------------------
+
+@prefix ml:     <https://www.mlescaille.com/ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+<https://www.mlescaille.com/ns#> a owl:Ontology ;
+    rdfs:label "Interviewable resume ontology" ;
+    owl:versionInfo "0.1.0-draft" ;
+    rdfs:comment "Public, generic vocabulary for a graph of one person's public work. Built on schema.org." .
+
+# ---------------------------------------------------------------- node types
+
+ml:Role a rdfs:Class ; rdfs:subClassOf schema:OrganizationRole ;
+    rdfs:label "Role" ;
+    rdfs:comment "A role or title she has held, as stated on her public site. Day-job roles carry only what the site already says." .
+
+ml:Project a rdfs:Class ; rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Project" ;
+    rdfs:comment "A piece of work with an outcome: software, a community, a show, a migration." .
+
+ml:Story a rdfs:Class ; rdfs:subClassOf schema:CreativeWork ;
+    rdfs:label "Story" ;
+    rdfs:comment "A first-person account of how some work happened, already published by her." .
+
+ml:Skill a rdfs:Class ; rdfs:subClassOf schema:DefinedTerm ;
+    rdfs:label "Skill" ;
+    rdfs:comment "A skill or practice, shown by at least one annotated edge." .
+
+ml:Decision a rdfs:Class ; rdfs:subClassOf schema:Thing ;
+    rdfs:label "Decision" ;
+    rdfs:comment "A design, process or career decision she has written down publicly." .
+
+ml:Tool a rdfs:Class ; rdfs:subClassOf schema:Thing ;
+    rdfs:label "Tool" ;
+    rdfs:comment "A language, library, platform or open standard used in the work." .
+
+ml:Page a rdfs:Class ; rdfs:subClassOf schema:WebPage ;
+    rdfs:label "Page" ;
+    rdfs:comment "A first-person page the answer model may quote. Shown in the Files panel." .
+
+ml:Repo a rdfs:Class ; rdfs:subClassOf schema:SoftwareSourceCode ;
+    rdfs:label "Repo" ;
+    rdfs:comment "A public source repository." .
+
+ml:Todo a rdfs:Class ;
+    rdfs:label "Todo" ;
+    rdfs:comment "A gap only Mari can fill. Never shown to visitors; the ask route treats it as 'I don't know yet'." .
+
+# --------------------------------------------------------- relationship kinds
+# The predicate IS the relationship kind. Every one is an ml:EdgeKind and a
+# sub-property of ml:relatesTo, so "any edge" is one pattern.
+
+ml:EdgeKind a rdfs:Class ; rdfs:label "Edge kind" .
+
+ml:relatesTo a rdf:Property ; rdfs:label "relates to" ;
+    rdfs:comment "Super-property of every annotated edge kind." .
+
+ml:led a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "led" ;
+    rdfs:comment "Led the work and other people in it, or co-founded it." ;
+    rdfs:domain [ owl:unionOf ( schema:Person ml:Role ) ] .
+
+ml:envisioned a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "envisioned" ;
+    rdfs:comment "Originated the idea and the shape of the work, whether or not she also led the build." ;
+    rdfs:domain [ owl:unionOf ( schema:Person ml:Role ) ] .
+
+ml:owned a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "owned" ;
+    rdfs:comment "Sole author or accountable owner (solo projects, a decision she made)." ;
+    rdfs:domain [ owl:unionOf ( schema:Person ml:Role ) ] .
+
+ml:contributedTo a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "contributed" ;
+    rdfs:comment "Took part without a public claim of leading it." ;
+    rdfs:domain [ owl:unionOf ( schema:Person ml:Role ) ] .
+
+ml:builtWith a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "built-with" ;
+    rdfs:range ml:Tool .
+
+ml:ledTo a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "led-to" ;
+    rdfs:comment "One piece of work, story or decision produced the next." .
+
+ml:unblocked a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "unblocked" ;
+    rdfs:comment "Removed something that was stopping the target from moving." .
+
+ml:documentedIn a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "documented-in" ;
+    rdfs:comment "Where a visitor can read about this node. Range is a Page, Story or Repo." ;
+    rdfs:range [ owl:unionOf ( ml:Page ml:Story ml:Repo ) ] .
+
+# Structural edges: also reified and cited, but carry no impact or skill.
+ml:StructuralKind a rdfs:Class ; rdfs:label "Structural edge kind" .
+
+ml:heldRole a rdf:Property, ml:StructuralKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "held role" ; rdfs:domain schema:Person ; rdfs:range ml:Role .
+ml:atOrganization a rdf:Property, ml:StructuralKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "at organization" ; rdfs:domain ml:Role ; rdfs:range schema:Organization .
+ml:hasRepo a rdf:Property, ml:StructuralKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "has repo" ; rdfs:domain ml:Project ; rdfs:range ml:Repo .
+
+# ------------------------------------------------------- edge annotations
+# These sit on the reifier (the "~ :edge-id {| … |}" part), never on nodes,
+# except ml:source / ml:review, which nodes also use for their own literals.
+
+ml:impact a owl:DatatypeProperty ; rdfs:label "impact" ;
+    rdfs:comment "One sentence on what this edge changed, paraphrased from the source. No day-job metrics." ;
+    rdfs:range xsd:string .
+
+ml:showsSkill a owl:ObjectProperty ; rdfs:label "shows skill" ;
+    rdfs:comment "The skill this edge is evidence for. Repeatable." ;
+    rdfs:range ml:Skill .
+
+ml:confidence a owl:DatatypeProperty ; rdfs:label "confidence" ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment """0..1, how directly the source supports the edge.
+ 1.0 = her own first-person words say exactly this.
+ 0.9 = her repo or site states it, lightly paraphrased.
+ 0.7 = clearly implied, but the edge kind is my word choice (for example 'led' vs 'contributed'). Needs Mari.
+ Below 0.7 is not asserted; it becomes an ml:Todo.
+ Retrieval orders one-hop neighbors by this value, which is the 'follow the strongest edge' idea.""" .
+
+ml:source a owl:ObjectProperty ; rdfs:subPropertyOf schema:isBasedOn ;
+    rdfs:label "source" ;
+    rdfs:comment "Public URL that supports the triple. Repeatable." .
+
+ml:review a owl:ObjectProperty ; rdfs:label "review state" ; rdfs:range ml:ReviewState .
+ml:ReviewState a rdfs:Class .
+ml:Draft     a ml:ReviewState ; rdfs:label "draft, not yet seen by Mari" .
+ml:Confirmed a ml:ReviewState ; rdfs:label "Mari confirmed this fact; the rest of the node may still be draft" .
+ml:Approved  a ml:ReviewState ; rdfs:label "approved by Mari for the public site" .
+
+ml:dayJob a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
+    rdfs:comment "True for nodes about employer work. These carry only what her public site says, with no internal names, metrics or customers." .
+
+# ------------------------------------------------------- valid time
+# When a role, affiliation, or project-involvement fact held in the world.
+# These sit on the reifier, next to kind / impact / skill / confidence / source.
+# Graph history (who changed the file) is git. This is not transaction time
+# and there is no external versioning tool.
+# Precision: xsd:date, xsd:gYearMonth, or xsd:gYear. Use the coarsest known
+# precision; never invent a month or day. A year on the site stays a year.
+# Semantics:
+#   validFrom present, validUntil absent  = still current
+#   both present                          = closed interval
+#   validFrom absent, validUntil present  = ended then, start unknown
+#   both absent                           = dates unknown (a TODO, not "forever")
+
+ml:validFrom a owl:DatatypeProperty ; rdfs:label "valid from" ;
+    rdfs:range [ owl:unionOf ( xsd:date xsd:gYearMonth xsd:gYear ) ] ;
+    rdfs:comment "Start of the interval during which this edge held." .
+
+ml:validUntil a owl:DatatypeProperty ; rdfs:label "valid until" ;
+    rdfs:range [ owl:unionOf ( xsd:date xsd:gYearMonth xsd:gYear ) ] ;
+    rdfs:comment "End of the interval. Absent when validFrom is present means the fact is current." .
+
+# ------------------------------------------------------- todo properties
+
+ml:question a owl:DatatypeProperty ; rdfs:label "question for Mari" ; rdfs:range xsd:string .
+ml:todoFor  a owl:ObjectProperty ; rdfs:label "todo for" ;
+    rdfs:comment "The node the gap belongs to. Plain triple, not an edge kind." .
+
+# ------------------------------------------------ unapproved input
+# Nothing with ml:review ml:Unapproved is shown on the public page.
+# The ask route does not pass a flag that would include it.
+ml:Unapproved a ml:ReviewState ; rdfs:label "unapproved" ;
+    rdfs:comment "Not shown on the public page." .
+ml:PrivateNotes a schema:CreativeWork ;
+    rdfs:label "unpublished source" ;
+    rdfs:comment "Placeholder source. Replace with a public URL once a page exists." .
+ml:doNotClaim a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "A claim the answer model must never make about this node." .
+# Confidence for ml:Unapproved edges (overrides the 0.7 floor above):
+#  0.9 = the notes say she already confirmed it as accurate for her resume
+#  0.8 = stated plainly in the notes
+#  0.5 = marked 'to confirm', 'led or owned', 'contributed or influenced', or 'unconfirmed'

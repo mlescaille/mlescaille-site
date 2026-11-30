@@ -6,12 +6,14 @@ interface Props {
   description?: string;
   markdownUrl?: string;
   pageStructuredData?: Record<string, unknown>;
+  bare?: boolean;
 }
 const {
   title = 'Mari Lescaille',
   description = 'Staff software engineer and poet. Essays, explorable systems, poems in two languages.',
   markdownUrl,
   pageStructuredData,
+  bare = false,
 } = Astro.props;
 
 const path = Astro.url.pathname;
@@ -20,6 +22,7 @@ const nav = [
   { href: '/poetry', label: 'Poetry' },
   { href: '/speaking/', label: 'Speaking & Media' },
   { href: '/about', label: 'About' },
+  { href: '/ask', label: 'Ask' },
 ];
 const isCurrent = (href: string) => {
   const clean = href.replace(/\/$/, '');
@@ -168,6 +171,9 @@ const structuredData = {
 </style>
 </head>
 <body>
+{bare ? (
+  <slot />
+) : (
 <div class="wrap">
   <header class="site">
     <div class="site-identity">
@@ -201,6 +207,7 @@ const structuredData = {
     </span>
   </div>
 </footer>
+)}
 <Analytics />
 </body>
 </html>

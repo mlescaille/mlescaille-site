@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "node scripts/build-lore.mjs && astro build && node scripts/vercel-lore-routes.mjs",
     "preview": "astro preview",
+    "test": "node --test tests/paper-walk.test.mjs",
     "check:agent-ready": "node scripts/check-agent-ready.mjs"
   },
   "dependencies": {
@@ -16,6 +17,7 @@
     "@vercel/analytics": "^2.0.1",
     "astro": "^5.0.0",
     "mermaid": "^11.16.0",
+    "oxigraph": "^0.5.13",
     "rehype-external-links": "^3.0.0"
   }
 }

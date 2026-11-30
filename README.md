@@ -11,6 +11,21 @@ plain Markdown from the `index.md` alternative advertised by each local work.
 ## Run locally
     npm install
     npm run dev        # http://localhost:4321
+    npm test           # paper-walk graph, no API key
+
+## Ask
+
+`/ask` is a paper walk over the public graph in `graph/public.ttl` (plus
+`graph/ontology.ttl`). Oxigraph answers only vetted SPARQL templates. A
+question can select a template and a slot from a closed list. It cannot
+send its own query. Every answer shows the hops it walked and the public
+page or repository they cite. A missing page is "not written up yet."
+Facts still marked draft wear a badge. Confirmed edges do not.
+
+There is no model key. Optional limits, unchanged: `ASK_MAX_QUESTION_CHARS`,
+`ASK_RATE_LIMIT_MAX`, `ASK_RATE_LIMIT_WINDOW_MS`, `ASK_DAILY_REQUEST_CAP`.
+The server log is one JSON line (time, outcome, template, step count, status).
+It does not include the question.
 
 ## Publish a new article (the whole workflow)
 1. Create `src/content/work/my-article.md`:
