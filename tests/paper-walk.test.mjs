@@ -6,11 +6,11 @@ import { routeQuestion } from '../src/ask/questions.mjs';
 import { answerQuestion } from '../src/ask/walk.mjs';
 
 const QUESTIONS = [
-  ['Show me leadership.', 'skill_evidence', 21],
-  ['What has she built with agents?', 'skill_evidence', 13],
+  ['Show me leadership.', 'skill_evidence', 25],
+  ['What has she built with agents?', 'skill_evidence', 14],
   ['How does she handle incidents?', 'skill_evidence', 1],
   ['Where has she worked?', 'roles', 9],
-  ['What has she driven end to end?', 'drove', 18],
+  ['What has she driven end to end?', 'drove', 21],
   ['Tell me about Agent License.', 'neighbors', 10],
   ['What did the authorization eval find?', 'neighbors', 10],
   ['How does she get buy-in for a big change?', 'causes', 5],
@@ -20,8 +20,8 @@ const QUESTIONS = [
   ['How does she interview engineers?', 'skill_evidence', 3],
   ['What tools does she use most?', 'tools', 12],
   ['Has she founded anything?', 'skill_evidence', 6],
-  ['What was she doing in 2020?', 'in_year', 33],
-  ['What was she doing in 2016?', 'in_year', 27],
+  ['What was she doing in 2020?', 'in_year', 37],
+  ['What was she doing in 2016?', 'in_year', 31],
 ];
 
 test('the eight public templates match the recorded row counts', async () => {
@@ -34,13 +34,13 @@ test('the eight public templates match the recorded row counts', async () => {
   }
 });
 
-test('2020 has six dated rows and twenty-seven date gaps; 2016 is only gaps', async () => {
+test('2020 has six dated rows and thirty-one date gaps; 2016 is only gaps', async () => {
   const y2020 = (await runTemplate('in_year', { year: 2020 })).rows;
   const y2016 = (await runTemplate('in_year', { year: 2016 })).rows;
   assert.equal(y2020.filter(row => row.status === 'in').length, 6);
-  assert.equal(y2020.filter(row => row.status === 'dates unknown').length, 27);
+  assert.equal(y2020.filter(row => row.status === 'dates unknown').length, 31);
   assert.equal(y2016.filter(row => row.status === 'in').length, 0);
-  assert.equal(y2016.filter(row => row.status === 'dates unknown').length, 27);
+  assert.equal(y2016.filter(row => row.status === 'dates unknown').length, 31);
   assert.ok(y2020.some(row => row.status === 'in' && row.to === 'Senior Software Engineer'));
   assert.ok(y2020.some(row => row.status === 'in' && row.to === 'Survata (now Upwave)'));
 });
@@ -58,7 +58,8 @@ test('leadership cites the identity connections platform once, with the new evid
   assert.match(blob, /\/writing\/chop-wood-carry-water\//);
   assert.equal(blob.includes('identity graph'), false);
   assert.equal(/mari-account|\/kg\//.test(blob), false);
-  assert.equal(/\bprivate\b/i.test(blob), false);
+  assert.equal(/private\.ttl|review mode|private notes/i.test(blob), false);
+  assert.match(blob, /keeping internal identity private/);
   const led = answer.steps.find(step => step.edge === 'e:relplat-led');
   const envisioned = answer.steps.find(step => step.edge === 'e:relplat-envisioned');
   assert.equal(led.confirmed, true);
@@ -85,26 +86,34 @@ test('leadership cites the identity connections platform once, with the new evid
     'Intro to APIs class for HBCU students',
     'Software workshop for entrepreneurs in Panama, with Venture 2 Impact',
     'One-to-one mentoring of a university student on leading team projects',
+    "The org's cost-efficiency initiative",
+    "The org's Engineer Expectations framework",
+    'AI-native, spec-first build workflow, published as an internal playbook',
+    'Platform that connects consumer identity to third parties',
   ];
   for (const title of titles) {
     const cards = answer.cards.filter(card => card.title === title);
     assert.equal(cards.length, 1, title);
   }
-  const unpublished = [
+  assert.equal(answer.cards.length, 18);
+  for (const title of [
     'Getting every client team to send sign-outs through one server API',
     'Push for a long-term design for device naming instead of only a quick fix',
     'Mentoring early-career engineers',
     'Ask each team for one named owner, and bring a written rationale and product backing',
-  ];
-  for (const title of unpublished) {
+    "The org's cost-efficiency initiative",
+    "The org's Engineer Expectations framework",
+    'AI-native, spec-first build workflow, published as an internal playbook',
+    'Platform that connects consumer identity to third parties',
+  ]) {
     const card = answer.cards.find(item => item.title === title);
-    assert.equal(card.badge, 'draft', title);
-    assert.deepEqual(card.pages, [], title);
+    assert.equal(card.badge, 'confirmed', title);
+    assert.equal(card.confidence, '', title);
     assert.deepEqual(card.sources, [], title);
-    assert.equal(card.gap, true, title);
-    assert.match(answer.gap, new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.deepEqual(card.pages, [], title);
   }
-  assert.match(answer.gap, /Not written up yet/);
+  const chain = answer.cards.find(card => card.title.startsWith('Carry one proposal'));
+  assert.equal(chain.badge, 'draft');
   const narrow = answer.cards.find(card => card.title === 'Narrow the scope while alignment was still in progress');
   assert.equal(narrow.gap, false);
   assert.ok(narrow.sources.some(url => url.includes('/writing/chop-wood-carry-water/')));
@@ -164,12 +173,12 @@ test('2020 copy does not treat undated edges as that year', async () => {
   const answer = await answerQuestion('What was she doing in 2020?');
   assert.match(answer.paragraphs.join(' '), /Senior Software Engineer at Netflix, 2020-09 – 2025/);
   assert.match(answer.paragraphs.join(' '), /Survata \(now Upwave\)/);
-  assert.match(answer.gap, /27 dates not written up/);
+  assert.match(answer.gap, /31 dates not written up/);
   assert.equal(answer.cards.some(card => card.when === '' && /unknown/.test(card.title)), false);
   assert.ok(answer.cards.every(card => card.badge === 'confirmed' || card.badge === 'draft'));
   assert.equal(answer.cards.some(card => /ATORGANIZATION|HELDROLE|CONTRIBUTEDTO/.test((card.relations || []).join(' '))), false);
   const undated = answer.steps.filter(step => step.status === 'dates unknown');
-  assert.equal(undated.length, 27);
+  assert.equal(undated.length, 31);
   assert.ok(undated.every(step => step.gap));
   assert.equal(answer.cards.length < undated.length, true);
 });
@@ -198,13 +207,13 @@ test('the read-only guard rejects updates', () => {
 
 test('the public graph matches the recorded census', async () => {
   const count = async sparql => Number((await runSparql(`${PREFIXES}\n${sparql}`))[0].n);
-  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1842);
-  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 128);
+  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1924);
+  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 132);
   assert.equal(await count('SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ml:Todo }'), 18);
   assert.equal(await count(`SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {
     VALUES ?t { ml:Tool ml:Skill ml:Page ml:Project ml:Decision ml:Story ml:Role schema:Organization schema:Person ml:Repo }
     ?s a ?t
-  }`), 121);
+  }`), 126);
 });
 
 test('the new leadership questions stay on the closed skill list', async () => {
@@ -221,10 +230,11 @@ test('the new leadership questions stay on the closed skill list', async () => {
   const leadership = routeQuestion('Show me leadership.');
   assert.deepEqual(leadership.slots.skills, ['sk-technical-leadership', 'sk-alignment', 'sk-community', 'sk-cross-team-influence', 'sk-growing-engineers', 'sk-teaching']);
   const acrossAnswer = await answerQuestion('How does she lead across teams?');
+  assert.equal(acrossAnswer.steps.length, 14);
   assert.ok(acrossAnswer.cards.some(card => card.title === 'Getting every client team to send sign-outs through one server API'));
   assert.equal(acrossAnswer.cards.filter(card => card.title === 'Identity connections platform').length, 1);
   const mentorAnswer = await answerQuestion('Has she mentored people?');
-  assert.ok(mentorAnswer.steps.length >= 5);
+  assert.equal(mentorAnswer.steps.length, 7);
   for (const title of [
     'Intro to APIs class for HBCU students',
     'Software workshop for entrepreneurs in Panama, with Venture 2 Impact',
@@ -234,10 +244,12 @@ test('the new leadership questions stay on the closed skill list', async () => {
     assert.equal(mentorAnswer.cards.filter(card => card.title === title).length, 1, title);
   }
   const taughtAnswer = await answerQuestion('What has she taught?');
-  assert.equal(taughtAnswer.steps.length, 4);
+  assert.equal(taughtAnswer.steps.length, 5);
   assert.equal(JSON.stringify(mentorAnswer).includes('identity graph'), false);
   const y2022 = (await runTemplate('in_year', { year: 2022 })).rows;
   const y2025 = (await runTemplate('in_year', { year: 2025 })).rows;
+  assert.equal(y2022.filter(row => row.status === 'in').length, 5);
+  assert.equal(y2025.filter(row => row.status === 'in').length, 8);
   assert.ok(y2022.some(row => row.status === 'in' && row.to === 'Intro to APIs class for HBCU students'));
   assert.ok(y2025.some(row => row.status === 'in' && row.to === 'Software workshop for entrepreneurs in Panama, with Venture 2 Impact'));
   assert.ok(y2025.some(row => row.status === 'in' && row.to === 'One-to-one mentoring of a university student on leading team projects'));

@@ -633,57 +633,57 @@
 :proj-client-signout-coverage a ml:Project ; ml:dayJob true ;
     schema:name "Getting every client team to send sign-outs through one server API" ;
     schema:description "A multi-quarter effort across mobile, TV and web teams so that a member-facing list of signed-in devices matched reality." ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
 
 :dec-one-owner-per-team a ml:Decision ; ml:dayJob true ;
     schema:name "Ask each team for one named owner, and bring a written rationale and product backing" ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
 
 :mari ml:led :proj-client-signout-coverage ~ e:signout-push-led {|
     ml:impact "Led a multi-quarter effort across mobile, TV and web teams, none of them hers, so that every way of signing out reached one server API." ;
-    ml:showsSkill :sk-cross-team-influence, :sk-technical-leadership ; ml:confidence 0.9 ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+    ml:showsSkill :sk-cross-team-influence, :sk-technical-leadership ; ml:confidence 1.0 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
 
 :mari ml:owned :dec-one-owner-per-team ~ e:one-owner-owned {|
     ml:impact "Asked each team for one designated person to follow up with, instead of tracking 'the team'." ;
-    ml:showsSkill :sk-cross-team-influence, :sk-alignment ; ml:confidence 0.9 ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+    ml:showsSkill :sk-cross-team-influence, :sk-alignment ; ml:confidence 1.0 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
 
 :dec-one-owner-per-team ml:ledTo :proj-client-signout-coverage ~ e:one-owner-led-to {|
     ml:impact "One owner per team made steady follow-up possible over several quarters." ;
-    ml:showsSkill :sk-cross-team-influence ; ml:confidence 0.9 ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+    ml:showsSkill :sk-cross-team-influence ; ml:confidence 1.0 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
 
 # ---- A long-term design for device names
 :proj-device-naming a ml:Project ; ml:dayJob true ;
     schema:name "Member-facing device names, designed to last" ;
     schema:description "The names members see for their own devices on an account page, later reused by another feature." ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
 
 :dec-long-term-naming a ml:Decision ; ml:dayJob true ;
     schema:name "Push for a long-term design for device naming instead of only a quick fix" ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
 
 :mari ml:owned :dec-long-term-naming ~ e:naming-owned {|
     ml:impact "Argued for the long-term design over a quick product fix; the team shipped both." ;
-    ml:showsSkill :sk-architecture, :sk-cross-team-influence ; ml:confidence 0.9 ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+    ml:showsSkill :sk-architecture, :sk-cross-team-influence ; ml:confidence 1.0 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
 
 :dec-long-term-naming ml:ledTo :proj-device-naming ~ e:naming-led-to {|
     ml:impact "A later feature was built on the same design instead of starting over." ;
-    ml:showsSkill :sk-architecture ; ml:confidence 0.8 ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
 
 # ---- Growing engineers
 :proj-engineer-growth a ml:Project ; ml:dayJob true ;
     schema:name "Mentoring early-career engineers" ;
     schema:description "Design coaching, code review and sponsorship for engineers early in their careers." ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft .
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
 
 :mari ml:owned :proj-engineer-growth ~ e:mentoring-owned {|
     ml:impact "Mentored several engineers, most of them early in their careers, through promotion." ;
-    ml:showsSkill :sk-growing-engineers, :sk-technical-leadership ; ml:confidence 0.8 ;
-    ml:source :mari-account-2026-11 ; ml:review ml:Draft |} .
+    ml:showsSkill :sk-growing-engineers, :sk-technical-leadership ; ml:confidence 1.0 ;
+    ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
 
 # ---- More from the published Chop Wood essay
 :dec-narrow-scope a ml:Decision ; ml:dayJob true ;
@@ -727,7 +727,7 @@
 :confirmed-2026-11-29 a schema:CreativeWork ;
     schema:name "Mari's decision, 29 November 2026" ;
     schema:datePublished "2026-11-29"^^xsd:date ;
-    schema:description "Mari said the device migration is fine to publish because it is on her LinkedIn and resume, and that volunteer teaching, API classes and workshops must be public." ;
+    schema:description "Mari said the device migration is fine to publish because it is on her LinkedIn and resume, and that volunteer teaching, API classes and workshops must be public. On the same day, answering the ship card, she confirmed the sign-out coverage push, the long-term device-naming design and mentoring through promotion, and approved publishing four more lines worded as on her resume with no numbers: cost efficiency, Engineer Expectations, the AI-native spec-first workflow, and the third-party identifier platform." ;
     ml:review ml:Draft .
 
 :linkedin-profile-2026-10-23 a schema:CreativeWork ;
@@ -801,3 +801,53 @@
     ml:showsSkill :sk-growing-engineers, :sk-teaching ; ml:confidence 0.8 ;
     ml:source :mari-account-2026-11, :confirmed-2026-11-29 ; ml:review ml:Draft ;
     ml:validFrom "2023"^^xsd:gYear ; ml:validUntil "2025"^^xsd:gYear |} .
+
+# ======================================================================
+# 29 Nov 2026, ship card. Mari approved four more lines, worded as on her
+# resume with no numbers, figures, service names or team detail.
+# Source: her resume (/workspace/resume/Mari_Lescaille_Resume.md and the v3 /
+# mari_edit variants) and her confirmation. Neither has a public URL.
+# ======================================================================
+
+:sk-cost-efficiency a ml:Skill ; schema:name "Cost efficiency" ;
+    ml:source :resume-general ; ml:review ml:Confirmed .
+
+:proj-cost-efficiency a ml:Project ; ml:dayJob true ;
+    schema:name "The org's cost-efficiency initiative" ;
+    schema:description "An org-wide effort to find and run savings projects across engineering teams." ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
+
+:proj-engineer-expectations a ml:Project ; ml:dayJob true ;
+    schema:name "The org's Engineer Expectations framework" ;
+    schema:description "A framework that defines decision-making roles by engineering level." ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
+
+:proj-ai-workflow a ml:Project ; ml:dayJob true ;
+    schema:name "AI-native, spec-first build workflow, published as an internal playbook" ;
+    schema:description "A way of building a service from reviewed specs with AI assistance, later written up as an internal playbook for other teams." ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
+
+:proj-partner-platform a ml:Project ; ml:dayJob true ;
+    schema:name "Platform that connects consumer identity to third parties" ;
+    schema:description "A platform that links consumer identity to outside partners while keeping internal identity private. New partners are onboarded through configuration, with no code deploys." ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed .
+
+:mari ml:led :proj-cost-efficiency ~ e:cost-led {|
+    ml:impact "Led the org's cost-efficiency initiative, scoping savings projects and tracking each team's progress." ;
+    ml:showsSkill :sk-cost-efficiency, :sk-technical-leadership, :sk-cross-team-influence ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+
+:mari ml:contributedTo :proj-engineer-expectations ~ e:expectations-contrib {|
+    ml:impact "Co-authored the org's Engineer Expectations framework, which defines decision-making roles by level." ;
+    ml:showsSkill :sk-technical-leadership, :sk-growing-engineers ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+
+:mari ml:owned :proj-ai-workflow ~ e:ai-workflow-owned {|
+    ml:impact "Built with an AI-native, spec-first workflow that was later published as an internal playbook." ;
+    ml:showsSkill :sk-ai-assisted-dev, :sk-technical-leadership, :sk-writing ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+
+:mari ml:led :proj-partner-platform ~ e:partner-platform-led {|
+    ml:impact "Proposed and led a team of three building a platform that connects consumer identity to third parties while keeping internal identity private." ;
+    ml:showsSkill :sk-technical-leadership, :sk-architecture, :sk-cross-team-influence ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
