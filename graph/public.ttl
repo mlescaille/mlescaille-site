@@ -860,5 +860,47 @@
 :confirmed-2026-11-30 a schema:CreativeWork ;
     schema:name "Mari's decision, 30 November 2026" ;
     schema:datePublished "2026-11-30"^^xsd:date ;
-    schema:description "Mari said to confirm the facts about Lore, and said she left Survata in August 2020 and joined Netflix on 28 September 2020." ;
+    schema:description "Mari said to confirm the facts about Lore, and said she left Survata in August 2020 and joined Netflix on 28 September 2020. She also said that what she has built with agents includes two admin UIs (one for the third-party identifier platform, one for the identity connections platform, which let operators run control-plane actions) and the LLM translation of questions into queries over an RDF graph." ;
     ml:review ml:Draft .
+
+# ======================================================================
+# 30 Nov 2026: what she has built with agents. Mari said it should include
+# the admin UI for the third-party identifier platform, the admin UI for the
+# identity connections platform that allowed control-plane actions, and the
+# translation using an LLM to RDF. Worded generically: no internal service
+# or UI names, no numbers. See her resume (LLM natural-language query
+# interface over an RDF/SPARQL knowledge graph for admin use cases).
+# ======================================================================
+
+:sk-llm-integration a ml:Skill ; schema:name "LLM integration" ;
+    ml:source :resume-general ; ml:review ml:Confirmed .
+
+:proj-partner-admin-ui a ml:Project ; ml:dayJob true ;
+    schema:name "Admin UI for a third-party identifier platform" ;
+    schema:description "A self-service admin UI where teams create and manage their own partner configurations without engineering help. Built with AI agents." ;
+    ml:source :confirmed-2026-11-30 ; ml:review ml:Confirmed .
+
+:proj-connections-admin-ui a ml:Project ; ml:dayJob true ;
+    schema:name "Admin UI for the identity connections platform" ;
+    schema:description "An admin UI that lets operators run control-plane actions on the identity connections platform. Built with AI agents." ;
+    ml:source :confirmed-2026-11-30 ; ml:review ml:Confirmed .
+
+:proj-llm-to-query a ml:Project ; ml:dayJob true ;
+    schema:name "LLM translation of plain-English questions into queries over an RDF knowledge graph" ;
+    schema:description "An LLM turns a plain-English question into a read-only query over an RDF knowledge graph, for admin use cases. The query is grounded in the graph's schema and checked before it runs: mutations are blocked and result limits are capped." ;
+    ml:source :resume-general, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
+
+:mari ml:owned :proj-partner-admin-ui ~ e:partner-admin-ui-owned {|
+    ml:impact "Built an admin UI with AI agents for a third-party identifier platform, so teams can set up their own partner configurations." ;
+    ml:showsSkill :sk-ai-assisted-dev ; ml:confidence 1.0 ;
+    ml:source :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+
+:mari ml:owned :proj-connections-admin-ui ~ e:connections-admin-ui-owned {|
+    ml:impact "Built an admin UI with AI agents for the identity connections platform that lets operators run control-plane actions." ;
+    ml:showsSkill :sk-ai-assisted-dev ; ml:confidence 1.0 ;
+    ml:source :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+
+:mari ml:owned :proj-llm-to-query ~ e:llm-to-query-owned {|
+    ml:impact "Used an LLM to translate plain-English questions into read-only, validated queries over an RDF knowledge graph, for admin use cases." ;
+    ml:showsSkill :sk-ai-assisted-dev, :sk-llm-integration ; ml:confidence 1.0 ;
+    ml:source :resume-general, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
