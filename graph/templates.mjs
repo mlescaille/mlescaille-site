@@ -68,11 +68,12 @@ WHERE { ?p ml:builtWith ?t ~ ?e . ?t schema:name ?tool . ?p schema:name ?pname .
 GROUP BY ?tool ORDER BY DESC(?projects) ?tool LIMIT 12`,
 
   // T5: what led to / unblocked a node.
-  causes: ({ node, review }) => `SELECT ?cause ?type ?kind ?conf ?impact
+  causes: ({ node, review }) => `SELECT ?cause ?type ?kind ?conf ?impact ?e ?to
 WHERE {
   VALUES ?k { ml:ledTo ml:unblocked }
   ?c ?k :${node} ~ ?e {| ml:confidence ?conf ; ml:impact ?impact |} .
   ?c a ?t ; schema:name ?cause .
+  :${node} schema:name ?to .
   ${hide(review, "?e", "?c")}
   BIND(STRAFTER(STR(?t), "#") AS ?type) BIND(STRAFTER(STR(?k), "#") AS ?kind)
 }

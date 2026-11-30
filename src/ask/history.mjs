@@ -1,0 +1,67 @@
+export const HISTORY_KEY = 'ask-paper-walk';
+
+export function normalizeHistory(value) {
+  if (!Array.isArray(value)) return [];
+  return value.filter(item =>
+    item
+    && typeof item === 'object'
+    && typeof item.question === 'string'
+    && item.question.trim()
+    && item.body
+    && typeof item.body === 'object'
+    && !Array.isArray(item.body)
+  ).slice(0, 12);
+}
+
+export function remember(history, question, body) {
+  const text = String(question || '').trim();
+  const prior = normalizeHistory(history).filter(item => item.question !== text);
+  if (!text || !body || typeof body !== 'object') return prior;
+  return [{ question: text, body }, ...prior].slice(0, 12);
+}
+
+export function historyLine(item) {
+  const steps = Array.isArray(item?.body?.steps)
+    ? item.body.steps.filter(step => step && typeof step === 'object')
+    : [];
+  const edges = steps.length;
+  const gaps = steps.filter(step => step.gap).length;
+  if (!edges && gaps) return 'gap';
+  const gapNote = gaps ? ` · ${gaps} gap` : '';
+  return `today · ${edges} edge${edges === 1 ? '' : 's'}${gapNote}`;
+}
+
+export function prepareView(body) {
+  const steps = Array.isArray(body?.steps)
+    ? body.steps.filter(step => step && typeof step === 'object')
+    : [];
+  const rawCards = Array.isArray(body?.cards) ? body.cards : steps.filter(step => step.status !== 'dates unknown');
+  return {
+    searched: typeof body?.searched === 'string' ? body.searched : '',
+    counts: body?.counts && typeof body.counts === 'object' ? body.counts : { edges: steps.length, pages: 0 },
+    ms: Number(body?.ms) || 0,
+    cards: rawCards.filter(card => card && typeof card === 'object'),
+    paragraphs: Array.isArray(body?.paragraphs) ? body.paragraphs.filter(text => typeof text === 'string') : [],
+    steps,
+    gap: typeof body?.gap === 'string' ? body.gap : '',
+    files: {
+      pages: Array.isArray(body?.files?.pages) ? body.files.pages.filter(file => file && typeof file === 'object') : [],
+      repos: Array.isArray(body?.files?.repos) ? body.files.repos.filter(file => file && typeof file === 'object') : [],
+    },
+  };
+}
+
+export function readStoredHistory(target) {
+  const stores = [target?.sessionStorage, target?.localStorage];
+  for (const store of stores) {
+    if (!store) continue;
+    try {
+      const raw = store.getItem(HISTORY_KEY);
+      if (!raw) continue;
+      return normalizeHistory(JSON.parse(raw));
+    } catch {
+      // A stale or unreadable entry must not block the page.
+    }
+  }
+  return [];
+}

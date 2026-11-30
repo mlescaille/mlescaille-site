@@ -5,6 +5,7 @@ import {
   pagePath,
   reviewByIri,
   reviewByName,
+  orgEdgeReview,
   roleEdgeReview,
   runTemplate,
   sourcesFor,
@@ -120,9 +121,14 @@ async function stepsFor(route, rows) {
     const known = rows.filter(row => row.status === 'in');
     const unknown = rows.filter(row => row.status === 'dates unknown');
     const roles = await roleEdgeReview();
+    const orgs = await orgEdgeReview();
     const names = await reviewByName();
     return [...known, ...unknown].map((row, index) => {
-      const edgeState = row.kind === 'heldRole' ? roles.get(row.to) : '';
+      const edgeState = row.kind === 'heldRole'
+        ? roles.get(row.to)
+        : row.kind === 'atOrganization'
+          ? orgs.get(row.from)
+          : '';
       return {
         n: index + 1,
         from: row.from,
@@ -184,14 +190,19 @@ async function stepsFor(route, rows) {
     return built.map((step, index) => ({ ...step, n: index + 1 }));
   }
 
-  const edgeIris = rows.map(row => row.edge).filter(Boolean);
+  const edgeOf = row => row.edge || row.e || '';
+  const edgeIris = rows.map(edgeOf).filter(Boolean);
   const sources = await sourcesFor(edgeIris);
-  const reviews = await Promise.all(rows.map(row => stepReview(row.edge, row.to || row.what || row.other || row.tool || row.cause, '')));
+  const reviews = await Promise.all(rows.map(row => stepReview(edgeOf(row), row.to || row.what || row.other || row.tool || row.cause, '')));
   return rows.map((row, index) => {
-    const pages = pagesOf(row);
     const review = reviews[index];
+    const edgeIri = edgeOf(row);
+    const httpSources = sources.get(edgeIri) ?? [];
+    let pages = pagesOf(row);
+    if (route.template === 'causes' && pages.length === 0) {
+      pages = httpSources.map(pagePath).filter(url => url.startsWith('/'));
+    }
     const labelTo = row.to || row.what || row.other || row.cause || row.tool || '';
-    const httpSources = sources.get(row.edge) ?? [];
     const noPage = route.template === 'skill_evidence' && pages.length === 0 && httpSources.length === 0;
     return {
       n: index + 1,
@@ -202,7 +213,7 @@ async function stepsFor(route, rows) {
       impact: row.impact || '',
       pages,
       sources: httpSources,
-      edge: edgeLabel(row.edge || ''),
+      edge: edgeLabel(edgeIri),
       status: '',
       start: row.start || '',
       end: row.end || '',
@@ -354,12 +365,25 @@ function evidenceCards(steps) {
   });
 }
 
+function causeCards(steps) {
+  return steps.map((step, index) => ({
+    n: index + 1,
+    title: step.from || step.to,
+    relations: [humanKind(step.kind)].filter(Boolean),
+    badge: step.confirmed ? 'confirmed' : 'draft',
+    detail: step.to && step.to !== step.from ? step.to : '',
+    when: '',
+    confidence: shownConfidence(step.conf),
+    pages: step.pages,
+    sources: step.sources,
+    gap: step.gap,
+  }));
+}
+
 function cardsFor(route, steps) {
   if (route.template === 'roles') return steps.map(roleCard);
   if (route.template === 'in_year') return yearCards(steps);
-  if (route.template === 'skill_evidence' || route.template === 'neighbors' || route.template === 'causes' || route.template === 'drove') {
-    return evidenceCards(steps);
-  }
+  if (route.template === 'causes') return causeCards(steps);
   return evidenceCards(steps);
 }
 
@@ -373,6 +397,9 @@ function paragraphsFor(route, steps, cards, rows) {
   }
   if (route.template === 'tools') {
     return rows.map(row => `${row.tool}, used in ${row.projects} project${row.projects === '1' ? '' : 's'}: ${row.usedIn}.`);
+  }
+  if (route.template === 'causes') {
+    return steps.map(step => step.impact).filter(Boolean);
   }
   return paragraphsByTarget(steps);
 }

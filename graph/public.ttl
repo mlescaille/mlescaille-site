@@ -60,12 +60,12 @@
     ml:source :resume-general, :confirmed-dates-2026-11-27, <https://www.mlescaille.com/about/> ; ml:review ml:Draft .
 
 :role-netflix-senior a ml:Role ; ml:dayJob true ;
-    schema:roleName "Senior Software Engineer" ; schema:startDate "2020-09"^^xsd:gYearMonth ; schema:endDate "2025"^^xsd:gYear ;
-    schema:description "Earlier Netflix title. Resume files agree she started in September 2020; they disagree on the end month (March 2025 in the general resume, May 2025 in the 20 October 2026 Mercury resume), so only the year is recorded." ;
-    ml:source :resume-general ; ml:review ml:Draft .
+    schema:roleName "Senior Software Engineer" ; schema:startDate "2020-09-28"^^xsd:date ; schema:endDate "2025"^^xsd:gYear ;
+    schema:description "Earlier Netflix title. She joined Netflix on 28 September 2020 (her confirmation, 30 November 2026). Resume files disagree on the end month (March 2025 in the general resume, May 2025 in the 20 October 2026 Mercury resume), so only the year is recorded." ;
+    ml:source :resume-general, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
 
 :role-upwave a ml:Role ; ml:dayJob true ;
-    schema:roleName "Software Engineer" ; schema:startDate "2017-10"^^xsd:gYearMonth ; schema:endDate "2020-09"^^xsd:gYearMonth ;
+    schema:roleName "Software Engineer" ; schema:startDate "2017-10"^^xsd:gYearMonth ; schema:endDate "2020-08"^^xsd:gYearMonth ;
     schema:description "Production database migrations, shared libraries, documentation culture, and a code-reading interview." ;
     ml:source :resume-general, :confirmed-dates-2026-11-27, <https://www.mlescaille.com/about/> ; ml:review ml:Draft .
 
@@ -105,12 +105,12 @@
     ml:source :resume-general, :confirmed-dates-2026-11-27, <https://www.mlescaille.com/about/> ; ml:review ml:Confirmed ;
     ml:validFrom "2025-04"^^xsd:gYearMonth |} .
 :mari ml:heldRole :role-netflix-senior ~ e:held-netflix-senior {|
-    ml:confidence 1.0 ; ml:source :resume-general ; ml:review ml:Draft ;
-    ml:validFrom "2020-09"^^xsd:gYearMonth ; ml:validUntil "2025"^^xsd:gYear |} .
+    ml:confidence 1.0 ; ml:source :resume-general, :confirmed-2026-11-30 ; ml:review ml:Confirmed ;
+    ml:validFrom "2020-09-28"^^xsd:date ; ml:validUntil "2025"^^xsd:gYear |} .
 :mari ml:heldRole :role-upwave ~ e:held-upwave {|
     ml:confidence 1.0 ;
-    ml:source :resume-general, :confirmed-dates-2026-11-27, <https://www.mlescaille.com/about/> ; ml:review ml:Confirmed ;
-    ml:validFrom "2017-10"^^xsd:gYearMonth ; ml:validUntil "2020-09"^^xsd:gYearMonth |} .
+    ml:source :resume-general, :confirmed-dates-2026-11-27, :confirmed-2026-11-30, <https://www.mlescaille.com/about/> ; ml:review ml:Confirmed ;
+    ml:validFrom "2017-10"^^xsd:gYearMonth ; ml:validUntil "2020-08"^^xsd:gYearMonth |} .
 :mari ml:heldRole :role-uci-developer ~ e:held-uci-dev {|
     ml:confidence 1.0 ; ml:source :resume-general ; ml:review ml:Draft ;
     ml:validFrom "2011-09"^^xsd:gYearMonth ; ml:validUntil "2015-09"^^xsd:gYearMonth |} .
@@ -124,12 +124,12 @@
     ml:source :resume-general, :confirmed-dates-2026-11-27, <https://www.mlescaille.com/about/> ; ml:review ml:Confirmed ;
     ml:validFrom "2025-04"^^xsd:gYearMonth |} .
 :role-netflix-senior ml:atOrganization :org-netflix ~ e:at-netflix-senior {|
-    ml:confidence 1.0 ; ml:source :resume-general ; ml:review ml:Draft ;
-    ml:validFrom "2020-09"^^xsd:gYearMonth ; ml:validUntil "2025"^^xsd:gYear |} .
+    ml:confidence 1.0 ; ml:source :resume-general, :confirmed-2026-11-30 ; ml:review ml:Confirmed ;
+    ml:validFrom "2020-09-28"^^xsd:date ; ml:validUntil "2025"^^xsd:gYear |} .
 :role-upwave ml:atOrganization :org-upwave ~ e:at-upwave {|
     ml:confidence 1.0 ;
-    ml:source :resume-general, :confirmed-dates-2026-11-27, <https://www.mlescaille.com/about/> ; ml:review ml:Confirmed ;
-    ml:validFrom "2017-10"^^xsd:gYearMonth ; ml:validUntil "2020-09"^^xsd:gYearMonth |} .
+    ml:source :resume-general, :confirmed-dates-2026-11-27, :confirmed-2026-11-30, <https://www.mlescaille.com/about/> ; ml:review ml:Confirmed ;
+    ml:validFrom "2017-10"^^xsd:gYearMonth ; ml:validUntil "2020-08"^^xsd:gYearMonth |} .
 :role-uci-developer ml:atOrganization :org-uci ~ e:at-uci-dev {|
     ml:confidence 1.0 ; ml:source :resume-general ; ml:review ml:Draft ;
     ml:validFrom "2011-09"^^xsd:gYearMonth ; ml:validUntil "2015-09"^^xsd:gYearMonth |} .
@@ -191,7 +191,7 @@
 # Repos
 # ======================================================================
 
-:repo-lore a ml:Repo ; schema:name "mlescaille/lore" ; schema:codeRepository <https://github.com/mlescaille/lore> ; schema:programmingLanguage "TypeScript" ; ml:source <https://github.com/mlescaille/lore> ; ml:review ml:Draft .
+:repo-lore a ml:Repo ; schema:name "mlescaille/lore" ; schema:codeRepository <https://github.com/mlescaille/lore> ; schema:programmingLanguage "TypeScript" ; ml:source <https://github.com/mlescaille/lore>, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
 :repo-authz-evals a ml:Repo ; schema:name "mlescaille/authz-agent-evals" ; schema:codeRepository <https://github.com/mlescaille/authz-agent-evals> ; schema:programmingLanguage "Python" ; ml:source <https://github.com/mlescaille/authz-agent-evals> ; ml:review ml:Draft .
 :repo-agent-town a ml:Repo ; schema:name "mlescaille/agent-town" ; schema:codeRepository <https://github.com/mlescaille/agent-town> ; schema:programmingLanguage "TypeScript" ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Draft .
 :repo-site a ml:Repo ; schema:name "mlescaille/mlescaille-site" ; schema:codeRepository <https://github.com/mlescaille/mlescaille-site> ; schema:programmingLanguage "Astro" ; ml:source <https://github.com/mlescaille/mlescaille-site> ; ml:review ml:Draft .
@@ -208,7 +208,7 @@
 <https://www.mlescaille.com/writing/debugging-map-territory/> a ml:Page ; schema:name "Debugging: the map is not the territory" ; schema:datePublished "2021-11-27"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/debugging-map-territory/> ; ml:source <https://www.mlescaille.com/writing/debugging-map-territory/> ; ml:review ml:Draft .
 <https://www.mlescaille.com/writing/what-is-code-archeology/> a ml:Page ; schema:name "What is code archeology?" ; schema:datePublished "2021-11-29"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/what-is-code-archeology/> ; ml:source <https://www.mlescaille.com/writing/what-is-code-archeology/> ; ml:review ml:Draft .
 <https://www.mlescaille.com/writing/audit-agent-evals/> a ml:Page ; schema:name "On audit-agent evals: looking at code is not enough" ; schema:datePublished "2026-11-20"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/audit-agent-evals/> ; ml:source <https://www.mlescaille.com/writing/audit-agent-evals/> ; ml:review ml:Draft .
-<https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> a ml:Page ; schema:name "Lore: your screenshots as your bio!" ; schema:datePublished "2026-10-28"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft .
+<https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> a ml:Page ; schema:name "Lore: your screenshots as your bio!" ; schema:datePublished "2026-10-28"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Confirmed .
 <https://www.mlescaille.com/writing/abriendo-caminos/> a ml:Page ; schema:name "Abriendo Caminos" ; schema:datePublished "2026-07-20"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/abriendo-caminos/> ; ml:source <https://www.mlescaille.com/writing/abriendo-caminos/> ; ml:review ml:Draft .
 <https://www.mlescaille.com/writing/ai-in-interviews/> a ml:Page ; schema:name "AI in interviews" ; schema:datePublished "2026-07-10"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/ai-in-interviews/> ; ml:source <https://www.mlescaille.com/writing/ai-in-interviews/> ; ml:review ml:Draft .
 <https://www.mlescaille.com/writing/team-programming-interface/> a ml:Page ; schema:name "The Team Programming Interface" ; schema:datePublished "2026-11-04"^^xsd:date ; schema:url <https://www.mlescaille.com/writing/team-programming-interface/> ; ml:source <https://www.mlescaille.com/writing/team-programming-interface/> ; ml:review ml:Draft .
@@ -234,7 +234,7 @@
 :proj-lore a ml:Project ;
     schema:name "Lore" ;
     schema:description "Reads a screenshot roll in the browser and returns a short portrait of what you actually kept. No backend, nothing uploaded." ;
-    ml:source <https://github.com/mlescaille/lore>, <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft .
+    ml:source <https://github.com/mlescaille/lore>, <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
 
 :proj-site a ml:Project ;
     schema:name "mlescaille.com" ;
@@ -306,7 +306,7 @@
 :story-lore a ml:Story ;
     schema:name "Screenshots as an accidental autobiography" ;
     schema:description "Noticing her photo roll was mostly screenshots led to a local-only tool that reads it back." ;
-    ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft .
+    ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
 
 :story-joining-a-team a ml:Story ; ml:dayJob true ;
     schema:name "Taking over existing services on a new team" ;
@@ -342,10 +342,10 @@
     ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft .
 :dec-lore-local-only a ml:Decision ;
     schema:name "Lore runs entirely in the browser: no backend, no account, nothing uploaded" ;
-    ml:source <https://github.com/mlescaille/lore#privacy-model> ; ml:review ml:Draft .
+    ml:source <https://github.com/mlescaille/lore#privacy-model>, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
 :dec-lore-exclusion-first a ml:Decision ;
     schema:name "Run sensitive-data exclusion before any theme, chapter or display" ;
-    ml:source <https://github.com/mlescaille/lore#privacy-model> ; ml:review ml:Draft .
+    ml:source <https://github.com/mlescaille/lore#privacy-model>, :confirmed-2026-11-30 ; ml:review ml:Confirmed .
 :dec-evals-five-runs a ml:Decision ;
     schema:name "Five independent runs per condition, because one run finds about half" ;
     ml:source <https://github.com/mlescaille/authz-agent-evals#audit-conditions> ; ml:review ml:Draft .
@@ -432,7 +432,7 @@
 :mari ml:owned :proj-lore ~ e:lore-owned {|
     ml:impact "Shipped a tool that reads screenshots on-device and never uploads them, live at mlescaille.com/lore." ;
     ml:showsSkill :sk-privacy-by-design, :sk-prototyping ; ml:confidence 1.0 ;
-    ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, <https://github.com/mlescaille/lore> ; ml:review ml:Draft |} .
+    ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, <https://github.com/mlescaille/lore>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
 
 :mari ml:owned :proj-site ~ e:site-owned {|
     ml:impact "Keeps her writing, poetry and talks in one place, readable by people and by agents (llms.txt, Markdown alternates)." ;
@@ -502,19 +502,19 @@
 # ======================================================================
 
 :story-audit-evals ml:ledTo :proj-authz-evals ~ e:hunch-to-evals {| ml:impact "A public reply about identity bugs became a falsifiable experiment." ; ml:showsSkill :sk-agent-evals ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/audit-agent-evals/> ; ml:review ml:Draft |} .
-:story-lore ml:ledTo :proj-lore ~ e:screens-to-lore {| ml:impact "An observation about her own photo roll became a shipped tool and an essay." ; ml:showsSkill :sk-prototyping ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft |} .
+:story-lore ml:ledTo :proj-lore ~ e:screens-to-lore {| ml:impact "An observation about her own photo roll became a shipped tool and an essay." ; ml:showsSkill :sk-prototyping ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
 :story-venusit ml:ledTo :proj-venusit ~ e:post-to-venusit {| ml:impact "Being refused a programming role led to the post that started the community." ; ml:showsSkill :sk-community, :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/abriendo-caminos/> ; ml:review ml:Draft |} .
 :dec-prototype-early ml:unblocked :proj-relationship-platform ~ e:proto-unblocks {| ml:impact "A working demo grounded the debate and made trade-offs visible." ; ml:showsSkill :sk-prototyping, :sk-alignment ; ml:confidence 0.9 ; ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
 :dec-options-framing ml:unblocked :proj-relationship-platform ~ e:frame-unblocks {| ml:impact "Turning a mandate into a choice got skeptical reviewers to engage." ; ml:showsSkill :sk-alignment ; ml:confidence 0.9 ; ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
 :dec-design-docs-as-specs ml:ledTo :proj-relationship-platform ~ e:docs-to-build {| ml:impact "Docs hardened by review became good specs, so the AI-assisted build was short." ; ml:showsSkill :sk-ai-assisted-dev, :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
 :dec-structured-data-model ml:ledTo :proj-data-model-migration ~ e:dm-to-mig {| ml:impact "The structured model enabled finer-grained features and easier framework upgrades." ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/structure-adds-scalability/> ; ml:review ml:Draft |} .
-:dec-lore-local-only ml:ledTo :proj-lore ~ e:local-to-lore {| ml:impact "Screenshots are intimate, so the tool asks for no trust in a cloud." ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore#privacy-model>, <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft |} .
-:dec-lore-exclusion-first ml:ledTo :proj-lore ~ e:excl-to-lore {| ml:impact "Card numbers, medical words and user-chosen words drop whole records before anything is named." ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore#privacy-model> ; ml:review ml:Draft |} .
+:dec-lore-local-only ml:ledTo :proj-lore ~ e:local-to-lore {| ml:impact "Screenshots are intimate, so the tool asks for no trust in a cloud." ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore#privacy-model>, <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+:dec-lore-exclusion-first ml:ledTo :proj-lore ~ e:excl-to-lore {| ml:impact "Card numbers, medical words and user-chosen words drop whole records before anything is named." ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore#privacy-model>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
 :dec-evals-five-runs ml:ledTo :proj-authz-evals ~ e:runs-to-evals {| ml:impact "Reports means and spread instead of a single lucky run." ; ml:showsSkill :sk-agent-evals ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/authz-agent-evals#audit-conditions> ; ml:review ml:Draft |} .
 :dec-evals-narrow-matching ml:ledTo :proj-authz-evals ~ e:match-to-evals {| ml:impact "Stopped remediation asides from crediting neighboring bugs, and says so in the caveats." ; ml:showsSkill :sk-agent-evals ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/authz-agent-evals#caveats> ; ml:review ml:Draft |} .
 :dec-check-outside-agent ml:ledTo :proj-agent-license ~ e:outside-to-license {| ml:impact "The agent cannot approve its own calls; a separate checkpoint does." ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Draft |} .
 :dec-open-ended-interviews ml:ledTo :story-interviewing ~ e:openended-to-story {| ml:impact "The format is what the essay argues for." ; ml:showsSkill :sk-interviewing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ai-in-interviews/> ; ml:review ml:Draft |} .
-:proj-lore ml:ledTo :proj-site ~ e:lore-to-site {| ml:impact "Lore is built into the site at /lore from a pinned commit, with no second deployment." ; ml:showsSkill :sk-architecture ; ml:confidence 0.9 ; ml:source <https://github.com/mlescaille/mlescaille-site> ; ml:review ml:Draft |} .
+:proj-lore ml:ledTo :proj-site ~ e:lore-to-site {| ml:impact "Lore is built into the site at /lore from a pinned commit, with no second deployment." ; ml:showsSkill :sk-architecture ; ml:confidence 0.9 ; ml:source <https://github.com/mlescaille/mlescaille-site>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
 
 # ======================================================================
 # EDGES: documented-in
@@ -535,9 +535,9 @@
 :proj-authz-evals ml:documentedIn :story-audit-evals ~ e:doc-evals-story {| ml:impact "Write-up of the hypothesis and results" ; ml:showsSkill :sk-agent-evals ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/audit-agent-evals/> ; ml:review ml:Draft |} .
 :story-audit-evals ml:documentedIn <https://www.mlescaille.com/writing/audit-agent-evals/> ~ e:doc-evals-page {| ml:impact "Essay" ; ml:showsSkill :sk-authz ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/audit-agent-evals/> ; ml:review ml:Draft |} .
 :proj-authz-evals ml:hasRepo :repo-authz-evals ~ e:repo-evals {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/authz-agent-evals> ; ml:review ml:Draft |} .
-:proj-lore ml:documentedIn :story-lore ~ e:doc-lore-story {| ml:impact "Essay paired with the tool" ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft |} .
-:story-lore ml:documentedIn <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ~ e:doc-lore-page {| ml:impact "Essay" ; ml:showsSkill :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft |} .
-:proj-lore ml:hasRepo :repo-lore ~ e:repo-lore {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore> ; ml:review ml:Draft |} .
+:proj-lore ml:documentedIn :story-lore ~ e:doc-lore-story {| ml:impact "Essay paired with the tool" ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+:story-lore ml:documentedIn <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ~ e:doc-lore-page {| ml:impact "Essay" ; ml:showsSkill :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+:proj-lore ml:hasRepo :repo-lore ~ e:repo-lore {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
 :proj-agent-license ml:hasRepo :repo-agent-town ~ e:repo-license {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Draft |} .
 :proj-agent-license ml:documentedIn :repo-agent-town ~ e:doc-license-repo {| ml:impact "README, concepts, spec and roadmap (third person; no first-person page yet)" ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Draft |} .
 :proj-site ml:hasRepo :repo-site ~ e:repo-site {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/mlescaille-site> ; ml:review ml:Draft |} .
@@ -600,8 +600,8 @@
 :dec-prototype-early ml:documentedIn <https://www.mlescaille.com/writing/chop-wood-carry-water/> ~ e:doc-dec-proto {| ml:impact "Section 2, Prototype" ; ml:showsSkill :sk-prototyping ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
 :dec-options-framing ml:documentedIn <https://www.mlescaille.com/writing/chop-wood-carry-water/> ~ e:doc-dec-frame {| ml:impact "Section 3, Framing" ; ml:showsSkill :sk-alignment ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
 :dec-design-docs-as-specs ml:documentedIn <https://www.mlescaille.com/writing/chop-wood-carry-water/> ~ e:doc-dec-docs {| ml:impact "Section 1, Alignment" ; ml:showsSkill :sk-ai-assisted-dev ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/chop-wood-carry-water/> ; ml:review ml:Draft |} .
-:dec-lore-local-only ml:documentedIn <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ~ e:doc-dec-local {| ml:impact "Why a screenshot reader should not ask you to trust a cloud" ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ; ml:review ml:Draft |} .
-:dec-lore-exclusion-first ml:documentedIn :repo-lore ~ e:doc-dec-excl {| ml:impact "README, Privacy model" ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore#privacy-model> ; ml:review ml:Draft |} .
+:dec-lore-local-only ml:documentedIn <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/> ~ e:doc-dec-local {| ml:impact "Why a screenshot reader should not ask you to trust a cloud" ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+:dec-lore-exclusion-first ml:documentedIn :repo-lore ~ e:doc-dec-excl {| ml:impact "README, Privacy model" ; ml:showsSkill :sk-privacy-by-design ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/lore#privacy-model>, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
 :dec-evals-five-runs ml:documentedIn <https://www.mlescaille.com/writing/audit-agent-evals/> ~ e:doc-dec-runs {| ml:impact "Method section" ; ml:showsSkill :sk-agent-evals ; ml:confidence 0.9 ; ml:source <https://www.mlescaille.com/writing/audit-agent-evals/>, <https://github.com/mlescaille/authz-agent-evals#audit-conditions> ; ml:review ml:Draft |} .
 :dec-evals-narrow-matching ml:documentedIn :repo-authz-evals ~ e:doc-dec-match {| ml:impact "README, Caveats" ; ml:showsSkill :sk-agent-evals ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/authz-agent-evals#caveats> ; ml:review ml:Draft |} .
 :dec-check-outside-agent ml:documentedIn :repo-agent-town ~ e:doc-dec-outside {| ml:impact "README" ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Draft |} .
@@ -851,3 +851,14 @@
     ml:impact "Proposed and led a team of three building a platform that connects consumer identity to third parties while keeping internal identity private." ;
     ml:showsSkill :sk-technical-leadership, :sk-architecture, :sk-cross-team-influence ; ml:confidence 1.0 ;
     ml:source :resume-general, :confirmed-2026-11-29 ; ml:review ml:Confirmed |} .
+
+# ======================================================================
+# 30 Nov 2026: Mari said "Confirm the lore facts" and gave her 2020 dates:
+# she left Survata in August 2020 and joined Netflix on 28 September 2020.
+# ======================================================================
+
+:confirmed-2026-11-30 a schema:CreativeWork ;
+    schema:name "Mari's decision, 30 November 2026" ;
+    schema:datePublished "2026-11-30"^^xsd:date ;
+    schema:description "Mari said to confirm the facts about Lore, and said she left Survata in August 2020 and joined Netflix on 28 September 2020." ;
+    ml:review ml:Draft .

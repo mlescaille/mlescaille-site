@@ -149,8 +149,10 @@ test('roles keep the dated jobs and call out missing dates', async () => {
   const answer = await answerQuestion('Where has she worked?');
   const roles = answer.paragraphs.join('\n');
   assert.match(roles, /Staff Software Engineer at Netflix, since 2025-04\. Current title\./);
-  assert.match(roles, /Senior Software Engineer at Netflix, 2020-09 – 2025\./);
-  assert.match(roles, /Software Engineer at Survata \(now Upwave\), 2017-10 – 2020-09\./);
+  assert.match(roles, /Senior Software Engineer at Netflix, 2020-09-28 – 2025\./);
+  assert.match(roles, /Software Engineer at Survata \(now Upwave\), 2017-10 – 2020-08\./);
+  assert.equal(answer.cards.find(card => card.title === 'Senior Software Engineer').badge, 'confirmed');
+  assert.equal(answer.cards.find(card => card.title === 'Software Engineer').badge, 'confirmed');
   assert.match(roles, /Volunteer interviewer, Silicon Valley Internship Programme, from 2019, end not written up yet/);
   assert.match(roles, /Co-founder of a software consulting firm in Cuba \(dates not written up yet\)\./);
   assert.match(roles, /Volunteer mentor, Venture 2 Impact, dates not written up yet\./);
@@ -171,7 +173,15 @@ test('roles keep the dated jobs and call out missing dates', async () => {
 
 test('2020 copy does not treat undated edges as that year', async () => {
   const answer = await answerQuestion('What was she doing in 2020?');
-  assert.match(answer.paragraphs.join(' '), /Senior Software Engineer at Netflix, 2020-09 – 2025/);
+  assert.match(answer.paragraphs.join(' '), /Senior Software Engineer at Netflix, 2020-09-28 – 2025/);
+  const inside = answer.steps.filter(step => step.status === 'in');
+  const confirmedRow = (kind, name) => inside.find(step => step.kind === kind && (step.to === name || step.from === name));
+  assert.equal(confirmedRow('heldRole', 'Senior Software Engineer').confirmed, true);
+  assert.equal(confirmedRow('atOrganization', 'Senior Software Engineer').confirmed, true);
+  assert.equal(confirmedRow('heldRole', 'Software Engineer').confirmed, true);
+  assert.equal(confirmedRow('atOrganization', 'Software Engineer').confirmed, true);
+  assert.equal(confirmedRow('heldRole', 'Senior Software Engineer').start, '2020-09-28');
+  assert.equal(confirmedRow('heldRole', 'Software Engineer').end, '2020-08');
   assert.match(answer.paragraphs.join(' '), /Survata \(now Upwave\)/);
   assert.match(answer.gap, /31 dates not written up/);
   assert.equal(answer.cards.some(card => card.when === '' && /unknown/.test(card.title)), false);
@@ -207,7 +217,7 @@ test('the read-only guard rejects updates', () => {
 
 test('the public graph matches the recorded census', async () => {
   const count = async sparql => Number((await runSparql(`${PREFIXES}\n${sparql}`))[0].n);
-  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1924);
+  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1949);
   assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 132);
   assert.equal(await count('SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ml:Todo }'), 18);
   assert.equal(await count(`SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {
@@ -256,9 +266,36 @@ test('the new leadership questions stay on the closed skill list', async () => {
   assert.equal(JSON.stringify(acrossAnswer).toLowerCase().includes('platform' + ' service'), false);
 });
 
-test('incidents keep the debugging page and say the incident story is not written up', async () => {
-  const answer = await answerQuestion('How does she handle incidents?');
-  assert.equal(answer.steps.length, 1);
-  assert.match(answer.steps[0].pages[0], /debugging-map-territory/);
-  assert.match(answer.gap, /Not written up yet/);
+test('debugging questions keep the essay and say the incident story is not written up', async () => {
+  for (const question of ['How does she handle incidents?', 'How does she debug?']) {
+    const answer = await answerQuestion(question);
+    assert.equal(answer.template, 'skill_evidence', question);
+    assert.equal(answer.steps.length, 1, question);
+    assert.match(answer.steps[0].pages[0], /debugging-map-territory/);
+    assert.match(answer.gap, /Not written up yet/);
+  }
+});
+
+test('what led to Lore names Lore as the target and cites the public sources', async () => {
+  const answer = await answerQuestion('What led to Lore?');
+  assert.equal(answer.steps.length, 3);
+  assert.equal(answer.cards.length, 3);
+  for (const step of answer.steps) {
+    assert.equal(step.to, 'Lore');
+    assert.notEqual(step.from, step.to);
+    assert.match(step.kind, /ledTo|unblocked/);
+    assert.match(step.edge, /^e:/);
+    assert.ok(step.sources.length > 0, step.from);
+  }
+  const titles = answer.cards.map(card => card.title);
+  assert.ok(titles.includes('Screenshots as an accidental autobiography'));
+  assert.ok(titles.includes('Lore runs entirely in the browser: no backend, no account, nothing uploaded'));
+  assert.ok(titles.includes('Run sensitive-data exclusion before any theme, chapter or display'));
+  assert.ok(answer.cards.every(card => card.relations.includes('led to')));
+  assert.ok(answer.cards.every(card => card.badge === 'confirmed'));
+  assert.equal(answer.cards.some(card => card.badge === 'draft'), false);
+  const sources = answer.steps.flatMap(step => step.sources);
+  assert.ok(sources.some(url => url.includes('/writing/lore-screenshots-as-your-bio/')));
+  assert.ok(sources.some(url => url.includes('github.com/mlescaille/lore')));
+  assert.equal(sources.some(url => url.includes('/kg/')), false);
 });
