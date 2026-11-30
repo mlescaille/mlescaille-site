@@ -3,18 +3,14 @@
 
 const LEADERSHIP = ['sk-technical-leadership', 'sk-alignment', 'sk-community', 'sk-cross-team-influence', 'sk-growing-engineers', 'sk-teaching'];
 
+// Offered chips. scripts/check-starters.mjs and the /ask page both refuse to
+// build if any of these lacks a real public answer. Free-text routing below
+// can still answer questions that are not chips.
 export const STARTERS = [
   'What has she built with agents?',
   'Show me leadership.',
   'How does she lead across teams?',
   'Has she mentored people?',
-  'What has she taught?',
-  'How does she handle incidents?',
-  'What led to Lore?',
-  'Where has she worked?',
-  'How does she interview?',
-  'Tools she uses most',
-  'What was she doing in 2020?',
 ];
 
 const CATALOG = [
@@ -78,7 +74,7 @@ const CATALOG = [
     gaps: ['sk-agent-evals', 'sk-agent-authority', 'sk-ai-assisted-dev'],
   },
   {
-    test: q => /\b(incident|incidents|debugging)\b/.test(q),
+    test: q => /\b(incident|incidents|debug(?:ging)?)\b/.test(q),
     template: 'skill_evidence',
     slots: { skills: ['sk-debugging'] },
     searched: 'skills: debugging',

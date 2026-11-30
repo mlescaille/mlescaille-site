@@ -1,5 +1,6 @@
-import { answerQuestion } from '../../ask/walk.mjs';
 import { createLimiter, limitsFromEnv } from '../../ask/limits.mjs';
+import { originAllowed } from '../../ask/origin.mjs';
+import { answerQuestion } from '../../ask/walk.mjs';
 
 export const prerender = false;
 
@@ -26,16 +27,6 @@ function json(body, status, extra = {}) {
       ...extra,
     },
   });
-}
-
-function originAllowed(request) {
-  const origin = request.headers.get('origin');
-  if (!origin) return true;
-  try {
-    return new URL(origin).origin === new URL(request.url).origin;
-  } catch {
-    return false;
-  }
 }
 
 function clientIp(request, clientAddress) {

@@ -256,9 +256,34 @@ test('the new leadership questions stay on the closed skill list', async () => {
   assert.equal(JSON.stringify(acrossAnswer).toLowerCase().includes('platform' + ' service'), false);
 });
 
-test('incidents keep the debugging page and say the incident story is not written up', async () => {
-  const answer = await answerQuestion('How does she handle incidents?');
-  assert.equal(answer.steps.length, 1);
-  assert.match(answer.steps[0].pages[0], /debugging-map-territory/);
-  assert.match(answer.gap, /Not written up yet/);
+test('debugging questions keep the essay and say the incident story is not written up', async () => {
+  for (const question of ['How does she handle incidents?', 'How does she debug?']) {
+    const answer = await answerQuestion(question);
+    assert.equal(answer.template, 'skill_evidence', question);
+    assert.equal(answer.steps.length, 1, question);
+    assert.match(answer.steps[0].pages[0], /debugging-map-territory/);
+    assert.match(answer.gap, /Not written up yet/);
+  }
+});
+
+test('what led to Lore names Lore as the target and cites the public sources', async () => {
+  const answer = await answerQuestion('What led to Lore?');
+  assert.equal(answer.steps.length, 3);
+  assert.equal(answer.cards.length, 3);
+  for (const step of answer.steps) {
+    assert.equal(step.to, 'Lore');
+    assert.notEqual(step.from, step.to);
+    assert.match(step.kind, /ledTo|unblocked/);
+    assert.match(step.edge, /^e:/);
+    assert.ok(step.sources.length > 0, step.from);
+  }
+  const titles = answer.cards.map(card => card.title);
+  assert.ok(titles.includes('Screenshots as an accidental autobiography'));
+  assert.ok(titles.includes('Lore runs entirely in the browser: no backend, no account, nothing uploaded'));
+  assert.ok(titles.includes('Run sensitive-data exclusion before any theme, chapter or display'));
+  assert.ok(answer.cards.every(card => card.relations.includes('led to')));
+  const sources = answer.steps.flatMap(step => step.sources);
+  assert.ok(sources.some(url => url.includes('/writing/lore-screenshots-as-your-bio/')));
+  assert.ok(sources.some(url => url.includes('github.com/mlescaille/lore')));
+  assert.equal(sources.some(url => url.includes('/kg/')), false);
 });
