@@ -1,4 +1,5 @@
 import { historyLine, prepareView, readStoredHistory, remember, HISTORY_KEY } from './history.mjs';
+import { nextMenuState } from './menu.mjs';
 
 export function bootAsk(doc = document) {
   const form = doc.getElementById('ask-form');
@@ -10,9 +11,10 @@ export function bootAsk(doc = document) {
   const fileCount = doc.getElementById('file-count');
   let history = readStoredHistory(doc.defaultView || globalThis);
 
-  doc.querySelectorAll('[data-ask]').forEach(button => {
+  doc.querySelectorAll('.starter [data-ask]').forEach(button => {
     button.addEventListener('click', () => ask(button.dataset.ask));
   });
+  bootMenus(doc, ask, () => refreshCopy(doc));
   doc.getElementById('new-chat').addEventListener('click', () => {
     history = [];
     try { doc.defaultView.sessionStorage.removeItem(HISTORY_KEY); } catch { /* ignore */ }
@@ -107,6 +109,7 @@ export function bootAsk(doc = document) {
     thread.append(answer);
     if (view.gap) thread.append(el('p', 'gapnote', view.gap));
     renderFiles(view.files);
+    refreshCopy(doc);
     heading.focus();
   }
 
@@ -226,4 +229,146 @@ export function bootAsk(doc = document) {
   }
 
   renderHistory();
+  refreshCopy(doc);
+}
+
+function refreshCopy(doc) {
+  const has = Boolean(doc.querySelector('#thread a.src, #thread .ans a[href]'));
+  doc.querySelectorAll('[data-when="has-link"]').forEach(item => { item.hidden = !has; });
+}
+
+function bootMenus(doc, ask, onChange) {
+  const menus = [...doc.querySelectorAll('.menu')];
+  let state = { open: null, index: 0 };
+  const note = doc.getElementById('ask-help-note');
+
+  function panelOf(id) {
+    return doc.getElementById(id);
+  }
+
+  function itemsOf(panel) {
+    if (!panel) return [];
+    return [...panel.querySelectorAll('[role="menuitem"]')].filter(item => !item.hidden);
+  }
+
+  function apply() {
+    menus.forEach(menu => {
+      const button = menu.querySelector('.menubtn');
+      const panel = menu.querySelector('.panel');
+      const open = state.open === panel?.id;
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+      panel.classList.toggle('open', open);
+      itemsOf(panel).forEach((item, index) => {
+        item.tabIndex = open && index === state.index ? 0 : -1;
+        item.setAttribute('aria-selected', open && index === state.index ? 'true' : 'false');
+      });
+    });
+  }
+
+  function openItems() {
+    return itemsOf(panelOf(state.open));
+  }
+
+  function focusItem() {
+    const items = openItems();
+    const item = items[state.index];
+    if (item) item.focus();
+  }
+
+  function setState(next) {
+    state = next;
+    apply();
+  }
+
+  menus.forEach(menu => {
+    const button = menu.querySelector('.menubtn');
+    const panel = menu.querySelector('.panel');
+    button.addEventListener('click', event => {
+      event.stopPropagation();
+      setState(nextMenuState(state, { type: 'toggle', id: panel.id }));
+      if (state.open) focusItem();
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      setState(nextMenuState({ open: null, index: 0 }, { type: 'toggle', id: panel.id }));
+      if (event.key === 'ArrowUp') {
+        setState(nextMenuState(state, { type: 'end', count: itemsOf(panel).length }));
+      }
+      focusItem();
+    });
+    panel.addEventListener('keydown', event => {
+      const count = itemsOf(panel).length;
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setState(nextMenuState(state, { type: 'down', count }));
+        focusItem();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setState(nextMenuState(state, { type: 'up', count }));
+        focusItem();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        setState(nextMenuState(state, { type: 'home', count }));
+        focusItem();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        setState(nextMenuState(state, { type: 'end', count }));
+        focusItem();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        setState(nextMenuState(state, { type: 'escape' }));
+        button.focus();
+      } else if (event.key === 'Enter' || event.key === ' ') {
+        const item = itemsOf(panel)[state.index];
+        if (item && item.tagName === 'BUTTON') {
+          event.preventDefault();
+          item.click();
+        }
+      }
+    });
+    panel.addEventListener('click', event => {
+      const item = event.target.closest('[role="menuitem"]');
+      if (!item) return;
+      const action = item.dataset.menuAction;
+      if (action === 'new-chat') doc.getElementById('new-chat').click();
+      if (action === 'ask') ask(item.dataset.ask);
+      if (action === 'copy-link') copyAnswerLink(doc);
+      if (action === 'how' && note) {
+        note.hidden = false;
+        note.textContent = 'Answers come from a curated graph, walked one hop at a time. A missing page is said out loud.';
+      }
+      setState(nextMenuState(state, { type: 'close' }));
+      if (onChange) onChange();
+    });
+  });
+
+  doc.addEventListener('click', event => {
+    if (!state.open) return;
+    if (event.target.closest('.menu')) return;
+    setState(nextMenuState(state, { type: 'outside' }));
+  });
+  apply();
+}
+
+function copyAnswerLink(doc) {
+  const link = doc.querySelector('#thread a.src, #thread .ans a[href]');
+  if (!link) return;
+  const href = link.getAttribute('href');
+  const url = new URL(href, doc.baseURI || 'https://www.mlescaille.com').href;
+  const done = () => {};
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(url).catch(() => fallbackCopy(doc, url));
+  } else fallbackCopy(doc, url);
+  done();
+}
+
+function fallbackCopy(doc, url) {
+  const input = doc.createElement('textarea');
+  input.value = url;
+  doc.body.append(input);
+  input.select();
+  try { doc.execCommand('copy'); } catch { /* ignore */ }
+  input.remove();
 }

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { askMenus } from '../ask/menu.mjs';
 import { offeredStarters } from '../ask/starters.mjs';
 const starters = await offeredStarters();
+const menus = askMenus(starters);
 ---
 <Base
   bare
@@ -17,10 +19,22 @@ const starters = await offeredStarters();
     color:var(--ink);font:13px/1.45 "JetBrains Mono",ui-monospace,monospace;
     padding:18px 16px 28px;
   }
-  .menubar{height:26px;display:flex;align-items:center;gap:18px;padding:0 8px 8px;font-weight:500}
+  .menubar{min-height:26px;display:flex;align-items:center;gap:14px;padding:0 8px 8px;font-weight:500;position:relative}
   .menubar a.logo{font:600 16px "Literata",Georgia,serif;font-style:italic;color:var(--purple);text-decoration:none}
-  .menubar .ghost{color:var(--muted)}
   .menubar .r{margin-left:auto;color:var(--muted)}
+  .menu{position:relative}
+  .menubtn{background:transparent;border:0;color:var(--muted);font:inherit;font-weight:500;cursor:pointer;padding:2px 0}
+  .menubtn:hover,.menubtn[aria-expanded="true"]{color:var(--ink)}
+  .menubtn:focus-visible,.panel a:focus-visible,.panel button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  .panel{position:absolute;top:calc(100% + 4px);left:0;z-index:6;display:none;min-width:240px;max-height:70vh;overflow:auto;background:var(--paper);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:4px}
+  .panel.open{display:block}
+  .panel a,.panel button{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:6px 10px;cursor:pointer;text-decoration:none}
+  .panel [hidden]{display:none}
+  .panel a:hover,.panel button:hover,.panel a[aria-selected="true"],.panel button[aria-selected="true"]{background:var(--soft,var(--purple-soft))}
+  .menulabel{font:10px "Silkscreen",monospace;letter-spacing:.05em;color:var(--purple);padding:8px 10px 2px}
+  .helpnote{margin:0 8px 8px;font:14px/1.45 "Literata",Georgia,serif;color:var(--ink)}
+  .menu-mobile{display:none}
+  .menu-mobile .panel{min-width:min(320px,calc(100vw - 32px))}
   .win{
     background:var(--paper);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
     min-height:calc(100vh - 70px);display:flex;flex-direction:column;
@@ -81,7 +95,8 @@ const starters = await offeredStarters();
   .more{padding:6px 14px;color:var(--muted);font-size:11.5px}
   @media (max-width:900px){
     .desk{padding:8px}
-    .menubar .ghost{display:none}
+    .menu-desktop{display:none}
+    .menu-mobile{display:block}
     .cols{grid-template-columns:1fr}
     .col{border-right:0;border-bottom:1px solid var(--ink)}
     .slip{width:100%}
@@ -94,12 +109,34 @@ const starters = await offeredStarters();
 <div class="desk">
   <div class="menubar">
     <a class="logo" href="/">M</a>
-    <span class="ghost">File</span>
-    <span class="ghost">Edit</span>
-    <span class="ghost">Graph</span>
-    <span class="ghost">Help</span>
+    {menus.map(menu => (
+      <div class="menu menu-desktop">
+        <button type="button" class="menubtn" aria-haspopup="menu" aria-expanded="false" aria-controls={`menu-${menu.id}`}>{menu.label}</button>
+        <div id={`menu-${menu.id}`} class="panel" role="menu" hidden>
+          {menu.items.map(item => item.type === 'link'
+            ? <a role="menuitem" href={item.href} tabindex="-1">{item.label}</a>
+            : <button type="button" role="menuitem" tabindex="-1" data-menu-action={item.action} data-when={item.when} data-ask={item.action === 'ask' ? item.question : undefined} hidden={item.when === 'has-link'}>{item.label}</button>
+          )}
+        </div>
+      </div>
+    ))}
+    <div class="menu menu-mobile">
+      <button type="button" class="menubtn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-all">Menu</button>
+      <div id="menu-all" class="panel" role="menu" hidden>
+        {menus.map(menu => (
+          <div>
+            <div class="menulabel" role="presentation">{menu.label}</div>
+            {menu.items.map(item => item.type === 'link'
+              ? <a role="menuitem" href={item.href} tabindex="-1">{item.label}</a>
+              : <button type="button" role="menuitem" tabindex="-1" data-menu-action={item.action} data-when={item.when} data-ask={item.action === 'ask' ? item.question : undefined} hidden={item.when === 'has-link'}>{item.label}</button>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
     <span class="r">oxigraph · one hop</span>
   </div>
+  <p id="ask-help-note" class="helpnote" hidden></p>
   <div class="win">
     <div class="tbar"><span class="box"></span><span class="tname">ASK MARI — INTERVIEWABLE RESUME</span><span class="box"></span></div>
     <div class="cols">
