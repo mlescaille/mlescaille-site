@@ -30,7 +30,11 @@ export function askMenus(starters) {
     {
       id: 'graph',
       label: 'Graph',
-      items: questions.map(question => ({ type: 'button', label: question, action: 'ask', question })),
+      items: [
+        { type: 'button', label: 'Entities & edges', action: 'graph' },
+        ...(questions.length ? [{ type: 'separator' }] : []),
+        ...questions.map(question => ({ type: 'button', label: question, action: 'ask', question })),
+      ],
     },
     {
       id: 'help',
@@ -45,7 +49,7 @@ export function askMenus(starters) {
 }
 
 export function visibleItems(items, { hasLink = false } = {}) {
-  return (items || []).filter(item => item.when !== 'has-link' || hasLink);
+  return (items || []).filter(item => item.type === 'separator' || item.when !== 'has-link' || hasLink);
 }
 
 export function nextMenuState(state, action) {

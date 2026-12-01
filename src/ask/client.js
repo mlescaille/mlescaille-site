@@ -16,6 +16,7 @@ export function bootAsk(doc = document) {
   });
   bootMenus(doc, ask, () => refreshCopy(doc));
   doc.getElementById('new-chat').addEventListener('click', () => {
+    showConversation(doc);
     history = [];
     try { doc.defaultView.sessionStorage.removeItem(HISTORY_KEY); } catch { /* ignore */ }
     try { doc.defaultView.localStorage.removeItem(HISTORY_KEY); } catch { /* ignore */ }
@@ -32,6 +33,7 @@ export function bootAsk(doc = document) {
   function ask(question) {
     const text = String(question || '').trim();
     if (!text) return;
+    showConversation(doc);
     field.value = text;
     const button = form.querySelector('button');
     button.disabled = true;
@@ -230,6 +232,21 @@ export function bootAsk(doc = document) {
 
   renderHistory();
   refreshCopy(doc);
+  if (new URL(doc.defaultView.location.href).searchParams.get('view') === 'graph') showGraph(doc);
+  doc.getElementById('graph-back')?.addEventListener('click', () => showEntityList(doc));
+  doc.getElementById('find')?.addEventListener('input', () => filterEntities(doc));
+  doc.getElementById('elist')?.addEventListener('keydown', event => moveEntityList(doc, event));
+  doc.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (doc.querySelector('.panel.open')) return;
+    const work = doc.getElementById('graph-work');
+    const graph = doc.getElementById('graph-view');
+    if (!graph?.classList.contains('on') || !work) return;
+    if (doc.defaultView.matchMedia('(max-width: 700px)').matches && !work.classList.contains('is-list')) {
+      event.preventDefault();
+      showEntityList(doc);
+    }
+  });
 }
 
 function refreshCopy(doc) {
@@ -317,9 +334,10 @@ function bootMenus(doc, ask, onChange) {
         setState(nextMenuState(state, { type: 'end', count }));
         focusItem();
       } else if (event.key === 'Escape') {
-        event.preventDefault();
-        setState(nextMenuState(state, { type: 'escape' }));
-        button.focus();
+      event.preventDefault();
+      event.stopPropagation();
+      setState(nextMenuState(state, { type: 'escape' }));
+      button.focus();
       } else if (event.key === 'Enter' || event.key === ' ') {
         const item = itemsOf(panel)[state.index];
         if (item && item.tagName === 'BUTTON') {
@@ -339,6 +357,7 @@ function bootMenus(doc, ask, onChange) {
         note.hidden = false;
         note.textContent = 'Answers come from a curated graph, walked one hop at a time. A missing page is said out loud.';
       }
+      if (action === 'graph') showGraph(doc);
       setState(nextMenuState(state, { type: 'close' }));
       if (onChange) onChange();
     });
@@ -371,4 +390,233 @@ function fallbackCopy(doc, url) {
   input.select();
   try { doc.execCommand('copy'); } catch { /* ignore */ }
   input.remove();
+}
+
+let graphData = null;
+let selectedId = '';
+
+export function showConversation(doc) {
+  doc.getElementById('graph-view')?.classList.remove('on');
+  doc.getElementById('conversation')?.classList.remove('off');
+  const title = doc.getElementById('ask-title');
+  if (title) title.textContent = 'ASK MARI — INTERVIEWABLE RESUME';
+  const url = new URL(doc.defaultView.location.href);
+  if (url.searchParams.get('view') === 'graph') {
+    url.searchParams.delete('view');
+    doc.defaultView.history.replaceState({}, '', url.pathname + url.search);
+  }
+}
+
+function showGraph(doc) {
+  doc.getElementById('conversation')?.classList.add('off');
+  doc.getElementById('graph-view')?.classList.add('on');
+  const title = doc.getElementById('ask-title');
+  if (title) title.textContent = 'ASK MARI — GRAPH';
+  const url = new URL(doc.defaultView.location.href);
+  if (url.searchParams.get('view') !== 'graph') {
+    url.searchParams.set('view', 'graph');
+    doc.defaultView.history.pushState({}, '', url.pathname + url.search);
+  }
+  if (graphData) paintGraph(doc);
+  else loadGraph(doc);
+}
+
+function showEntityList(doc) {
+  doc.getElementById('graph-work')?.classList.add('is-list');
+  doc.getElementById('find')?.focus();
+}
+
+async function loadGraph(doc) {
+  const insp = doc.getElementById('insp');
+  if (insp) insp.textContent = 'Loading the public graph.';
+  try {
+    const response = await fetch('/api/graph', { headers: { accept: 'application/json' } });
+    if (!response.ok) throw new Error('status');
+    graphData = await response.json();
+    paintGraph(doc);
+  } catch {
+    if (insp) insp.textContent = 'The graph view did not load.';
+  }
+}
+
+function paintGraph(doc) {
+  const counts = `${graphData.entityCount} entities · ${graphData.edgeCount} edges`;
+  const countsEl = doc.getElementById('graph-counts');
+  const statusEl = doc.getElementById('graph-status');
+  if (countsEl) countsEl.textContent = counts;
+  if (statusEl) statusEl.textContent = counts;
+  const list = doc.getElementById('elist');
+  list.replaceChildren();
+  let group = '';
+  for (const node of graphData.nodes) {
+    if (node.group !== group) {
+      group = node.group;
+      const heading = doc.createElement('div');
+      heading.className = 'sec';
+      heading.textContent = group.toUpperCase();
+      list.append(heading);
+    }
+    const row = doc.createElement('button');
+    row.type = 'button';
+    row.className = 'erow';
+    row.dataset.id = node.id;
+    row.setAttribute('role', 'option');
+    row.tabIndex = -1;
+    row.setAttribute('aria-label', node.name);
+    row.append(span(doc, 'nm', node.name), span(doc, 'k', node.type), span(doc, 'n', String(node.edgeCount)));
+    row.addEventListener('click', () => selectEntity(doc, node.id, true));
+    list.append(row);
+  }
+  const lore = graphData.nodes.find(node => node.name === 'Lore' && node.type === 'Project') || graphData.nodes[0];
+  selectEntity(doc, selectedId || lore?.id || '', false);
+  filterEntities(doc);
+}
+
+function selectEntity(doc, id, drillIn) {
+  selectedId = id;
+  const node = graphData?.nodes.find(item => item.id === id);
+  doc.querySelectorAll('#elist .erow').forEach(row => {
+    const on = row.dataset.id === id;
+    row.classList.toggle('on', on);
+    row.setAttribute('aria-selected', on ? 'true' : 'false');
+    row.tabIndex = on ? 0 : -1;
+  });
+  const here = doc.getElementById('graph-here');
+  const meta = doc.getElementById('graph-meta');
+  if (here) here.textContent = node?.name || '';
+  if (meta) meta.textContent = node ? `${node.type} · ${node.edgeCount} edges` : '';
+  paintInspector(doc, node);
+  if (drillIn) doc.getElementById('graph-work')?.classList.remove('is-list');
+}
+
+function paintInspector(doc, node) {
+  const insp = doc.getElementById('insp');
+  insp.replaceChildren();
+  if (!node) return;
+  const kind = doc.createElement('div');
+  kind.className = 'kind';
+  kind.textContent = node.group.toUpperCase();
+  const heading = doc.createElement('h1');
+  heading.textContent = node.name;
+  insp.append(kind, heading);
+  if (node.when) {
+    const when = doc.createElement('div');
+    when.className = 'when';
+    when.textContent = node.when;
+    insp.append(when);
+  }
+  if (node.description) {
+    const desc = doc.createElement('p');
+    desc.className = 'desc';
+    desc.textContent = node.description;
+    insp.append(desc);
+  }
+  if (node.links?.length) {
+    const line = doc.createElement('div');
+    line.className = 'src-line';
+    line.append(doc.createTextNode('On the site · '));
+    node.links.forEach((link, index) => {
+      if (index) line.append(sep(doc));
+      line.append(anchor(doc, link));
+    });
+    insp.append(line);
+  }
+  const outgoing = graphData.edges.filter(edge => edge.from === node.id);
+  const incoming = graphData.edges.filter(edge => edge.to === node.id);
+  if (outgoing.length) insp.append(section(doc, 'FROM HERE', outgoing, 'to'));
+  if (incoming.length) insp.append(section(doc, 'TOWARD THIS', incoming, 'from'));
+}
+
+function section(doc, label, edges, side) {
+  const wrap = doc.createDocumentFragment();
+  const head = doc.createElement('div');
+  head.className = 'subh';
+  head.append(doc.createTextNode(label));
+  const count = doc.createElement('span');
+  count.textContent = String(edges.length);
+  head.append(count);
+  wrap.append(head);
+  for (const edge of edges) {
+    const other = graphData.nodes.find(node => node.id === edge[side]);
+    const row = doc.createElement('div');
+    row.className = 'edge';
+    const pred = doc.createElement('div');
+    pred.className = 'pred';
+    pred.textContent = edge.predicate;
+    const body = doc.createElement('div');
+    const to = doc.createElement('button');
+    to.type = 'button';
+    to.className = 'jump';
+    to.textContent = other?.name || '';
+    to.addEventListener('click', () => selectEntity(doc, edge[side], true));
+    body.append(to);
+    if (edge.sources?.length) {
+      const sources = doc.createElement('span');
+      sources.className = 'src';
+      edge.sources.forEach((link, index) => {
+        if (index) sources.append(sep(doc));
+        sources.append(anchor(doc, link));
+      });
+      body.append(sources);
+    }
+    row.append(pred, body);
+    wrap.append(row);
+  }
+  return wrap;
+}
+
+function anchor(doc, link) {
+  const a = doc.createElement('a');
+  a.href = link.href;
+  a.target = '_blank';
+  a.rel = 'noreferrer';
+  a.textContent = link.label;
+  return a;
+}
+
+function sep(doc) {
+  const span = doc.createElement('span');
+  span.className = 'src-sep';
+  span.textContent = '·';
+  return span;
+}
+
+function span(doc, className, text) {
+  const node = doc.createElement('span');
+  node.className = className;
+  node.textContent = text;
+  return node;
+}
+
+function filterEntities(doc) {
+  const query = (doc.getElementById('find')?.value || '').trim().toLowerCase();
+  const list = doc.getElementById('elist');
+  if (!list) return;
+  let section = null;
+  let any = false;
+  for (const child of list.children) {
+    if (child.classList.contains('sec')) {
+      if (section) section.style.display = any ? '' : 'none';
+      section = child;
+      any = false;
+      continue;
+    }
+    const hit = !query || child.textContent.toLowerCase().includes(query);
+    child.style.display = hit ? '' : 'none';
+    if (hit) any = true;
+  }
+  if (section) section.style.display = any ? '' : 'none';
+}
+
+function moveEntityList(doc, event) {
+  const rows = [...doc.querySelectorAll('#elist .erow')].filter(row => row.style.display !== 'none');
+  const index = rows.indexOf(doc.activeElement);
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    const next = event.key === 'ArrowDown' ? Math.min(rows.length - 1, Math.max(0, index + 1)) : Math.max(0, index < 0 ? 0 : index - 1);
+    rows[next]?.focus();
+  } else if (event.key === 'Enter' && doc.activeElement?.dataset?.id) {
+    event.preventDefault();
+    selectEntity(doc, doc.activeElement.dataset.id, true);
+  }
 }
