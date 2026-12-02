@@ -31,6 +31,7 @@ const menus = askMenus(starters);
   .panel a,.panel button{display:block;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:6px 10px;cursor:pointer;text-decoration:none}
   .panel [hidden]{display:none}
   .panel a:hover,.panel button:hover,.panel a[aria-selected="true"],.panel button[aria-selected="true"]{background:var(--soft,var(--purple-soft))}
+  .menu-sep{border-top:1px solid var(--ink);margin:4px 8px}
   .menulabel{font:10px "Silkscreen",monospace;letter-spacing:.05em;color:var(--purple);padding:8px 10px 2px}
   .helpnote{margin:0 8px 8px;font:14px/1.45 "Literata",Georgia,serif;color:var(--ink)}
   .menu-mobile{display:none}
@@ -93,6 +94,59 @@ const menus = askMenus(starters);
   .sec{font:10.5px "Silkscreen",monospace;color:var(--purple);padding:10px 14px 3px}
   .fnote{margin:auto 14px 12px;font-size:11px;color:var(--muted)}
   .more{padding:6px 14px;color:var(--muted);font-size:11.5px}
+  #graph-view{display:none;flex:1;flex-direction:column;min-height:0}
+  #graph-view.on{display:flex}
+  body:has(#graph-view.on) .desk{height:100vh;overflow:hidden;display:flex;flex-direction:column}
+  body:has(#graph-view.on) .win{flex:1;min-height:0}
+  #conversation.off{display:none}
+  .path{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px;border-bottom:1px solid var(--ink);background:var(--paper);font-size:12px}
+  .path .crumb{color:var(--muted)}
+  .path .crumb b{color:var(--ink);font-weight:500}
+  .path .counts{color:var(--muted);white-space:nowrap}
+  .work-a{display:grid;grid-template-columns:348px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;flex:1}
+  .pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .pane-list{border-right:1px solid var(--ink);background:var(--paper)}
+  .pane-inspect{background:#fff}
+  .find{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--ink)}
+  .find label{font:10.5px "Silkscreen",monospace;color:var(--muted);letter-spacing:.04em}
+  .find input{flex:1;border:1px solid var(--ink);background:#fff;padding:4px 8px;font:12.5px "JetBrains Mono",monospace}
+  .cols-head,.erow{display:grid;grid-template-columns:minmax(0,1fr) 72px 44px;gap:8px;padding:4px 12px;font-size:11.5px;align-items:center}
+  .cols-head{font:10.5px "Silkscreen",monospace;color:var(--muted);border-bottom:1px solid var(--ink);letter-spacing:.04em}
+  .elist{flex:1;overflow:auto}
+  .elist .sec{font:10.5px "Silkscreen",monospace;color:var(--purple);padding:10px 12px 3px;letter-spacing:.05em}
+  .erow{border:0;border-bottom:1px solid var(--line);background:transparent;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}
+  .erow .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .erow .k,.erow .n{color:var(--muted)}
+  .erow .n{text-align:right}
+  .erow.on{background:var(--ink);color:var(--paper)}
+  .erow.on .k,.erow.on .n{color:#cdb8e6}
+  .erow:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
+  .insp{flex:1;overflow:auto;padding:16px 22px 24px}
+  .insp .kind{font:11px "Silkscreen",monospace;letter-spacing:.05em;color:var(--pink);margin-bottom:4px}
+  .insp h1{font:500 22px/1.2 "Literata",Georgia,serif;color:var(--purple);margin:0 0 8px}
+  .insp .when{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .insp .desc{font:15.5px/1.55 "Literata",Georgia,serif;max-width:62ch;margin:0 0 18px}
+  .insp .src-line{margin:0 0 16px;font-size:12px}
+  .subh{font:11px "Silkscreen",monospace;letter-spacing:.05em;color:var(--purple);border-bottom:1px dashed var(--purple-strong);padding:0 0 4px;margin:18px 0 0;display:flex;justify-content:space-between}
+  .edge{border-bottom:1px solid var(--line);padding:9px 0 8px}
+  .edge .pred{color:var(--pink);margin-bottom:2px}
+  .edge .to{font-weight:500}
+  .edge .src{display:block;margin-top:3px;font-size:11.5px;overflow-wrap:anywhere}
+  .src-sep{margin:0 7px;color:var(--muted)}
+  .jump{background:none;border:0;padding:0;font:inherit;font-weight:500;color:inherit;cursor:pointer;text-align:left}
+  .mobile-back{display:none}
+  .gstatus{border-top:1px solid var(--ink);padding:5px 12px;font-size:11px;color:var(--muted);background:var(--purple-soft);display:flex;justify-content:space-between;gap:12px}
+  @media (max-width:700px){
+    .work-a{grid-template-columns:1fr}
+    .work-a .pane-list{display:none}
+    .work-a.is-list .pane-list{display:flex}
+    .work-a.is-list .pane-inspect{display:none}
+    .mobile-back{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:8px 14px 6px;border-bottom:1px solid var(--line);font-size:12px}
+    .work-a.is-list .mobile-back{display:none}
+    .mobile-back .back{background:none;border:0;padding:0;color:var(--purple);font:inherit;cursor:pointer}
+    .insp{padding:12px 14px 18px}
+    .insp h1{font-size:20px}
+  }
   @media (max-width:900px){
     .desk{padding:8px}
     .menu-desktop{display:none}
@@ -113,7 +167,9 @@ const menus = askMenus(starters);
       <div class="menu menu-desktop">
         <button type="button" class="menubtn" aria-haspopup="menu" aria-expanded="false" aria-controls={`menu-${menu.id}`}>{menu.label}</button>
         <div id={`menu-${menu.id}`} class="panel" role="menu" hidden>
-          {menu.items.map(item => item.type === 'link'
+          {menu.items.map(item => item.type === 'separator'
+            ? <div class="menu-sep" role="separator"></div>
+            : item.type === 'link'
             ? <a role="menuitem" href={item.href} tabindex="-1">{item.label}</a>
             : <button type="button" role="menuitem" tabindex="-1" data-menu-action={item.action} data-when={item.when} data-ask={item.action === 'ask' ? item.question : undefined} hidden={item.when === 'has-link'}>{item.label}</button>
           )}
@@ -126,7 +182,9 @@ const menus = askMenus(starters);
         {menus.map(menu => (
           <div>
             <div class="menulabel" role="presentation">{menu.label}</div>
-            {menu.items.map(item => item.type === 'link'
+            {menu.items.map(item => item.type === 'separator'
+              ? <div class="menu-sep" role="separator"></div>
+              : item.type === 'link'
               ? <a role="menuitem" href={item.href} tabindex="-1">{item.label}</a>
               : <button type="button" role="menuitem" tabindex="-1" data-menu-action={item.action} data-when={item.when} data-ask={item.action === 'ask' ? item.question : undefined} hidden={item.when === 'has-link'}>{item.label}</button>
             )}
@@ -138,8 +196,33 @@ const menus = askMenus(starters);
   </div>
   <p id="ask-help-note" class="helpnote" hidden></p>
   <div class="win">
-    <div class="tbar"><span class="box"></span><span class="tname">ASK MARI — INTERVIEWABLE RESUME</span><span class="box"></span></div>
-    <div class="cols">
+    <div class="tbar"><span class="box"></span><span class="tname" id="ask-title">ASK MARI — INTERVIEWABLE RESUME</span><span class="box"></span></div>
+    <div id="graph-view">
+      <div class="path">
+        <div class="crumb">Graph <b>▸ Entities &amp; edges</b></div>
+        <div class="counts" id="graph-counts"></div>
+      </div>
+      <div class="work work-a" id="graph-work">
+        <div class="pane pane-list">
+          <div class="find">
+            <label for="find">FIND</label>
+            <input id="find" type="search" placeholder="A name or type" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="cols-head"><span>NAME</span><span>TYPE</span><span>EDGES</span></div>
+          <div class="elist" id="elist" role="listbox" aria-label="Entities"></div>
+        </div>
+        <div class="pane pane-inspect">
+          <div class="mobile-back">
+            <button type="button" class="back" id="graph-back">◂ Entities</button>
+            <span class="here" id="graph-here"></span>
+            <span class="muted" id="graph-meta"></span>
+          </div>
+          <div class="insp" id="insp"></div>
+        </div>
+      </div>
+      <div class="gstatus"><span>oxigraph · read-only · one hop</span><span id="graph-status"></span></div>
+    </div>
+    <div id="conversation" class="cols">
       <div class="col">
         <div class="lbl"><span>chats</span><em id="chat-count">0</em></div>
         <button class="new" type="button" id="new-chat">+ new chat</button>

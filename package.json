@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-starters.mjs && node scripts/build-lore.mjs && astro build && node scripts/vercel-lore-routes.mjs",
+    "build": "node --test tests/graph-view.test.mjs && node scripts/check-starters.mjs && node scripts/build-lore.mjs && astro build && node scripts/vercel-lore-routes.mjs",
     "preview": "astro preview",
     "test": "node --test tests/paper-walk.test.mjs tests/starters.test.mjs tests/ask-client.test.mjs tests/ask-menu.test.mjs",
     "check:agent-ready": "node scripts/check-agent-ready.mjs"

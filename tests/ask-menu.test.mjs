@@ -18,6 +18,7 @@ test('every menu item is a link or a button, and site pages exist', () => {
   for (const menu of menus) {
     assert.ok(menu.items.length > 0, menu.label);
     for (const item of menu.items) {
+      if (item.type === 'separator') continue;
       assert.ok(item.type === 'link' || item.type === 'button', item.label);
       if (item.type === 'link') {
         assert.ok(PAGE[item.href], item.href);
@@ -29,7 +30,9 @@ test('every menu item is a link or a button, and site pages exist', () => {
   }
   assert.deepEqual(SITE_LINKS.map(link => link.href), Object.keys(PAGE));
   const graph = menus.find(menu => menu.id === 'graph');
-  assert.deepEqual(graph.items.map(item => item.question), STARTERS);
+  assert.equal(graph.items[0].label, 'Entities & edges');
+  assert.equal(graph.items[1].type, 'separator');
+  assert.deepEqual(graph.items.filter(item => item.question).map(item => item.question), STARTERS);
 });
 
 test('each menu opens and closes from the keyboard and an outside click', () => {
