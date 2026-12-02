@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PREFIXES } from '../graph/templates.mjs';
 import { runSparql } from '../src/ask/graph.mjs';
-import { isPublicHttp, publicGraph } from '../src/ask/public-graph.mjs';
+import { inspectorHeading, isPublicHttp, publicGraph } from '../src/ask/public-graph.mjs';
 import { GET } from '../src/pages/api/graph.js';
 
 const BANNED_KEYS = ['badge', 'confidence', 'confirmed', 'draft', 'objectDraft', 'conf', 'review'];
@@ -56,6 +56,23 @@ test('a browser origin can read the graph endpoint', async () => {
   assert.equal(graph.edgeCount, 35);
   assert.equal(graph.entityCount, 30);
   walkKeys(graph);
+});
+
+test('the inspector heading names one entity type in the singular', () => {
+  const samples = [
+    ['Person', 'Person'],
+    ['Role', 'Roles'],
+    ['Org', 'Organizations'],
+    ['Project', 'Projects'],
+    ['Decision', 'Decisions'],
+    ['Story', 'Stories'],
+    ['Repo', 'Repositories'],
+    ['Page', 'Pages'],
+  ];
+  for (const [type, group] of samples) {
+    assert.equal(inspectorHeading({ type, group }), type);
+    assert.notEqual(inspectorHeading({ type, group }), group.toUpperCase());
+  }
 });
 
 test('the phone layout drills into the inspector', () => {

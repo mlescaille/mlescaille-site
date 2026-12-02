@@ -79,6 +79,10 @@ export function visitorDescription(text) {
   return value;
 }
 
+export function inspectorHeading(node) {
+  return node?.type || '';
+}
+
 export function displayName(name) {
   return String(name || '').replace(
     'Admin UI for the third-party identifier platform',

@@ -1,4 +1,5 @@
 import { historyLine, prepareView, readStoredHistory, remember, HISTORY_KEY } from './history.mjs';
+import { inspectorHeading } from './public-graph.mjs';
 import { nextMenuState } from './menu.mjs';
 
 export function bootAsk(doc = document) {
@@ -495,7 +496,7 @@ function paintInspector(doc, node) {
   if (!node) return;
   const kind = doc.createElement('div');
   kind.className = 'kind';
-  kind.textContent = node.group.toUpperCase();
+  kind.textContent = inspectorHeading(node);
   const heading = doc.createElement('h1');
   heading.textContent = node.name;
   insp.append(kind, heading);
