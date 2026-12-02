@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PREFIXES } from '../graph/templates.mjs';
 import { runSparql } from '../src/ask/graph.mjs';
-import { inspectorHeading, isPublicHttp, publicGraph } from '../src/ask/public-graph.mjs';
+import { inspectorHeading } from '../src/ask/client.js';
+import { isPublicHttp, publicGraph } from '../src/ask/public-graph.mjs';
 import { GET } from '../src/pages/api/graph.js';
 
 const BANNED_KEYS = ['badge', 'confidence', 'confirmed', 'draft', 'objectDraft', 'conf', 'review'];

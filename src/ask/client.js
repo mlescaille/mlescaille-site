@@ -1,6 +1,9 @@
 import { historyLine, prepareView, readStoredHistory, remember, HISTORY_KEY } from './history.mjs';
-import { inspectorHeading } from './public-graph.mjs';
 import { nextMenuState } from './menu.mjs';
+
+export function inspectorHeading(node) {
+  return node?.type || '';
+}
 
 export function bootAsk(doc = document) {
   const form = doc.getElementById('ask-form');
