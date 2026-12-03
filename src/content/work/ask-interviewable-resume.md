@@ -40,23 +40,7 @@ The site runs on Astro and Vercel. The [/ask](/ask/) page is static and posts qu
 
 When a question arrives, `/api/ask` matches it against a closed catalog that selects one of eight read-only SPARQL templates and fills its slots from a fixed list of identifiers. There is no language model in the request path, and user input is never interpolated into SPARQL. Oxigraph runs the query over the ontology and `public.ttl`, and the route returns numbered cards linked to the pages and repositories that support them. If nothing in the catalog matches, the page says the question is not a path in the public graph.
 
-```mermaid
-flowchart TB
-  subgraph author["Authoring"]
-    direction LR
-    A1["Public pages & resume"] --> A2["public.ttl (RDF 1.2 graph)"]
-    A2 --> A3["Starter gate"]
-    A3 --> A4["Build & deploy Astro on Vercel"]
-  end
-  subgraph runtime["A question on mlescaille.com/ask"]
-    direction LR
-    B1["Browser /ask"] --> B2["Vercel function /api/ask"]
-    B2 --> B3["Closed catalog to vetted template"]
-    B3 --> B4["Oxigraph + public.ttl"]
-    B4 --> B5["Answer cards, sources & gaps"]
-  end
-  A4 --> B1
-```
+![Diagram showing how /ask builds from public pages into public.ttl through the starter gate, and answers questions in /api/ask via a closed catalog, eight vetted SPARQL 1.2 templates, and Oxigraph with no LLM at query time.](../../assets/writing/ask-interviewable-resume-flow.svg)
 
 ### Starters have to be backed by the graph
 

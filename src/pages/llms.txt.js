@@ -4,6 +4,7 @@ import { canonicalUrlFor } from '../lib/content-metadata';
 
 const SITE = 'https://www.mlescaille.com';
 const START_HERE = [
+  'ask-interviewable-resume',
   'navigating-large-codebases',
   'chop-wood-carry-water',
   'debugging-map-territory',
