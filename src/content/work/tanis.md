@@ -48,7 +48,7 @@ Instead, each vault publishes a compact 6 KB Bloom filter summary to the edge. O
 
 ### How the Bloom filters stay fresh and accurate
 
-The first question any distributed systems engineer asks about Bloom routing is how deletes and write bursts stay accurate without turning into missed matches.
+The first question any distributed systems engineer asks about Bloom routing is how the edge filters stay fresh: standard Bloom filters cannot handle deletes cleanly, and a stale copy of a filter during a write burst will miss newly added links.
 
 Tanis handles that in three pieces:
 
