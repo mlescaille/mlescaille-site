@@ -65,6 +65,10 @@ function linkFor(entry) {
   .letter input[type=email]{font-family:var(--mono);font-size:14px;padding:11px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg-raise);color:var(--ink);flex:1;min-width:220px}
   .letter button{font-family:var(--mono);font-size:14px;font-weight:500;padding:11px 20px;border:1px solid var(--purple);border-radius:6px;background:var(--purple);color:var(--paper);cursor:pointer}
   .letter button:hover{background:var(--purple-strong);border-color:var(--purple-strong)}
+  .letter button:disabled{opacity:.6;cursor:wait}
+  .letter .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .letter-status{margin-top:12px;font-family:var(--mono);font-size:13.5px;min-height:1.4em;color:var(--purple)}
+  .letter-status[data-state="error"]{color:var(--pink)}
 </style>
 
 <div class="intro">
@@ -114,12 +118,52 @@ function linkFor(entry) {
   <div class="sec-label" id="letter-label"><span class="es">cartas</span> Subscribe</div>
   <div class="letter">
     <p>If you like what you find here, I hope you'll allow me into the sacred space that is your email, and share this journey with me.</p>
-    <!-- NEWSLETTER: point action at your provider. Buttondown example:
-         action="https://buttondown.com/api/emails/embed-subscribe/mlescaille" -->
-    <form action="#" method="post">
-      <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+    <form id="subscribe-form" action="/api/subscribe" method="post">
+      <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
+      <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
       <button type="submit">I'm in</button>
     </form>
+    <p id="subscribe-status" class="letter-status" role="status" aria-live="polite"></p>
   </div>
 </section>
+<script>
+  const form = document.getElementById('subscribe-form');
+  const statusEl = document.getElementById('subscribe-status');
+  if (form && statusEl) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input[name="email"]');
+      const hp = form.querySelector('input[name="company"]');
+      const button = form.querySelector('button[type="submit"]');
+      const email = input?.value?.trim() || '';
+      if (!email) return;
+
+      if (button) button.disabled = true;
+      statusEl.dataset.state = 'pending';
+      statusEl.textContent = 'Saving…';
+
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({ email, company: hp?.value || '' }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          statusEl.dataset.state = 'ok';
+          statusEl.textContent = data.message || "You're in. I'll write when something new is ready.";
+          if (input) input.value = '';
+        } else {
+          statusEl.dataset.state = 'error';
+          statusEl.textContent = data.message || 'Something went wrong saving your email. Please try again.';
+        }
+      } catch {
+        statusEl.dataset.state = 'error';
+        statusEl.textContent = 'Could not reach the server. Please try again in a moment.';
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+</script>
 </Base>
