@@ -79,6 +79,8 @@ From there, investigators can run arbitrary SPARQL 1.1 queries locally in roughl
 
 That split turned out to be the most reusable idea in the whole project: **prune globally at the edge, hydrate a small frozen subgraph once, and run a deterministic WASM query engine on the client.**
 
+None of the ingredients are new on their own: DuckDB-WASM runs range-sliced analytics in the browser, local-first sync engines (ElectricSQL, PowerSync) replicate scoped slices to SQLite-WASM, and federated RDF systems like Linked Data Fragments and Comunica use Bloom filters to prune remote endpoints. What makes this combination interesting is bringing those ideas onto strictly isolated regional cells with no central database behind them.
+
 It gives you two advantages at the same time:
 
 - **Lower backend cost and faster interaction:** Ad-hoc exploratory queries are usually what wreck shared graph databases and tail latency. Shifting them to an embedded client engine (Oxigraph WASM, DuckDB-WASM, or SQLite-WASM) eliminates network round-trips and keeps regional vaults light. You also build faster: instead of maintaining dozens of custom filter endpoints and read replicas, you ship one narrow API that returns the relevant neighborhood and let the local query engine handle every follow-up view.
