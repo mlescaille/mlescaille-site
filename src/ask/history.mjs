@@ -52,6 +52,14 @@ export function prepareView(body) {
   };
 }
 
+// Header summary for a walk step; avoids awkward "searched no matching path".
+export function searchSummary(view) {
+  const searched = typeof view?.searched === 'string' ? view.searched.trim() : '';
+  if (view?.unknown || searched === 'no matching path') return 'no matching path';
+  if (!searched) return 'walk did not finish';
+  return `searched ${searched}`;
+}
+
 // Pick up to `limit` starter questions to offer inline after an empty/unknown reply,
 // preferring questions the visitor has not already asked in this session.
 export function recoveryStarters(starters, history = [], limit = 3) {

@@ -1,4 +1,4 @@
-import { historyLine, prepareView, readStoredHistory, recoveryStarters, remember, HISTORY_KEY } from './history.mjs';
+import { historyLine, prepareView, readStoredHistory, recoveryStarters, remember, searchSummary, HISTORY_KEY } from './history.mjs';
 import { nextMenuState } from './menu.mjs';
 
 export function inspectorHeading(node) {
@@ -93,7 +93,7 @@ export function bootAsk(doc = document) {
     thread.append(heading);
     const card = el('div', 'step');
     const head = el('div', 'sh');
-    head.append(el('span', null, 'searched ' + view.searched));
+    head.append(el('span', null, searchSummary(view)));
     head.append(el('span', null, `${view.counts.edges || 0} edges · ${view.counts.pages || 0} pages · ${view.ms || 0} ms`));
     card.append(head);
     if (view.cards.length) {

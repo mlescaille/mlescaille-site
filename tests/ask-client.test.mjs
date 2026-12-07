@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { historyLine, normalizeHistory, prepareView, readStoredHistory, recoveryStarters, remember } from '../src/ask/history.mjs';
+import { historyLine, normalizeHistory, prepareView, readStoredHistory, recoveryStarters, remember, searchSummary } from '../src/ask/history.mjs';
 import { originAllowed } from '../src/ask/origin.mjs';
 
 function request({ url, origin, host, forwarded }) {
@@ -87,4 +87,9 @@ test('recoveryStarters offers unasked Start here prompts inline on empty results
   // prepareView preserves unknown flag cleanly.
   assert.equal(prepareView({ unknown: true, gap: 'Not written up yet.' }).unknown, true);
   assert.equal(prepareView({ unknown: false }).unknown, false);
+
+  // searchSummary avoids awkward "searched no matching path".
+  assert.equal(searchSummary({ unknown: true, searched: 'no matching path' }), 'no matching path');
+  assert.equal(searchSummary({ unknown: false, searched: 'skills: agents' }), 'searched skills: agents');
+  assert.equal(searchSummary({ unknown: false, searched: '' }), 'walk did not finish');
 });
