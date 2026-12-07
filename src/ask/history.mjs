@@ -37,6 +37,7 @@ export function prepareView(body) {
     : [];
   const rawCards = Array.isArray(body?.cards) ? body.cards : steps.filter(step => step.status !== 'dates unknown');
   return {
+    unknown: Boolean(body?.unknown),
     searched: typeof body?.searched === 'string' ? body.searched : '',
     counts: body?.counts && typeof body.counts === 'object' ? body.counts : { edges: steps.length, pages: 0 },
     ms: Number(body?.ms) || 0,
@@ -49,6 +50,21 @@ export function prepareView(body) {
       repos: Array.isArray(body?.files?.repos) ? body.files.repos.filter(file => file && typeof file === 'object') : [],
     },
   };
+}
+
+// Pick up to `limit` starter questions to offer inline after an empty/unknown reply,
+// preferring questions the visitor has not already asked in this session.
+export function recoveryStarters(starters, history = [], limit = 3) {
+  const list = Array.isArray(starters)
+    ? [...new Set(starters.map(q => String(q || '').trim()).filter(Boolean))]
+    : [];
+  if (!list.length || limit <= 0) return [];
+  const asked = new Set(
+    normalizeHistory(history).map(item => item.question.toLowerCase()),
+  );
+  const fresh = list.filter(q => !asked.has(q.toLowerCase()));
+  const pool = fresh.length >= limit ? fresh : [...fresh, ...list.filter(q => !fresh.includes(q))];
+  return pool.slice(0, limit);
 }
 
 export function readStoredHistory(target) {

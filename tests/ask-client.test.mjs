@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { historyLine, normalizeHistory, prepareView, readStoredHistory, remember } from '../src/ask/history.mjs';
+import { historyLine, normalizeHistory, prepareView, readStoredHistory, recoveryStarters, remember } from '../src/ask/history.mjs';
 import { originAllowed } from '../src/ask/origin.mjs';
 
 function request({ url, origin, host, forwarded }) {
@@ -52,4 +52,39 @@ test('a stale saved chat cannot crash the next question', () => {
   const again = remember([...stale, ...second], 'Has she mentored people?', { steps: [], cards: [] });
   assert.equal(again.filter(item => item.question === 'Has she mentored people?').length, 1);
   assert.equal(again[0].question, 'Has she mentored people?');
+});
+
+test('recoveryStarters offers unasked Start here prompts inline on empty results', () => {
+  const starters = [
+    'What has she built with agents?',
+    'Show me leadership.',
+    'How does she lead across teams?',
+    'Has she mentored people?',
+    'What led to Lore?',
+  ];
+
+  // Fresh visitor gets the first 3 starters.
+  assert.deepEqual(recoveryStarters(starters, [], 3), starters.slice(0, 3));
+
+  // Already-asked starters are skipped in favor of fresh ones.
+  const hist = [
+    { question: 'What has she built with agents?', body: { steps: [] } },
+    { question: 'Show me leadership.', body: { steps: [] } },
+  ];
+  assert.deepEqual(recoveryStarters(starters, hist, 3), [
+    'How does she lead across teams?',
+    'Has she mentored people?',
+    'What led to Lore?',
+  ]);
+
+  // If the visitor has asked all starters, still falls back so there is always a way back in.
+  const allAsked = starters.map(question => ({ question, body: { steps: [] } }));
+  assert.equal(recoveryStarters(starters, allAsked, 3).length, 3);
+
+  // Empty starters returns empty cleanly.
+  assert.deepEqual(recoveryStarters([], hist, 3), []);
+
+  // prepareView preserves unknown flag cleanly.
+  assert.equal(prepareView({ unknown: true, gap: 'Not written up yet.' }).unknown, true);
+  assert.equal(prepareView({ unknown: false }).unknown, false);
 });

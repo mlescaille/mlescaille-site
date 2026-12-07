@@ -1,4 +1,4 @@
-import { historyLine, prepareView, readStoredHistory, remember, HISTORY_KEY } from './history.mjs';
+import { historyLine, prepareView, readStoredHistory, recoveryStarters, remember, HISTORY_KEY } from './history.mjs';
 import { nextMenuState } from './menu.mjs';
 
 export function inspectorHeading(node) {
@@ -15,7 +15,9 @@ export function bootAsk(doc = document) {
   const fileCount = doc.getElementById('file-count');
   let history = readStoredHistory(doc.defaultView || globalThis);
 
-  doc.querySelectorAll('.starter [data-ask]').forEach(button => {
+  const starterButtons = [...doc.querySelectorAll('.starter [data-ask]')];
+  const starters = starterButtons.map(button => button.dataset.ask).filter(Boolean);
+  starterButtons.forEach(button => {
     button.addEventListener('click', () => ask(button.dataset.ask));
   });
   bootMenus(doc, ask, () => refreshCopy(doc));
@@ -94,26 +96,52 @@ export function bootAsk(doc = document) {
     head.append(el('span', null, 'searched ' + view.searched));
     head.append(el('span', null, `${view.counts.edges || 0} edges · ${view.counts.pages || 0} pages · ${view.ms || 0} ms`));
     card.append(head);
-    const slips = el('div', 'slips');
-    view.cards.forEach(item => slips.append(slip(item)));
-    card.append(slips);
+    if (view.cards.length) {
+      const slips = el('div', 'slips');
+      view.cards.forEach(item => slips.append(slip(item)));
+      card.append(slips);
+    }
     thread.append(card);
-    const answer = el('div', 'ans');
-    view.paragraphs.forEach(text => {
-      const p = doc.createElement('p');
-      p.textContent = text;
-      const page = pageForParagraph(text, view.steps);
-      if (page) {
-        const link = doc.createElement('a');
-        link.href = page;
-        link.textContent = page.split('/').filter(Boolean).pop();
-        link.style.marginLeft = '6px';
-        p.append(link);
-      }
-      answer.append(p);
-    });
-    thread.append(answer);
+    if (view.paragraphs.length) {
+      const answer = el('div', 'ans');
+      view.paragraphs.forEach(text => {
+        const p = doc.createElement('p');
+        p.textContent = text;
+        const page = pageForParagraph(text, view.steps);
+        if (page) {
+          const link = doc.createElement('a');
+          link.href = page;
+          link.textContent = page.split('/').filter(Boolean).pop();
+          link.style.marginLeft = '6px';
+          p.append(link);
+        }
+        answer.append(p);
+      });
+      thread.append(answer);
+    }
     if (view.gap) thread.append(el('p', 'gapnote', view.gap));
+    if (view.cards.length === 0 && view.gap) {
+      const picks = recoveryStarters(starters, history, 3);
+      if (picks.length) {
+        const recover = el('div', 'recover');
+        recover.setAttribute('aria-label', 'Try a question in the public graph');
+        recover.append(el('div', 'recover-lbl', 'try a path in the public graph'));
+        const chips = el('div', 'recover-chips');
+        picks.forEach(prompt => {
+          const btn = el('button', 'recover-chip', prompt);
+          btn.type = 'button';
+          btn.dataset.ask = prompt;
+          btn.addEventListener('click', () => ask(prompt));
+          chips.append(btn);
+        });
+        recover.append(chips);
+        const browse = el('button', 'recover-graph', 'or browse entities & edges →');
+        browse.type = 'button';
+        browse.addEventListener('click', () => showGraph(doc));
+        recover.append(browse);
+        thread.append(recover);
+      }
+    }
     renderFiles(view.files);
     refreshCopy(doc);
     heading.focus();
