@@ -52,10 +52,10 @@ export function prepareView(body) {
   };
 }
 
-// Header summary for a walk step; avoids awkward "searched no matching path".
+// Header summary for a walk step; keeps unknown replies natural and handles older saved history entries.
 export function searchSummary(view) {
   const searched = typeof view?.searched === 'string' ? view.searched.trim() : '';
-  if (view?.unknown || searched === 'no matching path') return 'no matching path';
+  if (view?.unknown || searched === 'no matching path') return 'searched the public graph';
   if (!searched) return 'walk did not finish';
   return `searched ${searched}`;
 }

@@ -88,8 +88,9 @@ test('recoveryStarters offers unasked Start here prompts inline on empty results
   assert.equal(prepareView({ unknown: true, gap: 'Not written up yet.' }).unknown, true);
   assert.equal(prepareView({ unknown: false }).unknown, false);
 
-  // searchSummary avoids awkward "searched no matching path".
-  assert.equal(searchSummary({ unknown: true, searched: 'no matching path' }), 'no matching path');
+  // searchSummary uses calm phrasing on unknown replies (including legacy saved history).
+  assert.equal(searchSummary({ unknown: true, searched: 'the public graph' }), 'searched the public graph');
+  assert.equal(searchSummary({ unknown: true, searched: 'no matching path' }), 'searched the public graph');
   assert.equal(searchSummary({ unknown: false, searched: 'skills: agents' }), 'searched skills: agents');
   assert.equal(searchSummary({ unknown: false, searched: '' }), 'walk did not finish');
 });

@@ -80,11 +80,11 @@ export async function answerQuestion(question) {
       question,
       unknown: true,
       template: null,
-      searched: 'no matching path',
+      searched: 'the public graph',
       ms: 0,
       steps: [],
       paragraphs: [],
-      gap: 'Not written up yet. That question is not a path in the public graph.',
+      gap: "Not written up yet. My public pages don't cover that question.",
       files: await filePanel([]),
       counts: { edges: 0, pages: 0, gaps: 1 },
     };

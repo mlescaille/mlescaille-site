@@ -124,8 +124,8 @@ export function bootAsk(doc = document) {
       const picks = recoveryStarters(starters, history, 3);
       if (picks.length) {
         const recover = el('div', 'recover');
-        recover.setAttribute('aria-label', 'Try a question in the public graph');
-        recover.append(el('div', 'recover-lbl', 'try a path in the public graph'));
+        recover.setAttribute('aria-label', 'Try one of these questions');
+        recover.append(el('div', 'recover-lbl', 'try one of these'));
         const chips = el('div', 'recover-chips');
         picks.forEach(prompt => {
           const btn = el('button', 'recover-chip', prompt);
@@ -135,7 +135,7 @@ export function bootAsk(doc = document) {
           chips.append(btn);
         });
         recover.append(chips);
-        const browse = el('button', 'recover-graph', 'or browse entities & edges →');
+        const browse = el('button', 'recover-graph', 'or browse the full graph →');
         browse.type = 'button';
         browse.addEventListener('click', () => showGraph(doc));
         recover.append(browse);
