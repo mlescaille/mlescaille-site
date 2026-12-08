@@ -8,7 +8,7 @@ const menus = askMenus(starters);
 <Base
   bare
   title="Ask — Mari Lescaille"
-  description="A paper walk through the public graph of Mari Lescaille's work. Answers cite the pages they came from and say when a fact is not written up yet."
+  description="An interviewable resume over the public graph of Mari Lescaille's work. Answers cite the pages they came from and say when a fact is not written up yet."
 >
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
 <style is:global>
@@ -62,6 +62,7 @@ const menus = askMenus(starters);
   .q{font:500 17px "Literata",Georgia,serif;color:var(--purple);border-left:3px solid var(--pink);padding:2px 0 2px 12px}
   .step{margin-top:14px;border:1px solid var(--ink);background:var(--paper)}
   .step .sh{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-bottom:1px dashed var(--lav,var(--purple-strong));font-size:12px}
+  .step .sh:last-child{border-bottom:0}
   .step .sh span:last-child{color:var(--muted);white-space:nowrap}
   .slips{display:flex;flex-wrap:wrap;gap:8px;padding:10px}
   .slip{width:180px;min-height:72px;background:#fff;border:1px solid var(--ink);padding:6px 8px;position:relative}
@@ -77,6 +78,14 @@ const menus = askMenus(starters);
   .ans{font:15.5px/1.6 "Literata",Georgia,serif;margin-top:14px;max-width:68ch}
   .ans p+p{margin-top:10px}
   .gapnote{margin-top:10px;font-size:12px;color:var(--muted);border:1px dashed var(--pink);padding:6px 10px;background:#fff6fa}
+  .recover{margin-top:12px;padding:10px 12px;border:1px solid var(--line);background:var(--paper)}
+  .recover-lbl{font:10.5px "Silkscreen",monospace;letter-spacing:.05em;color:var(--purple);margin-bottom:8px}
+  .recover-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .recover-chip{border:1px solid var(--lav,var(--purple-strong));border-radius:999px;padding:3px 10px;color:var(--purple);background:var(--soft,var(--purple-soft));cursor:pointer;font:12px "JetBrains Mono",monospace;text-align:left}
+  .recover-chip:hover,.starter button:hover{background:var(--purple);color:var(--paper);border-color:var(--ink)}
+  .recover-chip:focus-visible,.starter button:focus-visible,.recover-graph:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+  .recover-graph{margin-top:8px;padding:0;border:0;background:transparent;color:var(--muted);font:11.5px "JetBrains Mono",monospace;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .recover-graph:hover{color:var(--purple)}
   .compose{border-top:1px solid var(--ink);padding:10px 14px;display:flex;gap:10px;align-items:center;background:var(--paper)}
   .compose input{flex:1;border:1px solid var(--ink);background:#fff;padding:7px 10px;color:var(--ink);font:13px "JetBrains Mono",monospace}
   .compose button{border:1px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:6px 14px;font-weight:700;background:var(--soft,var(--purple-soft));color:var(--ink);cursor:pointer;font-family:inherit}
