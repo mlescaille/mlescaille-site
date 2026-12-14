@@ -120,7 +120,7 @@ Documenting every decision in [nine ADRs](https://github.com/mlescaille/a2a-auth
 
 ### Explore it yourself
 
-The live console (styled with `linear.app`'s `DESIGN.md`), interactive 10-step architecture diagram, 9-scenario Attack Lab, Edge PQ benchmark, and all nine ADRs run live on Cloudflare Workers:
+The live console, interactive 10-step architecture diagram, 9-scenario Attack Lab, Edge PQ benchmark, and all nine ADRs run live on Cloudflare Workers:
 
 - Live workbench: [a2a-broker.thebes-labs.workers.dev](https://a2a-broker.thebes-labs.workers.dev)
 - Source code and ADRs (`001` through `009`): [github.com/mlescaille/a2a-auth-broker](https://github.com/mlescaille/a2a-auth-broker)
