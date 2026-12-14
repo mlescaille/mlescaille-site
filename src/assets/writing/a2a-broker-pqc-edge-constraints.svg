@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="1200" height="580" role="img" aria-label="Three real Cloudflare Workers constraints discovered while deploying hybrid MLDSA65-Ed25519 post-quantum auth: Worker secret 5.1 KB limit solved by 164 B FIPS 204 seed form, HTTP header budget 14.2 KB inline vs 10.7 KB kid_jku, and Error 1042 same-account workers.dev subrequest restriction solved via Service Bindings preserving canonical DPoP htu URLs">
+  <rect width="1200" height="580" fill="#ffffff" />
+
+  <!-- Top Header -->
+  <text x="48" y="44" fill="#2563eb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.8">A2A AUTH BROKER · DIAGRAM 2 OF 2</text>
+  <text x="48" y="76" fill="#0f172a" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.6">Three Real Edge Constraints When Deploying Post-Quantum Auth</text>
+  <text x="48" y="102" fill="#475569" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14">What broke during real deployment of MLDSA65-Ed25519 across five Cloudflare Workers, and the exact fixes measured on the edge</text>
+
+  <rect x="920" y="30" width="232" height="28" rx="14" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="1036" y="48" text-anchor="middle" fill="#334155" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5">mlescaille.com/writing/a2a-auth-broker</text>
+  <line x1="48" y1="122" x2="1152" y2="122" stroke="#e2e8f0" />
+
+  <!-- Card 1: Secret Size Limit (code 10054) -->
+  <rect x="48" y="148" width="352" height="356" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="48" y="148" width="352" height="4" rx="2" fill="#2563eb" />
+  <text x="70" y="182" fill="#2563eb" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">1 · SECRET STORE LIMIT (CODE 10054)</text>
+  <text x="70" y="210" fill="#0f172a" font-family="Inter, -apple-system, sans-serif" font-size="19" font-weight="700">Expanded Key Hits 5.1 KB Cap</text>
+
+  <rect x="70" y="228" width="308" height="76" rx="8" fill="#fef2f2" stroke="#fecaca" />
+  <text x="84" y="250" fill="#b91c1c" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">FAILURE ON WRANGLER SECRET PUT</text>
+  <text x="84" y="270" fill="#7f1d1d" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Expanded ML-DSA-65 + Ed25519 JWK is</text>
+  <text x="84" y="288" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">8.3 KB &gt; 5.1 KB Cloudflare secret limit</text>
+
+  <rect x="70" y="320" width="308" height="106" rx="8" fill="#ecfdf5" stroke="#a7f3d0" />
+  <text x="84" y="342" fill="#047857" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">FIX · NIST FIPS 204 SEED FORM</text>
+  <text x="84" y="362" fill="#065f46" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Store only 32 B Ed25519 seed plus 32 B</text>
+  <text x="84" y="380" fill="#065f46" font-family="Inter, -apple-system, sans-serif" font-size="12.5">ML-DSA-65 ξ seed (PQH-SEED) and expand</text>
+  <text x="84" y="398" fill="#065f46" font-family="Inter, -apple-system, sans-serif" font-size="12.5">deterministically in &lt;1 ms on cold start.</text>
+
+  <rect x="70" y="446" width="148" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="144" y="467" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">164 B JSON</text>
+  <rect x="230" y="446" width="148" height="34" rx="6" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="304" y="467" text-anchor="middle" fill="#1d4ed8" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">50x smaller</text>
+
+  <!-- Card 2: HTTP Header Budget -->
+  <rect x="424" y="148" width="352" height="356" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="424" y="148" width="352" height="4" rx="2" fill="#059669" />
+  <text x="446" y="182" fill="#047857" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">2 · HTTP HEADER WIRE BUDGET</text>
+  <text x="446" y="210" fill="#0f172a" font-family="Inter, -apple-system, sans-serif" font-size="19" font-weight="700">PQ Signatures Are 52x Larger</text>
+
+  <text x="446" y="238" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Measured live on Cloudflare Workers (limits:</text>
+  <text x="446" y="256" fill="#475569" font-family="Inter, -apple-system, sans-serif" font-size="12.5">16 KB per header, 32 KB total request headers):</text>
+
+  <!-- Bar 1: MLDSA65-Ed25519 inline_jwk -->
+  <text x="446" y="288" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">MLDSA65-Ed25519 (inline_jwk)</text>
+  <text x="754" y="288" text-anchor="end" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">14,207 B</text>
+  <rect x="446" y="296" width="308" height="14" rx="7" fill="#e2e8f0" />
+  <rect x="446" y="296" width="136" height="14" rx="7" fill="#2563eb" />
+  <text x="446" y="324" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Auth 5,682 B + DPoP 8,525 B (43% of 32 KB)</text>
+
+  <!-- Bar 2: MLDSA65-Ed25519 kid_jku -->
+  <text x="446" y="356" fill="#047857" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">MLDSA65-Ed25519 (kid_jku)</text>
+  <text x="754" y="356" text-anchor="end" fill="#047857" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">10,675 B</text>
+  <rect x="446" y="364" width="308" height="14" rx="7" fill="#e2e8f0" />
+  <rect x="446" y="364" width="102" height="14" rx="7" fill="#059669" />
+  <text x="446" y="392" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Auth 5,682 B + DPoP 4,993 B (saves 3.5 KB)</text>
+
+  <!-- Bar 3: EdDSA -->
+  <text x="446" y="424" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11.5">EdDSA (classical baseline)</text>
+  <text x="754" y="424" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11.5">1,857 B</text>
+  <rect x="446" y="432" width="308" height="14" rx="7" fill="#e2e8f0" />
+  <rect x="446" y="432" width="18" height="14" rx="7" fill="#94a3b8" />
+  <text x="446" y="460" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="10.5">Auth 1,255 B + DPoP 602 B (quantum-vulnerable)</text>
+
+  <!-- Card 3: Error 1042 Service Bindings -->
+  <rect x="800" y="148" width="352" height="356" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="800" y="148" width="352" height="4" rx="2" fill="#4f46e5" />
+  <text x="822" y="182" fill="#4338ca" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">3 · WORKERS.DEV SUBREQUESTS (1042)</text>
+  <text x="822" y="210" fill="#0f172a" font-family="Inter, -apple-system, sans-serif" font-size="19" font-weight="700">Same-Account Fetch Blocks</text>
+
+  <rect x="822" y="228" width="308" height="76" rx="8" fill="#fef2f2" stroke="#fecaca" />
+  <text x="836" y="250" fill="#b91c1c" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">FAILURE ON PUBLIC *.WORKERS.DEV</text>
+  <text x="836" y="270" fill="#7f1d1d" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Same-account Worker-to-Worker fetch() over</text>
+  <text x="836" y="288" fill="#7f1d1d" font-family="Inter, -apple-system, sans-serif" font-size="12.5">public DNS fails with Cloudflare Error 1042.</text>
+
+  <rect x="822" y="320" width="308" height="106" rx="8" fill="#eef2ff" stroke="#c7d2fe" />
+  <text x="836" y="342" fill="#3730a3" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">FIX · CANONICAL SERVICE BINDINGS</text>
+  <text x="836" y="362" fill="#312e81" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Route bound peers via Service Bindings while</text>
+  <text x="836" y="380" fill="#312e81" font-family="Inter, -apple-system, sans-serif" font-size="12.5">keeping canonical https://*.workers.dev URLs</text>
+  <text x="836" y="398" fill="#312e81" font-family="Inter, -apple-system, sans-serif" font-size="12.5">so RFC 9449 DPoP htu still matches exactly.</text>
+
+  <rect x="822" y="446" width="148" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" />
+  <text x="896" y="467" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">5 isolates</text>
+  <rect x="982" y="446" width="148" height="34" rx="6" fill="#eef2ff" stroke="#c7d2fe" />
+  <text x="1056" y="467" text-anchor="middle" fill="#3730a3" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">0 shared keys</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="530" x2="1152" y2="530" stroke="#e2e8f0" />
+  <text x="48" y="556" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="11">All 9 engineering decisions documented in docs/adr/001-009 and rendered live inside the broker console</text>
+  <text x="1152" y="556" text-anchor="end" fill="#64748b" font-family="ui-monospace, Menlo, monospace" font-size="11">Live workbench: a2a-broker.thebes-labs.workers.dev</text>
+</svg>
