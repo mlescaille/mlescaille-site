@@ -39,6 +39,7 @@ ${featured.map(lineFor).join('\n')}
 ## Main sections
 
 - [Writing](${SITE}/writing/) — Systems and craft, working in tech, essays, and archived field notes
+- [Projects](${SITE}/projects/) — Software, prototypes, and interactive experiments with write-ups and source code
 - [Poetry](${SITE}/poetry/) — Poetry in English and Spanish, including codems: poems written inside working code
 - [Speaking and media](${SITE}/speaking/) — Talks, interviews, and speaking topics
 - [About](${SITE}/about/) — Biography and professional background

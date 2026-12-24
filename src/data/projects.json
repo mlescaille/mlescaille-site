@@ -1,0 +1,69 @@
+[
+  {
+    "slug": "a2a-auth-broker",
+    "name": "a2a-auth-broker",
+    "year": 2026,
+    "tag": "agent auth",
+    "note": "Post-quantum inter-agent auth broker on five Cloudflare Workers using RFC 8693 token exchange, DPoP, ML-DSA-65 + Ed25519 signatures, and Durable Objects.",
+    "live": "https://a2a-broker.thebes-labs.workers.dev",
+    "essay": "/writing/a2a-auth-broker/",
+    "repo": "https://github.com/mlescaille/a2a-auth-broker"
+  },
+  {
+    "slug": "architecture-taste",
+    "name": "architecture-taste",
+    "year": 2026,
+    "tag": "agent skill",
+    "note": "Open multi-agent skill for distilling architectural taste, proven patterns (and when to skip them), and taste-check reviews from existing codebases.",
+    "essay": "/writing/architecture-taste/",
+    "repo": "https://github.com/mlescaille/architecture-taste"
+  },
+  {
+    "slug": "ask-folio",
+    "name": "ask-folio",
+    "year": 2026,
+    "tag": "knowledge graph",
+    "note": "Interviewable resume powered by an RDF 1.2 knowledge graph and Oxigraph, with zero LLM calls at query time and every answer traced to public sources.",
+    "live": "/ask/",
+    "essay": "/writing/ask-interviewable-resume/",
+    "repo": "https://github.com/mlescaille/ask-folio"
+  },
+  {
+    "slug": "tanis",
+    "name": "Tanis",
+    "year": 2026,
+    "tag": "distributed systems",
+    "note": "Cell-based federated knowledge graph on Cloudflare Durable Objects with Counting Bloom Filter routing at the edge and in-browser Oxigraph WASM SPARQL.",
+    "live": "https://tanis.thebes-labs.workers.dev",
+    "essay": "/writing/tanis/",
+    "repo": "https://github.com/mlescaille/tanis"
+  },
+  {
+    "slug": "agent-license",
+    "name": "Agent License",
+    "year": 2026,
+    "tag": "authorization",
+    "note": "Prototype for signed agent-to-tool mandates verified outside the agent by an external Cedar checkpoint, OpenID AuthZEN, and an append-only Merkle log.",
+    "live": "https://agent-license-seven.vercel.app",
+    "repo": "https://github.com/mlescaille/agent-town"
+  },
+  {
+    "slug": "authz-agent-evals",
+    "name": "authz-agent-evals",
+    "year": 2026,
+    "tag": "evals",
+    "note": "Evaluation harness testing whether security-audit agents catch broken object-level authorization and account-relationship bugs across three conditions.",
+    "essay": "/writing/audit-agent-evals/",
+    "repo": "https://github.com/mlescaille/authz-agent-evals"
+  },
+  {
+    "slug": "lore",
+    "name": "Lore",
+    "year": 2026,
+    "tag": "in-browser",
+    "note": "Local-only browser tool that reads a screenshot roll on-device and returns a short portrait of what you kept. No backend, nothing uploaded.",
+    "live": "/lore/",
+    "essay": "/writing/lore-screenshots-as-your-bio/",
+    "repo": "https://github.com/mlescaille/lore"
+  }
+]
