@@ -7,6 +7,7 @@ import { STARTERS } from '../src/ask/questions.mjs';
 const PAGE = {
   '/': 'src/pages/index.astro',
   '/writing/': 'src/pages/writing/index.astro',
+  '/projects/': 'src/pages/projects/index.astro',
   '/poetry/': 'src/pages/poetry/index.astro',
   '/speaking/': 'src/pages/speaking/index.astro',
   '/about/': 'src/pages/about.astro',

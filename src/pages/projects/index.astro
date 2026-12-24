@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import projects from '../../data/projects.json';
+
+interface Project {
+  slug: string;
+  name: string;
+  year: number;
+  tag: string;
+  note: string;
+  live?: string;
+  essay?: string;
+  repo?: string;
+}
+
+const items: Project[] = projects;
+const isExternal = (href?: string) => Boolean(href && /^https?:\/\//.test(href));
+const primaryHref = (project: Project) => project.live ?? project.essay ?? project.repo ?? '#';
+const toAbsolute = (href: string) => new URL(href, Astro.site).toString();
+
+const pageStructuredData = {
+  '@type': 'CollectionPage',
+  '@id': `${new URL('/projects/', Astro.site)}#page`,
+  url: toAbsolute('/projects/'),
+  name: 'Projects',
+  description: 'Software, prototypes, and interactive experiments I have built, with the write-ups and source code behind them.',
+  isPartOf: { '@id': `${Astro.site}#website` },
+  author: { '@id': `${Astro.site}#person` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: project.name,
+        description: project.note,
+        url: toAbsolute(primaryHref(project)),
+        codeRepository: project.repo,
+        author: { '@id': `${Astro.site}#person` },
+      },
+    })),
+  },
+};
+---
+<Base
+  title="Projects — Mari Lescaille"
+  description="Software, prototypes, and interactive experiments I have built, with the write-ups and source code behind them."
+  pageStructuredData={pageStructuredData}
+>
+<style>
+  h1{font-size:clamp(28px,5vw,38px);font-weight:500;padding:44px 0 6px}
+  .lede{color:var(--muted);max-width:56ch}
+  section{padding:44px 0 0}
+  ul.projects{margin-top:14px}
+  ul.projects li{list-style:none;padding:17px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:5px 16px;align-items:baseline}
+  ul.projects li:last-child{border-bottom:none}
+  ul.projects .title{font-size:18.5px;font-weight:500;line-height:1.35}
+  ul.projects .title a{color:var(--ink);text-decoration:none}
+  ul.projects .title a:hover{color:var(--purple);text-decoration:underline}
+  ul.projects .tag{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--purple);background:var(--purple-soft);border-radius:999px;padding:2px 9px;margin-left:8px;white-space:nowrap;vertical-align:1px}
+  ul.projects .year{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  ul.projects .note{grid-column:1 / -1;color:var(--muted);font-size:15.5px;line-height:1.5}
+  ul.projects .links{grid-column:1 / -1;margin-top:4px;font-family:var(--mono);font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 16px}
+  ul.projects .links a{color:var(--purple);text-decoration:none}
+  ul.projects .links a:hover{color:var(--purple-strong);text-decoration:underline;text-decoration-thickness:2px}
+</style>
+
+<h1>Projects</h1>
+<p class="lede">Software, prototypes, and interactive experiments I have built, with the write-ups and source code behind them.</p>
+
+<section aria-labelledby="projects-label">
+  <div class="sec-label" id="projects-label"><span class="es">proyectos</span> Selected projects</div>
+  <ul class="projects">
+    {items.map(project => {
+      const href = primaryHref(project);
+      const primaryIsExternal = isExternal(href);
+      const liveIsExternal = isExternal(project.live);
+      return (
+        <li>
+          <span class="title">
+            <a
+              href={href}
+              target={primaryIsExternal ? '_blank' : undefined}
+              rel={primaryIsExternal ? 'noopener noreferrer' : undefined}
+            >
+              {project.name}{primaryIsExternal && <span class="external-arrow" aria-hidden="true">↗</span>}
+            </a>
+            <span class="tag">{project.tag}</span>
+          </span>
+          <span class="year">{project.year}</span>
+          <span class="note">{project.note}</span>
+          <div class="links">
+            {project.live && (
+              <a
+                href={project.live}
+                target={liveIsExternal ? '_blank' : undefined}
+                rel={liveIsExternal ? 'noopener noreferrer' : undefined}
+                aria-label={`Live: ${project.name}`}
+              >
+                Live{liveIsExternal && <span class="external-arrow" aria-hidden="true">↗</span>}
+              </a>
+            )}
+            {project.essay && (
+              <a href={project.essay} aria-label={`Essay: ${project.name}`}>
+                Essay
+              </a>
+            )}
+            {project.repo && (
+              <a
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`GitHub: ${project.name}`}
+              >
+                GitHub<span class="external-arrow" aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</section>
+</Base>
