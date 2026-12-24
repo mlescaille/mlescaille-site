@@ -8,10 +8,10 @@ const LEADERSHIP = ['sk-technical-leadership', 'sk-alignment', 'sk-community', '
 // can still answer questions that are not chips.
 export const STARTERS = [
   'What has she built with agents?',
+  'Show me her distributed systems work.',
   'Show me leadership.',
   'How does she lead across teams?',
   'Has she mentored people?',
-  'What led to Lore?',
 ];
 
 const CATALOG = [
