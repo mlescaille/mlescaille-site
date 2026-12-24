@@ -31,6 +31,10 @@ SELECT ?edge WHERE { ?edge ml:review ml:Confirmed ; rdf:reifies ?t }`);
   assert.equal(graph.entityCount, graph.nodes.length);
   assert.equal(graph.nodes.some(node => node.name === 'Agent License'), false);
   assert.equal(graph.nodes.some(node => node.name === 'Lore' && node.type === 'Project'), true);
+  assert.equal(graph.nodes.some(node => node.name === 'Tanis' && node.type === 'Project'), true);
+  assert.equal(graph.nodes.some(node => node.name === 'ask-folio' && node.type === 'Project'), true);
+  assert.equal(graph.nodes.some(node => node.name === 'Architecture Taste' && node.type === 'Project'), true);
+  assert.equal(graph.nodes.some(node => node.name === 'A2A Auth Broker' && node.type === 'Project'), true);
   assert.equal(graph.nodes.some(node => node.name === 'Senior Software Engineer'), true);
   for (const edge of graph.edges) {
     for (const source of edge.sources) assert.equal(isPublicHttp(source.href), true, source.href);
@@ -54,8 +58,8 @@ test('a browser origin can read the graph endpoint', async () => {
   });
   assert.equal(response.status, 200);
   const graph = await response.json();
-  assert.equal(graph.edgeCount, 35);
-  assert.equal(graph.entityCount, 30);
+  assert.equal(graph.edgeCount, 75);
+  assert.equal(graph.entityCount, 55);
   walkKeys(graph);
 });
 

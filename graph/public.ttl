@@ -904,3 +904,301 @@
     ml:impact "Used an LLM to translate plain-English questions into read-only, validated queries over an RDF knowledge graph, for admin use cases." ;
     ml:showsSkill :sk-ai-assisted-dev, :sk-llm-integration ; ml:confidence 1.0 ;
     ml:source :resume-general, :confirmed-2026-11-30 ; ml:review ml:Confirmed |} .
+
+# ======================================================================
+# December 2026 published work: Tanis, ask-folio, Architecture Taste,
+# and A2A Auth Broker. Every fact below comes directly from Mari's
+# first-person published essays on mlescaille.com/writing/* and her
+# public GitHub repositories.
+# ======================================================================
+
+# ---- New tools (Draft, matching existing tool nodes and built-with edges)
+:tool-cloudflare-workers a ml:Tool ; schema:name "Cloudflare Workers" ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft .
+:tool-durable-objects a ml:Tool ; schema:name "Cloudflare Durable Objects (SQLite)" ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft .
+:tool-d1 a ml:Tool ; schema:name "Cloudflare D1" ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft .
+:tool-oxigraph a ml:Tool ; schema:name "Oxigraph (RDF 1.2 / SPARQL and WASM)" ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Draft .
+:tool-bloom-filters a ml:Tool ; schema:name "Counting Bloom Filters" ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft .
+:tool-dpop a ml:Tool ; schema:name "OAuth 2.0 DPoP (RFC 9449)" ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft .
+:tool-mldsa65-ed25519 a ml:Tool ; schema:name "Hybrid ML-DSA-65 + Ed25519 (NIST FIPS 204)" ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft .
+
+# ---- Repos
+:repo-tanis a ml:Repo ; schema:name "mlescaille/tanis" ;
+    schema:codeRepository <https://github.com/mlescaille/tanis> ; schema:programmingLanguage "TypeScript" ;
+    ml:source <https://github.com/mlescaille/tanis>, <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed .
+:repo-ask-folio a ml:Repo ; schema:name "mlescaille/ask-folio" ;
+    schema:codeRepository <https://github.com/mlescaille/ask-folio> ; schema:programmingLanguage "JavaScript" ;
+    ml:source <https://github.com/mlescaille/ask-folio>, <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed .
+:repo-architecture-taste a ml:Repo ; schema:name "mlescaille/architecture-taste" ;
+    schema:codeRepository <https://github.com/mlescaille/architecture-taste> ; schema:programmingLanguage "Python" ;
+    ml:source <https://github.com/mlescaille/architecture-taste>, <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed .
+:repo-a2a-auth-broker a ml:Repo ; schema:name "mlescaille/a2a-auth-broker" ;
+    schema:codeRepository <https://github.com/mlescaille/a2a-auth-broker> ; schema:programmingLanguage "TypeScript" ;
+    ml:source <https://github.com/mlescaille/a2a-auth-broker>, <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed .
+
+# ---- Pages
+<https://www.mlescaille.com/writing/tanis/> a ml:Page ;
+    schema:name "Tanis: cell-based knowledge graphs at the edge" ;
+    schema:datePublished "2026-12-03"^^xsd:date ;
+    schema:url <https://www.mlescaille.com/writing/tanis/> ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed .
+<https://www.mlescaille.com/writing/ask-interviewable-resume/> a ml:Page ;
+    schema:name "Ask: An Interviewable Resume" ;
+    schema:datePublished "2026-12-03"^^xsd:date ;
+    schema:url <https://www.mlescaille.com/writing/ask-interviewable-resume/> ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed .
+<https://www.mlescaille.com/writing/architecture-taste/> a ml:Page ;
+    schema:name "Architectural taste and the taste gap" ;
+    schema:datePublished "2026-12-14"^^xsd:date ;
+    schema:url <https://www.mlescaille.com/writing/architecture-taste/> ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed .
+<https://www.mlescaille.com/writing/a2a-auth-broker/> a ml:Page ;
+    schema:name "Post-quantum inter-agent authorization at the edge" ;
+    schema:datePublished "2026-12-14"^^xsd:date ;
+    schema:url <https://www.mlescaille.com/writing/a2a-auth-broker/> ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed .
+
+# ---- Projects
+:proj-tanis a ml:Project ;
+    schema:name "Tanis" ;
+    schema:description "Cell-based federated knowledge graph across twelve isolated Cloudflare SQLite Durable Objects, with 6 KB edge Counting Bloom Filters and sub-millisecond Oxigraph WASM queries in the browser." ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://github.com/mlescaille/tanis> ; ml:review ml:Confirmed .
+
+:proj-ask-folio a ml:Project ;
+    schema:name "ask-folio" ;
+    schema:description "Open-source interviewable resume powered by an RDF 1.2 knowledge graph and Oxigraph, with zero LLM calls at query time, build-time starter gating, a content-sync CLI, and zero-backend browser WASM support." ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/>, <https://github.com/mlescaille/ask-folio> ; ml:review ml:Confirmed .
+
+:proj-architecture-taste a ml:Project ;
+    schema:name "Architecture Taste" ;
+    schema:description "Open-source multi-agent skill and zero-dependency recon script that distills ARCHITECTURE_TASTE.md from real codebases using the Opposite Test, Golden Exemplars paired with Legacy Quarantine, author calibration, and a pattern catalog with when-to-skip-it boundaries." ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/>, <https://github.com/mlescaille/architecture-taste> ; ml:review ml:Confirmed .
+
+:proj-a2a-auth-broker a ml:Project ;
+    schema:name "A2A Auth Broker" ;
+    schema:description "Post-quantum inter-agent authorization broker across five isolated Cloudflare Workers using RFC 8693 Token Exchange, RFC 9449 DPoP, hybrid ML-DSA-65 + Ed25519 signatures, Durable Object replay and cascade revocation, and an external agent-license tool checkpoint." ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/>, <https://github.com/mlescaille/a2a-auth-broker> ; ml:review ml:Confirmed .
+
+# ---- Stories
+:story-tanis a ml:Story ;
+    schema:name "Cell-based knowledge graphs without a central database" ;
+    schema:description "Testing whether regional vaults can stay strictly isolated while tracing multi-hop cross-border links in milliseconds via 6 KB Bloom filters and browser Oxigraph WASM." ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed .
+
+:story-ask-folio a ml:Story ;
+    schema:name "Building an interviewable resume with RDF 1.2 and Oxigraph" ;
+    schema:description "Replacing an LLM prose-retrieval prototype on /ask with a curated RDF 1.2 graph walk, vetted read-only SPARQL templates, and build-time starter checks, then extracting the reusable package into ask-folio." ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed .
+
+:story-architecture-taste a ml:Story ;
+    schema:name "Reviving SOLAR and flipping Ira Glass's Taste Gap for coding agents" ;
+    schema:description "Humans start with taste and build execution through reps; coding agents arrive with fast execution and no eye for what works, so capturing architectural taste upfront matters." ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed .
+
+:story-a2a-auth-broker a ml:Story ;
+    schema:name "Deploying post-quantum inter-agent authorization across five Cloudflare Workers" ;
+    schema:description "Separating multi-hop inter-agent delegation from terminal tool checkpoints, solving edge limits on ML-DSA-65 secrets, header budgets, and Worker routing, and testing nine live attack scenarios." ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed .
+
+# ---- Decisions
+:dec-tanis-edge-wasm a ml:Decision ;
+    schema:name "Prune globally at the edge with 6 KB Counting Bloom Filters, hydrate a small subgraph once, and query locally in browser Oxigraph WASM" ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed .
+
+:dec-tanis-alarm-coalesce a ml:Decision ;
+    schema:name "Coalesce Bloom filter KV publishes behind a Durable Object Alarm cooldown with version fencing" ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed .
+
+:dec-ask-zero-llm a ml:Decision ;
+    schema:name "Walk a curated RDF 1.2 graph with vetted read-only SPARQL templates and zero LLM calls at query time" ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed .
+
+:dec-ask-starter-gate a ml:Decision ;
+    schema:name "Gate every starter question at build time so only graph-backed questions ship" ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed .
+
+:dec-opposite-test a ml:Decision ;
+    schema:name "Require every architectural principle to pass the Opposite Test and pair Golden Exemplars with Legacy Quarantine" ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed .
+
+:dec-when-to-skip a ml:Decision ;
+    schema:name "Record explicit when-to-skip-it boundaries on every software pattern card" ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed .
+
+:dec-a2a-two-boundaries a ml:Decision ;
+    schema:name "Separate inter-agent delegation from terminal tool checkpoints so a2a-auth-broker and agent-license compose cleanly" ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed .
+
+:dec-pqc-seed-secret a ml:Decision ;
+    schema:name "Store hybrid ML-DSA-65 + Ed25519 keys in 164-byte FIPS 204 seed form to fit Cloudflare's 5.1 KB secret limit" ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed .
+
+:dec-do-linearizable-state a ml:Decision ;
+    schema:name "Keep DPoP replay checks, transaction cascade revocation, and call budgets in a linearizable SQLite Durable Object" ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed .
+
+# ---- Ownership edges
+:mari ml:owned :proj-tanis ~ e:tanis-owned {|
+    ml:impact "Built Tanis across twelve isolated Cloudflare SQLite Durable Objects with 6 KB edge Bloom filters (7.0 ms median lookup, 95.5% of regions skipped, zero missed links) and sub-millisecond Oxigraph WASM queries in the browser." ;
+    ml:showsSkill :sk-distributed-systems, :sk-architecture, :sk-prototyping ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://github.com/mlescaille/tanis> ; ml:review ml:Confirmed ;
+    ml:validFrom "2026-12"^^xsd:gYearMonth |} .
+
+:mari ml:owned :proj-ask-folio ~ e:ask-folio-owned {|
+    ml:impact "Built /ask on mlescaille.com over an RDF 1.2 knowledge graph and Oxigraph with zero LLM calls at query time, then extracted the reusable ontology, validator, content sync, agent skill, and browser WASM component into ask-folio." ;
+    ml:showsSkill :sk-architecture, :sk-ai-assisted-dev, :sk-writing ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/>, <https://github.com/mlescaille/ask-folio> ; ml:review ml:Confirmed ;
+    ml:validFrom "2026-12"^^xsd:gYearMonth |} .
+
+:mari ml:owned :proj-architecture-taste ~ e:arch-taste-owned {|
+    ml:impact "Built architecture-taste, an open-source multi-agent skill and Python recon tool that extracts ARCHITECTURE_TASTE.md specs, quarantines legacy files, and reviews PRs against proven patterns and when-to-skip-it boundaries." ;
+    ml:showsSkill :sk-architecture, :sk-ai-assisted-dev, :sk-code-reading ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/>, <https://github.com/mlescaille/architecture-taste> ; ml:review ml:Confirmed ;
+    ml:validFrom "2026-12"^^xsd:gYearMonth |} .
+
+:mari ml:owned :proj-a2a-auth-broker ~ e:a2a-broker-owned {|
+    ml:impact "Built a post-quantum inter-agent authorization broker across five isolated Cloudflare Workers with RFC 8693 Token Exchange, RFC 9449 DPoP, hybrid ML-DSA-65 + Ed25519 signatures, Durable Object replay and cascade revocation, and nine live attack tests." ;
+    ml:showsSkill :sk-agent-authority, :sk-authz, :sk-distributed-systems, :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/>, <https://github.com/mlescaille/a2a-auth-broker> ; ml:review ml:Confirmed ;
+    ml:validFrom "2026-12"^^xsd:gYearMonth |} .
+
+# ---- Causal edges (led-to)
+:story-tanis ml:ledTo :proj-tanis ~ e:story-to-tanis {|
+    ml:impact "Testing regional isolation vs cross-border graph lookups on Cloudflare Durable Objects led to Tanis." ;
+    ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+
+:dec-tanis-edge-wasm ml:ledTo :proj-tanis ~ e:edge-wasm-to-tanis {|
+    ml:impact "Pruning 95.5% of regions at the edge and hydrating 66 facts in 4.4 ms let browser Oxigraph WASM run local SPARQL queries in roughly 0.6 ms." ;
+    ml:showsSkill :sk-distributed-systems, :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+
+:dec-tanis-alarm-coalesce ml:ledTo :proj-tanis ~ e:alarm-to-tanis {|
+    ml:impact "Coalescing KV writes behind a 1,100 ms Durable Object Alarm eliminated HTTP 429 rate-limit errors during bulk seeding and brought missed links back to zero." ;
+    ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+
+:story-ask-folio ml:ledTo :proj-ask-folio ~ e:story-to-ask-folio {|
+    ml:impact "Turning /ask into a deterministic RDF 1.2 graph walk on mlescaille.com led to extracting ask-folio as a reusable package." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+
+:proj-site ml:ledTo :proj-ask-folio ~ e:site-to-ask-folio {|
+    ml:impact "Extracted the RDF 1.2 ontology, validator, content sync, agent skill, and browser WASM UI from mlescaille.com/ask into ask-folio." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/>, <https://github.com/mlescaille/ask-folio> ; ml:review ml:Confirmed |} .
+
+:dec-ask-zero-llm ml:ledTo :proj-ask-folio ~ e:zerollm-to-ask-folio {|
+    ml:impact "Matching questions to eight vetted read-only SPARQL templates keeps answers deterministic, source-cited, and free of query-time LLM calls." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+
+:dec-ask-starter-gate ml:ledTo :proj-ask-folio ~ e:gate-to-ask-folio {|
+    ml:impact "Build-time checks verify every starter returns cited evidence so a starter only ships if the deployed graph can answer it." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+
+:story-architecture-taste ml:ledTo :proj-architecture-taste ~ e:story-to-arch-taste {|
+    ml:impact "Reviving her college SOLAR inquiry for the flipped Taste Gap of coding agents led to the architecture-taste skill." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+
+:proj-tanis ml:ledTo :proj-architecture-taste ~ e:tanis-to-arch-taste {|
+    ml:impact "Tanis served as the worked example extracting ARCHITECTURE_TASTE.md and the Prune at the Edge, Query Locally in WASM pattern card." ;
+    ml:showsSkill :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/>, <https://github.com/mlescaille/architecture-taste> ; ml:review ml:Confirmed |} .
+
+:dec-opposite-test ml:ledTo :proj-architecture-taste ~ e:opposite-to-arch-taste {|
+    ml:impact "Cutting vague platitudes and naming legacy quarantine files stops coding agents from copying old compromises." ;
+    ml:showsSkill :sk-architecture, :sk-ai-assisted-dev ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+
+:dec-when-to-skip ml:ledTo :proj-architecture-taste ~ e:skip-to-arch-taste {|
+    ml:impact "Stating when not to use a pattern keeps agents from over-engineering small handlers or breaking fail-closed auth." ;
+    ml:showsSkill :sk-architecture, :sk-ai-assisted-dev ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+
+:proj-authz-evals ml:ledTo :proj-architecture-taste ~ e:evals-to-arch-taste {|
+    ml:impact "Seeing written relationship models lift audit-agent detection from 52.5% to 100% reinforced capturing tacit taste in a readable artifact." ;
+    ml:showsSkill :sk-ai-assisted-dev ; ml:confidence 0.9 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Draft |} .
+
+:story-a2a-auth-broker ml:ledTo :proj-a2a-auth-broker ~ e:story-to-a2a-broker {|
+    ml:impact "Testing what multi-hop agent delegation across trust domains requires in production led to deploying a2a-auth-broker across five Cloudflare Workers." ;
+    ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+
+:dec-a2a-two-boundaries ml:ledTo :proj-a2a-auth-broker ~ e:boundaries-to-a2a-broker {|
+    ml:impact "Keeping per-hop RFC 8693 + DPoP delegation separate from the external agent-license tool checkpoint lets both layers compose cleanly." ;
+    ml:showsSkill :sk-agent-authority, :sk-architecture ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+
+:dec-pqc-seed-secret ml:ledTo :proj-a2a-auth-broker ~ e:seed-to-a2a-broker {|
+    ml:impact "Switching Worker secrets from 8.3 KB expanded ML-DSA-65 keys to 164-byte FIPS 204 seed form cut secret size 50x and solved Cloudflare error 10054." ;
+    ml:showsSkill :sk-authz, :sk-distributed-systems ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+
+:dec-do-linearizable-state ml:ledTo :proj-a2a-auth-broker ~ e:do-to-a2a-broker {|
+    ml:impact "Putting single-use jti replay checks, txn cascade revocation, and call budgets in one SQLite Durable Object removes eventual-consistency race windows." ;
+    ml:showsSkill :sk-authz, :sk-distributed-systems ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+
+:proj-agent-license ml:ledTo :proj-a2a-auth-broker ~ e:license-to-a2a-broker {|
+    ml:impact "Agent-to-tool mandates held for single-agent calls, which exposed why multi-hop inter-agent delegation across trust domains needed a dedicated broker." ;
+    ml:showsSkill :sk-agent-authority, :sk-authz ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+
+# ---- Documentation and repository edges
+:proj-tanis ml:documentedIn :story-tanis ~ e:doc-tanis-story {| ml:impact "Architecture write-up and edge benchmark" ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+:story-tanis ml:documentedIn <https://www.mlescaille.com/writing/tanis/> ~ e:doc-tanis-page {| ml:impact "Essay" ; ml:showsSkill :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+:proj-tanis ml:hasRepo :repo-tanis ~ e:repo-tanis {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/tanis> ; ml:review ml:Confirmed |} .
+:dec-tanis-edge-wasm ml:documentedIn <https://www.mlescaille.com/writing/tanis/> ~ e:doc-dec-tanis-wasm {| ml:impact "Edge pruning and browser WASM section" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+:dec-tanis-alarm-coalesce ml:documentedIn <https://www.mlescaille.com/writing/tanis/> ~ e:doc-dec-tanis-alarm {| ml:impact "Keeping the Bloom filters fresh section" ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .
+
+:proj-ask-folio ml:documentedIn :story-ask-folio ~ e:doc-ask-folio-story {| ml:impact "Write-up of /ask and ask-folio" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+:story-ask-folio ml:documentedIn <https://www.mlescaille.com/writing/ask-interviewable-resume/> ~ e:doc-ask-folio-page {| ml:impact "Essay" ; ml:showsSkill :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+:proj-ask-folio ml:hasRepo :repo-ask-folio ~ e:repo-ask-folio {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/ask-folio> ; ml:review ml:Confirmed |} .
+:dec-ask-zero-llm ml:documentedIn <https://www.mlescaille.com/writing/ask-interviewable-resume/> ~ e:doc-dec-ask-zerollm {| ml:impact "How a question is answered section" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+:dec-ask-starter-gate ml:documentedIn <https://www.mlescaille.com/writing/ask-interviewable-resume/> ~ e:doc-dec-ask-gate {| ml:impact "Starters have to be backed by the graph section" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+
+:proj-architecture-taste ml:documentedIn :story-architecture-taste ~ e:doc-arch-taste-story {| ml:impact "Essay on architectural taste and the Taste Gap" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+:story-architecture-taste ml:documentedIn <https://www.mlescaille.com/writing/architecture-taste/> ~ e:doc-arch-taste-page {| ml:impact "Essay" ; ml:showsSkill :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+:proj-architecture-taste ml:hasRepo :repo-architecture-taste ~ e:repo-arch-taste {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/architecture-taste> ; ml:review ml:Confirmed |} .
+:dec-opposite-test ml:documentedIn <https://www.mlescaille.com/writing/architecture-taste/> ~ e:doc-dec-opposite {| ml:impact "From DESIGN.md to ARCHITECTURE_TASTE.md section" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+:dec-when-to-skip ml:documentedIn <https://www.mlescaille.com/writing/architecture-taste/> ~ e:doc-dec-skip {| ml:impact "Absorbing what works section" ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+
+:proj-a2a-auth-broker ml:documentedIn :story-a2a-auth-broker ~ e:doc-a2a-broker-story {| ml:impact "Architecture write-up and live attack lab" ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+:story-a2a-auth-broker ml:documentedIn <https://www.mlescaille.com/writing/a2a-auth-broker/> ~ e:doc-a2a-broker-page {| ml:impact "Essay" ; ml:showsSkill :sk-writing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+:proj-a2a-auth-broker ml:hasRepo :repo-a2a-auth-broker ~ e:repo-a2a-broker {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/a2a-auth-broker> ; ml:review ml:Confirmed |} .
+:dec-a2a-two-boundaries ml:documentedIn <https://www.mlescaille.com/writing/a2a-auth-broker/> ~ e:doc-dec-a2a-boundaries {| ml:impact "Section 1 and ADR-001" ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+:dec-pqc-seed-secret ml:documentedIn <https://www.mlescaille.com/writing/a2a-auth-broker/> ~ e:doc-dec-pqc-seed {| ml:impact "Section 2 and ADR-003" ; ml:showsSkill :sk-authz ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+:dec-do-linearizable-state ml:documentedIn <https://www.mlescaille.com/writing/a2a-auth-broker/> ~ e:doc-dec-do-state {| ml:impact "Section 3 and ADR-007" ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+
+# ---- Built-with edges (Draft, matching existing built-with convention)
+:proj-tanis ml:builtWith :tool-cloudflare-workers ~ e:tanis-cf-workers {| ml:impact "Edge router and regional vault runtime." ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft |} .
+:proj-tanis ml:builtWith :tool-durable-objects ~ e:tanis-do {| ml:impact "Twelve isolated regional SQLite vaults and the alarm-coalesced directory coordinator." ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft |} .
+:proj-tanis ml:builtWith :tool-bloom-filters ~ e:tanis-bloom {| ml:impact "Local 4-bit Counting Bloom Filters projected to 6 KB edge routing hints that skip 95.5% of regions." ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft |} .
+:proj-tanis ml:builtWith :tool-oxigraph ~ e:tanis-oxigraph {| ml:impact "Compiled to WebAssembly in the browser for roughly 0.6 ms local SPARQL 1.1 queries." ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft |} .
+:proj-tanis ml:builtWith :tool-typescript ~ e:tanis-ts {| ml:impact "Workers runtime and React workbench." ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/tanis> ; ml:review ml:Draft |} .
+:proj-tanis ml:builtWith :tool-react ~ e:tanis-react {| ml:impact "Interactive workbench for fault injection, evacuation, and SPARQL exploration." ; ml:showsSkill :sk-prototyping ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft |} .
+:proj-tanis ml:builtWith :tool-python ~ e:tanis-py {| ml:impact "pyoxigraph verification harness for cross-region recall." ; ml:showsSkill :sk-testing ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Draft |} .
+
+:proj-ask-folio ml:builtWith :tool-oxigraph ~ e:ask-folio-oxigraph {| ml:impact "Runs SPARQL 1.2 over Turtle 1.2 in Node or directly in the browser via WASM." ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/>, <https://github.com/mlescaille/ask-folio> ; ml:review ml:Draft |} .
+:proj-ask-folio ml:builtWith :tool-astro ~ e:ask-folio-astro {| ml:impact "Powers the /ask page on mlescaille.com." ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Draft |} .
+
+:proj-architecture-taste ml:builtWith :tool-python ~ e:arch-taste-py {| ml:impact "Zero-dependency arch_recon.py script that inspects repository topology, file sizes, and git refactor history." ; ml:showsSkill :sk-code-reading ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/architecture-taste/>, <https://github.com/mlescaille/architecture-taste> ; ml:review ml:Draft |} .
+
+:proj-a2a-auth-broker ml:builtWith :tool-cloudflare-workers ~ e:a2a-cf-workers {| ml:impact "Five isolated Worker isolates connected via Service Bindings with zero shared secrets." ; ml:showsSkill :sk-distributed-systems ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-durable-objects ~ e:a2a-do {| ml:impact "SQLite-backed BrokerCoordinatorDO for atomic jti replay guards, cascade revocation, and call budgets." ; ml:showsSkill :sk-distributed-systems, :sk-authz ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-d1 ~ e:a2a-d1 {| ml:impact "Stores declarative graph authorization rules and a linearized SHA-256 audit hash chain." ; ml:showsSkill :sk-authz ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-typescript ~ e:a2a-ts {| ml:impact "Strict TypeScript across six workspaces and hard programmatic graph invariants." ; ml:showsSkill :sk-architecture ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-oauth-act ~ e:a2a-oauth-act {| ml:impact "Per-hop RFC 8693 Token Exchange with acyclic act chains and monotonic scope attenuation." ; ml:showsSkill :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-dpop ~ e:a2a-dpop {| ml:impact "Sender-constrained per-request proofs binding HTTP method, canonical URL, token hash, and single-use jti." ; ml:showsSkill :sk-authz, :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-mldsa65-ed25519 ~ e:a2a-pqc {| ml:impact "Fail-closed hybrid post-quantum signatures hydrated from 164-byte FIPS 204 seed secrets." ; ml:showsSkill :sk-authz ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+:proj-a2a-auth-broker ml:builtWith :tool-authzen ~ e:a2a-authzen {| ml:impact "OpenID AuthZEN 1.0 discovery and decision responses across broker and tool checkpoint." ; ml:showsSkill :sk-authz, :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
