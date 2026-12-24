@@ -191,6 +191,7 @@ export function bootAsk(doc = document) {
       heldRole: 'role', atOrganization: 'worked at', led: 'led', envisioned: 'envisioned',
       owned: 'owned', contributedTo: 'contributed to', ledTo: 'led to', unblocked: 'unblocked',
       documentedIn: 'wrote about', builtWith: 'built with', hasRepo: 'repository', held: 'role',
+      explores: 'explores',
     };
     return labels[kind] || '';
   }

@@ -7,16 +7,16 @@ import { answerQuestion } from '../src/ask/walk.mjs';
 
 const QUESTIONS = [
   ['Show me leadership.', 'skill_evidence', 25],
-  ['What has she built with agents?', 'skill_evidence', 17],
+  ['What has she built with agents?', 'skill_evidence', 29],
   ['How does she handle incidents?', 'skill_evidence', 1],
   ['Where has she worked?', 'roles', 9],
-  ['What has she driven end to end?', 'drove', 24],
-  ['Tell me about Agent License.', 'neighbors', 10],
-  ['What did the authorization eval find?', 'neighbors', 10],
+  ['What has she driven end to end?', 'drove', 28],
+  ['Tell me about Agent License.', 'neighbors', 12],
+  ['What did the authorization eval find?', 'neighbors', 12],
   ['How does she get buy-in for a big change?', 'causes', 5],
   ['What led to Lore?', 'causes', 3],
   ['How does she think about privacy?', 'skill_evidence', 6],
-  ['Does she have distributed-systems experience?', 'skill_evidence', 6],
+  ['Does she have distributed-systems experience?', 'skill_evidence', 18],
   ['How does she interview engineers?', 'skill_evidence', 3],
   ['What tools does she use most?', 'tools', 12],
   ['Has she founded anything?', 'skill_evidence', 6],
@@ -217,13 +217,13 @@ test('the read-only guard rejects updates', () => {
 
 test('the public graph matches the recorded census', async () => {
   const count = async sparql => Number((await runSparql(`${PREFIXES}\n${sparql}`))[0].n);
-  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 1995);
-  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 135);
+  assert.equal(await count('SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }'), 2756);
+  assert.equal(await count('SELECT (COUNT(DISTINCT ?e) AS ?n) WHERE { ?e rdf:reifies ?t }'), 210);
   assert.equal(await count('SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ml:Todo }'), 18);
   assert.equal(await count(`SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE {
-    VALUES ?t { ml:Tool ml:Skill ml:Page ml:Project ml:Decision ml:Story ml:Role schema:Organization schema:Person ml:Repo }
+    VALUES ?t { ml:Tool ml:Skill ml:Interest ml:Page ml:Project ml:Decision ml:Story ml:Role schema:Organization schema:Person ml:Repo }
     ?s a ?t
-  }`), 130);
+  }`), 170);
 });
 
 test('the new leadership questions stay on the closed skill list', async () => {
@@ -266,9 +266,9 @@ test('the new leadership questions stay on the closed skill list', async () => {
   assert.equal(JSON.stringify(acrossAnswer).toLowerCase().includes('platform' + ' service'), false);
 });
 
-test('agent work includes the two admin UIs and the LLM translation', async () => {
+test('agent work includes the two admin UIs, the LLM translation, and December 2026 builds', async () => {
   const answer = await answerQuestion('What has she built with agents?');
-  assert.equal(answer.steps.length, 17);
+  assert.equal(answer.steps.length, 29);
   const titles = [
     'Admin UI for a third-party identifier platform',
     'Admin UI for the identity connections platform',
@@ -282,13 +282,23 @@ test('agent work includes the two admin UIs and the LLM translation', async () =
     assert.deepEqual(cards[0].sources, [], title);
     assert.deepEqual(cards[0].pages, [], title);
   }
+  for (const [title, slug] of [
+    ['A2A Auth Broker', '/writing/a2a-auth-broker/'],
+    ['Architecture Taste', '/writing/architecture-taste/'],
+    ['ask-folio', '/writing/ask-interviewable-resume/'],
+  ]) {
+    const card = answer.cards.find(item => item.title === title);
+    assert.ok(card, title);
+    assert.equal(card.badge, 'confirmed', title);
+    assert.ok(card.pages.includes(slug), title);
+  }
   const blob = JSON.stringify(answer);
   assert.equal(blob.includes('identity graph'), false);
   assert.equal(blob.toLowerCase().includes(['platform', 'service'].join(' ')), false);
   assert.equal(/\/kg\//.test(blob), false);
   const drove = await answerQuestion('What has she driven end to end?');
-  assert.equal(drove.steps.length, 24);
-  for (const title of titles) {
+  assert.equal(drove.steps.length, 28);
+  for (const title of [...titles, 'Tanis', 'ask-folio', 'Architecture Taste', 'A2A Auth Broker']) {
     assert.equal(drove.steps.filter(step => step.to === title).length, 1, title);
   }
 });
@@ -325,4 +335,53 @@ test('what led to Lore names Lore as the target and cites the public sources', a
   assert.ok(sources.some(url => url.includes('/writing/lore-screenshots-as-your-bio/')));
   assert.ok(sources.some(url => url.includes('github.com/mlescaille/lore')));
   assert.equal(sources.some(url => url.includes('/kg/')), false);
+});
+
+test('December 2026 work is routable, cited, and included in 2026 timeline', async () => {
+  const checks = [
+    ['Tell me about Tanis.', 'neighbors', '/writing/tanis/'],
+    ['What led to Tanis?', 'causes', '/writing/tanis/'],
+    ['Tell me about A2A Auth Broker.', 'neighbors', '/writing/a2a-auth-broker/'],
+    ['What led to A2A Auth Broker?', 'causes', '/writing/a2a-auth-broker/'],
+    ['Tell me about Architecture Taste.', 'neighbors', '/writing/architecture-taste/'],
+    ['What led to Architecture Taste?', 'causes', '/writing/architecture-taste/'],
+    ['Tell me about ask-folio.', 'neighbors', '/writing/ask-interviewable-resume/'],
+    ['What led to ask-folio?', 'causes', '/writing/ask-interviewable-resume/'],
+  ];
+  for (const [question, template, slug] of checks) {
+    const answer = await answerQuestion(question);
+    assert.equal(answer.template, template, question);
+    assert.ok(answer.cards.length >= 3, question);
+    const urls = [...answer.steps.flatMap(step => step.pages), ...answer.steps.flatMap(step => step.sources)];
+    assert.ok(urls.some(url => url.includes(slug)), question);
+  }
+
+  const y2026 = await answerQuestion('What was she doing in 2026?');
+  const titles = y2026.cards.map(card => card.title);
+  for (const project of ['Tanis', 'ask-folio', 'Architecture Taste', 'A2A Auth Broker']) {
+    assert.ok(titles.includes(project), project);
+  }
+});
+
+test('interests category returns all seven active questions with cited examples', async () => {
+  const answer = await answerQuestion('What is she exploring?');
+  assert.equal(answer.template, 'skill_evidence');
+  assert.equal(answer.cards.length, 7);
+  assert.ok(answer.cards.every(card => card.badge === 'confirmed'));
+  assert.ok(answer.cards.every(card => card.relations.includes('explores')));
+  assert.ok(answer.cards.every(card => card.detail && (card.pages.length > 0 || card.sources.length > 0)));
+  const expected = [
+    ['How does an agent know what the system should do?', 'Authorization eval for security-audit agents'],
+    ['How does an agent know how the system should evolve?', 'Architecture Taste'],
+    ['How does an agent know what an operation sets in motion?', 'The Team Programming Interface'],
+    ['How does the system know what the agent was entrusted to do?', 'Agent License'],
+    ['How does that authority survive delegation?', 'A2A Auth Broker'],
+    ['Which parts of intelligence can we move out of the runtime?', 'ask-folio'],
+    ['How do we make knowledge accessible without centralizing ownership?', 'Tanis'],
+  ];
+  for (const [question, example] of expected) {
+    const card = answer.cards.find(item => item.title === question);
+    assert.ok(card, question);
+    assert.equal(card.detail, example, question);
+  }
 });

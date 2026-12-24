@@ -7,14 +7,76 @@ const LEADERSHIP = ['sk-technical-leadership', 'sk-alignment', 'sk-community', '
 // build if any of these lacks a real public answer. Free-text routing below
 // can still answer questions that are not chips.
 export const STARTERS = [
+  'What is she focused on lately?',
   'What has she built with agents?',
+  'Show me her distributed systems work.',
   'Show me leadership.',
   'How does she lead across teams?',
   'Has she mentored people?',
-  'What led to Lore?',
 ];
 
 const CATALOG = [
+  {
+    test: q => /\b(interests?|exploring|explorations?|research questions?|curious about|focused on|focusing on|lately)\b/.test(q),
+    template: 'skill_evidence',
+    slots: { skills: ['sk-interests'] },
+    searched: 'interests and active explorations',
+    gaps: ['sk-interests'],
+  },
+  {
+    test: q => /\bteam programming interface\b/.test(q),
+    template: 'neighbors',
+    slots: { node: 'int-what-operation-sets-in-motion' },
+    searched: 'one hop from Team Programming Interface',
+  },
+  {
+    test: q => /\bled to tanis\b/.test(q),
+    template: 'causes',
+    slots: { node: 'proj-tanis' },
+    searched: 'what led to Tanis',
+  },
+  {
+    test: q => /\b(tanis|bloom filters?|cell based)\b/.test(q),
+    template: 'neighbors',
+    slots: { node: 'proj-tanis' },
+    searched: 'one hop from Tanis',
+  },
+  {
+    test: q => /\bled to (a2a|auth broker)\b/.test(q),
+    template: 'causes',
+    slots: { node: 'proj-a2a-auth-broker' },
+    searched: 'what led to A2A Auth Broker',
+  },
+  {
+    test: q => /\b(a2a|auth broker|post quantum|ml ?dsa(?:65)?|dpop)\b/.test(q),
+    template: 'neighbors',
+    slots: { node: 'proj-a2a-auth-broker' },
+    searched: 'one hop from A2A Auth Broker',
+  },
+  {
+    test: q => /\bled to (architecture taste|arch taste)\b/.test(q),
+    template: 'causes',
+    slots: { node: 'proj-architecture-taste' },
+    searched: 'what led to Architecture Taste',
+  },
+  {
+    test: q => /\b(architecture taste|taste gap|opposite test|solar)\b/.test(q),
+    template: 'neighbors',
+    slots: { node: 'proj-architecture-taste' },
+    searched: 'one hop from Architecture Taste',
+  },
+  {
+    test: q => /\bled to (ask folio|interviewable resume)\b/.test(q),
+    template: 'causes',
+    slots: { node: 'proj-ask-folio' },
+    searched: 'what led to ask-folio',
+  },
+  {
+    test: q => /\b(ask folio|interviewable resume|oxigraph|rdf|sparql)\b/.test(q),
+    template: 'neighbors',
+    slots: { node: 'proj-ask-folio' },
+    searched: 'one hop from ask-folio',
+  },
   {
     test: q => /\bagent licen[sc]e\b/.test(q),
     template: 'neighbors',
@@ -126,6 +188,20 @@ const CATALOG = [
     slots: { skills: ['sk-entrepreneurship', 'sk-community'] },
     searched: 'skills: entrepreneurship · community',
     gaps: ['sk-entrepreneurship', 'sk-community'],
+  },
+  {
+    test: q => /\b(cloudflare|durable objects|edge|architecture)\b/.test(q),
+    template: 'skill_evidence',
+    slots: { skills: ['sk-architecture', 'sk-distributed-systems'] },
+    searched: 'skills: architecture · distributed systems',
+    gaps: ['sk-architecture', 'sk-distributed-systems'],
+  },
+  {
+    test: q => /\b(security|authorization)\b/.test(q),
+    template: 'skill_evidence',
+    slots: { skills: ['sk-authz', 'sk-agent-authority'] },
+    searched: 'skills: authorization · agent authority',
+    gaps: ['sk-authz', 'sk-agent-authority'],
   },
 ];
 
