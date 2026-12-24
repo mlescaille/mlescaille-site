@@ -7,6 +7,7 @@ const LEADERSHIP = ['sk-technical-leadership', 'sk-alignment', 'sk-community', '
 // build if any of these lacks a real public answer. Free-text routing below
 // can still answer questions that are not chips.
 export const STARTERS = [
+  'What is she focused on lately?',
   'What has she built with agents?',
   'Show me her distributed systems work.',
   'Show me leadership.',
@@ -16,7 +17,7 @@ export const STARTERS = [
 
 const CATALOG = [
   {
-    test: q => /\b(interests?|exploring|explorations?|research questions?|curious about)\b/.test(q),
+    test: q => /\b(interests?|exploring|explorations?|research questions?|curious about|focused on|focusing on|lately)\b/.test(q),
     template: 'skill_evidence',
     slots: { skills: ['sk-interests'] },
     searched: 'interests and active explorations',
