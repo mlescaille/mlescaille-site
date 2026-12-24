@@ -1202,3 +1202,119 @@
 :proj-a2a-auth-broker ml:builtWith :tool-dpop ~ e:a2a-dpop {| ml:impact "Sender-constrained per-request proofs binding HTTP method, canonical URL, token hash, and single-use jti." ; ml:showsSkill :sk-authz, :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
 :proj-a2a-auth-broker ml:builtWith :tool-mldsa65-ed25519 ~ e:a2a-pqc {| ml:impact "Fail-closed hybrid post-quantum signatures hydrated from 164-byte FIPS 204 seed secrets." ; ml:showsSkill :sk-authz ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
 :proj-a2a-auth-broker ml:builtWith :tool-authzen ~ e:a2a-authzen {| ml:impact "OpenID AuthZEN 1.0 discovery and decision responses across broker and tool checkpoint." ; ml:showsSkill :sk-authz, :sk-agent-authority ; ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Draft |} .
+
+# ======================================================================
+# Interests — active questions Mari has been exploring through her
+# recent projects and essays (added 23 Dec 2026 at Mari's request).
+# ======================================================================
+
+:sk-interests a ml:Skill ; schema:name "Active interests and explorations" ;
+    ml:source <https://www.mlescaille.com/writing/audit-agent-evals/>,
+              <https://www.mlescaille.com/writing/architecture-taste/>,
+              <https://www.mlescaille.com/writing/team-programming-interface/>,
+              <https://github.com/mlescaille/agent-town>,
+              <https://www.mlescaille.com/writing/a2a-auth-broker/>,
+              <https://www.mlescaille.com/writing/ask-interviewable-resume/>,
+              <https://www.mlescaille.com/writing/tanis/> ;
+    ml:review ml:Confirmed .
+
+:int-what-system-should-do a ml:Interest ;
+    schema:name "How does an agent know what the system should do?" ;
+    schema:description "Explored through the authorization eval for security-audit agents: reading code shows what a system does, while an explicit relationship model shows what it should do." ;
+    ml:source <https://www.mlescaille.com/writing/audit-agent-evals/>, <https://github.com/mlescaille/authz-agent-evals> ;
+    ml:review ml:Confirmed .
+
+:int-how-system-should-evolve a ml:Interest ;
+    schema:name "How does an agent know how the system should evolve?" ;
+    schema:description "Explored through Architecture Taste: capturing codebase trade-offs, golden exemplars, legacy quarantine, and when-to-skip-it pattern boundaries upfront." ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/>, <https://github.com/mlescaille/architecture-taste> ;
+    ml:review ml:Confirmed .
+
+:int-what-operation-sets-in-motion a ml:Interest ;
+    schema:name "How does an agent know what an operation sets in motion?" ;
+    schema:description "Explored through The Team Programming Interface: making the cross-team effects, guarantees, limits, and ask-first boundaries of a capability readable to people and agents." ;
+    ml:source <https://www.mlescaille.com/writing/team-programming-interface/> ;
+    ml:review ml:Confirmed .
+
+:int-what-agent-entrusted a ml:Interest ;
+    schema:name "How does the system know what the agent was entrusted to do?" ;
+    schema:description "Explored through Agent License: signed user mandates, scoped agent licenses, per-call justifications, and an external checkpoint outside the agent." ;
+    ml:source <https://github.com/mlescaille/agent-town> ;
+    ml:review ml:Confirmed .
+
+:int-authority-survive-delegation a ml:Interest ;
+    schema:name "How does that authority survive delegation?" ;
+    schema:description "Explored through A2A Auth Broker: per-hop RFC 8693 token exchange, RFC 9449 DPoP, hybrid post-quantum signatures, monotonic scope narrowing, and cascade revocation across trust domains." ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/>, <https://github.com/mlescaille/a2a-auth-broker> ;
+    ml:review ml:Confirmed .
+
+:int-intelligence-out-of-runtime a ml:Interest ;
+    schema:name "Which parts of intelligence can we move out of the runtime?" ;
+    schema:description "Explored through ask-folio: doing extraction and verification at build time into an RDF 1.2 graph so query-time answers run deterministically in Oxigraph with zero LLM calls." ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/>, <https://github.com/mlescaille/ask-folio> ;
+    ml:review ml:Confirmed .
+
+:int-knowledge-without-centralizing a ml:Interest ;
+    schema:name "How do we make knowledge accessible without centralizing ownership?" ;
+    schema:description "Explored through Tanis: twelve sovereign regional vaults on Cloudflare Durable Objects, 6 KB edge Counting Bloom Filters, and local browser Oxigraph WASM queries." ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://github.com/mlescaille/tanis> ;
+    ml:review ml:Confirmed .
+
+# ---- Interest documentation link for essay-backed interest
+:int-what-operation-sets-in-motion ml:documentedIn <https://www.mlescaille.com/writing/team-programming-interface/> ~ e:doc-int-tpi {|
+    ml:impact "Essay defining the Team Programming Interface" ;
+    ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/team-programming-interface/> ;
+    ml:review ml:Confirmed |} .
+
+# ---- Example-to-interest edges (surfaced in /ask interests queries and Graph View)
+:proj-authz-evals ml:explores :int-what-system-should-do ~ e:explores-authz-evals {|
+    ml:impact "Authorization eval for security-audit agents: reading code alone found 52.5% of relationship bugs, while adding a short relationship model of what the system should do lifted detection to 100%." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/audit-agent-evals/>, <https://github.com/mlescaille/authz-agent-evals> ;
+    ml:review ml:Confirmed |} .
+
+:proj-architecture-taste ml:explores :int-how-system-should-evolve ~ e:explores-arch-taste {|
+    ml:impact "Architecture Taste: distills Opposite-Test trade-offs, golden exemplars, legacy quarantine, and when-to-skip-it pattern boundaries into ARCHITECTURE_TASTE.md before an agent opens a PR." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/architecture-taste/>, <https://github.com/mlescaille/architecture-taste> ;
+    ml:review ml:Confirmed |} .
+
+<https://www.mlescaille.com/writing/team-programming-interface/> ml:explores :int-what-operation-sets-in-motion ~ e:explores-tpi {|
+    ml:impact "The Team Programming Interface: declares a team's authority, cross-team effects, guarantees, limits, and ask-first boundaries so agents can see what a call sets in motion beyond the API." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/team-programming-interface/> ;
+    ml:review ml:Confirmed |} .
+
+:proj-agent-license ml:explores :int-what-agent-entrusted ~ e:explores-agent-license {|
+    ml:impact "Agent License: signs user mandates, scoped agent licenses, and per-call justifications checked by an external checkpoint outside the agent." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://github.com/mlescaille/agent-town> ;
+    ml:review ml:Confirmed |} .
+
+:proj-a2a-auth-broker ml:explores :int-authority-survive-delegation ~ e:explores-a2a-broker {|
+    ml:impact "A2A Auth Broker: enforces per-hop RFC 8693 token exchange, RFC 9449 DPoP, hybrid ML-DSA-65 + Ed25519 signatures, monotonic scope narrowing, and Durable Object cascade revocation across trust domains." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/>, <https://github.com/mlescaille/a2a-auth-broker> ;
+    ml:review ml:Confirmed |} .
+
+:proj-ask-folio ml:explores :int-intelligence-out-of-runtime ~ e:explores-ask-folio {|
+    ml:impact "ask-folio: moves graph extraction and starter gating to build time over RDF 1.2 so runtime queries execute deterministically in Oxigraph with zero LLM calls." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/>, <https://github.com/mlescaille/ask-folio> ;
+    ml:review ml:Confirmed |} .
+
+:proj-tanis ml:explores :int-knowledge-without-centralizing ~ e:explores-tanis {|
+    ml:impact "Tanis: keeps data inside twelve sovereign regional Durable Object vaults while 6 KB edge Counting Bloom Filters and browser Oxigraph WASM answer cross-region lookups in milliseconds." ;
+    ml:showsSkill :sk-interests ; ml:confidence 1.0 ;
+    ml:source <https://www.mlescaille.com/writing/tanis/>, <https://github.com/mlescaille/tanis> ;
+    ml:review ml:Confirmed |} .
+
+# ---- Mari-to-interest links for navigating directly from Mari in Graph View
+:mari ml:explores :int-what-system-should-do ~ e:mari-explores-should-do {| ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/audit-agent-evals/> ; ml:review ml:Confirmed |} .
+:mari ml:explores :int-how-system-should-evolve ~ e:mari-explores-evolve {| ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/architecture-taste/> ; ml:review ml:Confirmed |} .
+:mari ml:explores :int-what-operation-sets-in-motion ~ e:mari-explores-motion {| ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/team-programming-interface/> ; ml:review ml:Confirmed |} .
+:mari ml:explores :int-what-agent-entrusted ~ e:mari-explores-entrusted {| ml:confidence 1.0 ; ml:source <https://github.com/mlescaille/agent-town> ; ml:review ml:Confirmed |} .
+:mari ml:explores :int-authority-survive-delegation ~ e:mari-explores-delegation {| ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/a2a-auth-broker/> ; ml:review ml:Confirmed |} .
+:mari ml:explores :int-intelligence-out-of-runtime ~ e:mari-explores-runtime {| ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/ask-interviewable-resume/> ; ml:review ml:Confirmed |} .
+:mari ml:explores :int-knowledge-without-centralizing ~ e:mari-explores-centralizing {| ml:confidence 1.0 ; ml:source <https://www.mlescaille.com/writing/tanis/> ; ml:review ml:Confirmed |} .

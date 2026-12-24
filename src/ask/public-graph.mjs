@@ -13,12 +13,14 @@ const PREDICATES = {
   contributedTo: 'contributed to',
   builtWith: 'built with',
   unblocked: 'unblocked',
+  explores: 'explores',
 };
 
 const TYPE_RANK = [
   ['https://www.mlescaille.com/ns#Page', 'Page', 'Pages'],
   ['https://www.mlescaille.com/ns#Repo', 'Repo', 'Repositories'],
   ['https://www.mlescaille.com/ns#Role', 'Role', 'Roles'],
+  ['https://www.mlescaille.com/ns#Interest', 'Interest', 'Interests'],
   ['https://www.mlescaille.com/ns#Project', 'Project', 'Projects'],
   ['https://www.mlescaille.com/ns#Decision', 'Decision', 'Decisions'],
   ['https://www.mlescaille.com/ns#Story', 'Story', 'Stories'],
@@ -26,7 +28,7 @@ const TYPE_RANK = [
   ['https://schema.org/Organization', 'Org', 'Organizations'],
 ];
 
-const GROUP_ORDER = ['Person', 'Roles', 'Organizations', 'Projects', 'Decisions', 'Stories', 'Repositories', 'Pages'];
+const GROUP_ORDER = ['Person', 'Interests', 'Roles', 'Organizations', 'Projects', 'Decisions', 'Stories', 'Repositories', 'Pages'];
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 

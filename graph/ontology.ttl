@@ -80,6 +80,10 @@ ml:Skill a rdfs:Class ; rdfs:subClassOf schema:DefinedTerm ;
     rdfs:label "Skill" ;
     rdfs:comment "A skill or practice, shown by at least one annotated edge." .
 
+ml:Interest a rdfs:Class ; rdfs:subClassOf schema:DefinedTerm ;
+    rdfs:label "Interest" ;
+    rdfs:comment "A question or theme Mari is actively exploring, linked to the projects and essays that test it." .
+
 ml:Decision a rdfs:Class ; rdfs:subClassOf schema:Thing ;
     rdfs:label "Decision" ;
     rdfs:comment "A design, process or career decision she has written down publicly." .
@@ -145,6 +149,11 @@ ml:documentedIn a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
     rdfs:label "documented-in" ;
     rdfs:comment "Where a visitor can read about this node. Range is a Page, Story or Repo." ;
     rdfs:range [ owl:unionOf ( ml:Page ml:Story ml:Repo ) ] .
+
+ml:explores a rdf:Property, ml:EdgeKind ; rdfs:subPropertyOf ml:relatesTo ;
+    rdfs:label "explores" ;
+    rdfs:comment "Connects a person, project, or essay to a question or interest it explores." ;
+    rdfs:range ml:Interest .
 
 # Structural edges: also reified and cited, but carry no impact or skill.
 ml:StructuralKind a rdfs:Class ; rdfs:label "Structural edge kind" .

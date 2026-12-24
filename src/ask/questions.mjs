@@ -16,6 +16,19 @@ export const STARTERS = [
 
 const CATALOG = [
   {
+    test: q => /\b(interests?|exploring|explorations?|research questions?|curious about)\b/.test(q),
+    template: 'skill_evidence',
+    slots: { skills: ['sk-interests'] },
+    searched: 'interests and active explorations',
+    gaps: ['sk-interests'],
+  },
+  {
+    test: q => /\bteam programming interface\b/.test(q),
+    template: 'neighbors',
+    slots: { node: 'int-what-operation-sets-in-motion' },
+    searched: 'one hop from Team Programming Interface',
+  },
+  {
     test: q => /\bled to tanis\b/.test(q),
     template: 'causes',
     slots: { node: 'proj-tanis' },
