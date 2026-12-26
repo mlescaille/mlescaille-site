@@ -8,9 +8,7 @@ on:
       - 'graph/public.ttl'
       - 'graph/sync-state.json'
   schedule:
-    # Daily check at 7:00 AM Pacific (catches scheduled posts crossing their publish date)
-    - cron: '0 15 * * *'
-    # Weekly sweep Mondays at 9:00 AM Pacific (also scans public GitHub repositories)
+    # Weekly sweep Mondays at 9:00 AM Pacific (catches scheduled posts gone live + public GitHub repos)
     - cron: '0 17 * * 1'
   workflow_dispatch:
     inputs:
