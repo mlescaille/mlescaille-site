@@ -1,6 +1,7 @@
 export const SITE_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Writing', href: '/writing/' },
+  { label: 'Projects', href: '/projects/' },
   { label: 'Poetry', href: '/poetry/' },
   { label: 'Speaking & Media', href: '/speaking/' },
   { label: 'About', href: '/about/' },

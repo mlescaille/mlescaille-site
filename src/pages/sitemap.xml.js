@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { loadPublishedStories } from '../ask/corpus.mjs';
 import { isPublished } from '../content.config';
 
-const STATIC_PATHS = ['', 'writing/', 'poetry/', 'speaking/', 'about/', 'ask/', 'lore/', 'llms.txt', 'content-index.json'];
+const STATIC_PATHS = ['', 'writing/', 'projects/', 'poetry/', 'speaking/', 'about/', 'ask/', 'lore/', 'llms.txt', 'content-index.json'];
 const storyRoot = fileURLToPath(new URL('../..', import.meta.url));
 
 export async function GET(context) {
