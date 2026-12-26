@@ -43,7 +43,7 @@
     "name": "Agent License",
     "year": 2026,
     "tag": "authorization",
-    "note": "Prototype for signed agent-to-tool mandates verified outside the agent by an external Cedar checkpoint, OpenID AuthZEN, and an append-only Merkle log.",
+    "note": "Prototype for signed agent-to-tool licenses verified outside the agent by an external Cedar checkpoint, OpenID AuthZEN, and an append-only Merkle log.",
     "live": "https://agent-license-seven.vercel.app",
     "repo": "https://github.com/mlescaille/agent-town"
   },
