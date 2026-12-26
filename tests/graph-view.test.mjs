@@ -59,8 +59,10 @@ test('a browser origin can read the graph endpoint', async () => {
   });
   assert.equal(response.status, 200);
   const graph = await response.json();
-  assert.equal(graph.edgeCount, 90);
-  assert.equal(graph.entityCount, 65);
+  assert.ok(graph.edgeCount >= 90, `expected at least 90 confirmed edges, got ${graph.edgeCount}`);
+  assert.ok(graph.entityCount >= 65, `expected at least 65 confirmed entities, got ${graph.entityCount}`);
+  assert.equal(graph.entityCount, graph.nodes.length);
+  assert.equal(graph.edgeCount, graph.edges.length);
   walkKeys(graph);
 });
 

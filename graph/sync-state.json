@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "filters": {
+    "includeKinds": [
+      "essay",
+      "explorable"
+    ],
+    "includeShelves": [
+      "systems"
+    ],
+    "excludeRepos": [
+      "mlescaille/systematic",
+      "mlescaille/visualpoetry",
+      "mlescaille/bounce",
+      "mlescaille/nextjs-netlify-blog-template",
+      "mlescaille/jekyll-netlify-cms"
+    ]
+  },
+  "sources": {
+    "https://www.mlescaille.com/writing/a2a-auth-broker/": {
+      "type": "page",
+      "file": "src/content/work/a2a-auth-broker.md",
+      "sha256": "f5111c672a40e773a1da4fd36a4278d2f0eef37171c76c55615157209fda5874",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/abriendo-caminos/": {
+      "type": "page",
+      "file": "src/content/work/abriendo-caminos.md",
+      "sha256": "d63ecdd942325f5946fa15d9498dc3b189d8aa4bc4b8325fa7d4564b27583887",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/ai-in-interviews/": {
+      "type": "page",
+      "file": "src/content/work/ai-in-interviews.md",
+      "sha256": "66215105fcd2bfbfc4acbc149f434c1dc4fa9b5e2e8b0cf4e57123239cbeacb5",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/architecture-taste/": {
+      "type": "page",
+      "file": "src/content/work/architecture-taste.md",
+      "sha256": "1298d8638ec8b347ebbf388978e5c7ae4dad1d7bdcb40a61c6049f6cf5279b31",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/ask-interviewable-resume/": {
+      "type": "page",
+      "file": "src/content/work/ask-interviewable-resume.md",
+      "sha256": "08af22830c30b1ad60b6748afd396e81cdcac06bae06cd3d1a048ee0a1d0578e",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/audit-agent-evals/": {
+      "type": "page",
+      "file": "src/content/work/audit-agent-evals.md",
+      "sha256": "e8c627e88b71e5874dd930c3aaa1f60b20558276df500eca5fde0f0a25ba2f94",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/bounce-coming-back-to-code-after-interruptions/": {
+      "type": "page",
+      "file": "src/content/work/bounce-coming-back-to-code-after-interruptions.md",
+      "status": "ignored",
+      "reason": "pre-ledger-archive",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/chop-wood-carry-water/": {
+      "type": "page",
+      "file": "src/content/work/chop-wood-carry-water.md",
+      "sha256": "f7a1f2f5a79f131e0576fb8e373fa9c9eec3bab8e27639b5ec1122dea68f79b4",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/debugging-map-territory/": {
+      "type": "page",
+      "file": "src/content/work/debugging-map-territory.md",
+      "sha256": "302934fdb95a3ecca82a0801a07248e8a65494c6d44e5d7cdb111944fa1e0881",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/emotional-guidance-in-engineering-onboarding/": {
+      "type": "page",
+      "file": "src/content/work/emotional-guidance-in-engineering-onboarding.md",
+      "sha256": "14c5d9641c72b1cdc80a7ee91884c8333e6018e085d824cd28169c90e62a6478",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/introducing-codems/": {
+      "type": "page",
+      "file": "src/content/work/introducing-codems.md",
+      "sha256": "837878a8f918b266edd20943fa6e5516e9354b426d9431fbbe71ea5283f37079",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/lore-screenshots-as-your-bio/": {
+      "type": "page",
+      "file": "src/content/work/lore-screenshots-as-your-bio.md",
+      "sha256": "9dcc8dfd92b41d87258e86137d7796fe1479990436e9ca6d94456778927ce6d2",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/navigating-large-codebases/": {
+      "type": "page",
+      "file": "src/content/work/navigating-large-codebases.md",
+      "sha256": "1dcc39ebab64dfb63b6f4326b8866a7bf4cfb04871df2b9777872960ecedeac0",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/pacelc-beyond-cap/": {
+      "type": "page",
+      "file": "src/content/work/pacelc-beyond-cap.md",
+      "sha256": "7be25ffb5ea1e4bdb3ab5786e3c9e6f4854c5497cb6124d94f816da4420ba714",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/structure-adds-scalability/": {
+      "type": "page",
+      "file": "src/content/work/structure-adds-scalability.md",
+      "sha256": "1e750459fa672541ec500981f7134558151e4a00cd22546e6fc2b5160d8d02ad",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/tanis/": {
+      "type": "page",
+      "file": "src/content/work/tanis.md",
+      "sha256": "3b7cccfd3366b665752dcae6254400cf20497aaf424860573cd4de24c0c21059",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/team-programming-interface/": {
+      "type": "page",
+      "file": "src/content/work/team-programming-interface.md",
+      "sha256": "42b6b171e61dab762cd4fb7d43d2bb5d8c20e373d1395ae2e07f25340c661f73",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/testing-with-grails/": {
+      "type": "page",
+      "file": "src/content/work/testing-with-grails.md",
+      "sha256": "3af40756224f39c0e885e0a11ed41c944d114044cc91af120dd5419db0d5cc51",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/the-pipe-pattern-to-the-rescue/": {
+      "type": "page",
+      "file": "src/content/work/the-pipe-pattern-to-the-rescue.md",
+      "status": "ignored",
+      "reason": "pre-ledger-archive",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/weight-space-programming/": {
+      "type": "page",
+      "file": "src/content/work/weight-space-programming.md",
+      "status": "ignored",
+      "reason": "pre-ledger-archive",
+      "lastSyncedAt": "2026-12-26"
+    },
+    "https://www.mlescaille.com/writing/what-is-code-archeology/": {
+      "type": "page",
+      "file": "src/content/work/what-is-code-archeology.md",
+      "sha256": "f6ce6aad7838c4b2d7b7cb002d988cbd0a4e3787cf34d7624b66006555306b82",
+      "status": "indexed",
+      "lastSyncedAt": "2026-12-26"
+    }
+  }
+}
