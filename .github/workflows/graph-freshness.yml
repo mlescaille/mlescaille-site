@@ -1,0 +1,43 @@
+name: Check /ask graph freshness
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/work/**'
+      - 'graph/public.ttl'
+      - 'graph/sync-state.json'
+  schedule:
+    # Weekly sweep Mondays at 9:00 AM Pacific (catches scheduled posts gone live + public GitHub repos)
+    - cron: '0 17 * * 1'
+  workflow_dispatch:
+    inputs:
+      check_repos:
+        description: 'Also scan public GitHub repositories under mlescaille'
+        type: boolean
+        default: true
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Verify graph invariants and starter gate
+        run: |
+          node --test tests/graph-view.test.mjs
+          node scripts/check-starters.mjs
+      - name: Check for new or edited content against graph/sync-state.json
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 17 * * 1" ] || [ "${{ github.event.inputs.check_repos }}" = "true" ]; then
+            node scripts/check-graph-freshness.mjs --github-user mlescaille --notify
+          else
+            node scripts/check-graph-freshness.mjs --notify
+          fi

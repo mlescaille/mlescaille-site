@@ -9,8 +9,10 @@
     "dev": "astro dev",
     "build": "node --test tests/graph-view.test.mjs && node scripts/check-starters.mjs && node scripts/build-lore.mjs && astro build && node scripts/vercel-lore-routes.mjs",
     "preview": "astro preview",
-    "test": "node --test tests/paper-walk.test.mjs tests/starters.test.mjs tests/ask-client.test.mjs tests/ask-menu.test.mjs tests/subscribe.test.mjs",
-    "check:agent-ready": "node scripts/check-agent-ready.mjs"
+    "test": "node --test tests/paper-walk.test.mjs tests/starters.test.mjs tests/ask-client.test.mjs tests/ask-menu.test.mjs tests/subscribe.test.mjs tests/freshness.test.mjs",
+    "check:agent-ready": "node scripts/check-agent-ready.mjs",
+    "check:freshness": "node scripts/check-graph-freshness.mjs",
+    "sync:ledger": "node scripts/check-graph-freshness.mjs --init-ledger"
   },
   "dependencies": {
     "@astrojs/vercel": "^9.0.5",
