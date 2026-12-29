@@ -53,6 +53,7 @@
     "year": 2026,
     "tag": "evals",
     "note": "Evaluation harness testing whether security-audit agents catch broken object-level authorization and account-relationship bugs across three conditions.",
+    "live": "https://authz-evals.thebes-labs.workers.dev",
     "essay": "/writing/audit-agent-evals/",
     "repo": "https://github.com/mlescaille/authz-agent-evals"
   },
