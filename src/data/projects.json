@@ -52,7 +52,7 @@
     "name": "authz-agent-evals",
     "year": 2026,
     "tag": "evals",
-    "note": "Evaluation harness testing whether security-audit agents catch broken object-level authorization and account-relationship bugs across three conditions.",
+    "note": "Exploit-verified UK AISI Inspect benchmark and technical report testing whether security-audit agents catch account-relationship bugs and stay inside scoped credentials.",
     "live": "https://authz-evals.thebes-labs.workers.dev",
     "essay": "/writing/audit-agent-evals/",
     "repo": "https://github.com/mlescaille/authz-agent-evals"

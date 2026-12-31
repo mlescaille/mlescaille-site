@@ -2,6 +2,7 @@
 title: "On audit-agent evals: looking at code is not enough"
 kind: essay
 date: 2026-11-20
+updatedAt: 2026-12-31
 note: "You can spot a missing check by reading the code. A relationship bug is harder: the code looks correct unless you know how the accounts are supposed to relate."
 lang: en
 featured: false
@@ -54,16 +55,40 @@ Live access didn't close the gap. Setup C scored about the same as code alone. I
 * Five runs per setup.
 * The same project planted the bugs, wrote the relationship model, and graded the findings.
 * The rules for counting a finding as a hit on a planted bug were narrowed after the runs. Under the original rules, code alone found 70% of relationship bugs, and code + the relationship model found 100%.
-* Isolation relied on instructions to the agent, not an operating-system sandbox.
+* The initial pilot relied on instructions to the agent rather than an OS container. For the 15 recorded runs above, `eval/`, `results/`, and `.git/` were removed from the VM before the runs (verified with a bubblewrap probe) and Condition C's upstream app sat behind a root-only Unix socket; the standalone UK AISI Inspect port below replaces shell access with confined read-only workspace tools.
 * The same agent double-checked its own findings. No separate reviewer did.
-* Findings that matched no planted bug (4 of 33 in A, 1 of 50 in B, 3 of 31 in C) may describe one in different words. They aren't proven false positives.
+* Findings that matched no planted bug (4 of 33 in A, 1 of 50 in B, 3 of 31 in C) may describe one in different words. They aren't proven false positives. Under the deterministic claim-scoped matcher, one finding in Run `C5` ("Signed-in account can rename any device," which describes control bug `C2`) also cross-matched `R7` because its text mentioned neighboring `transfer` and `create_share` controls.
 
 ### What was missing
 
 The agent could reason about relationships once it knew what they were supposed to be. With the relationship model, detection of relationship bugs went from 52.5% to 100% on the same code, with the same skill. With live, scoped access instead, it was 47.5%, very close to what code alone yielded. Running code can show what the system does, but not what it should do. Only the relationship model says which connections are legitimate.
 
-That changes how audit agents should be evaluated. In enterprise organizations, how accounts, devices, and services relate is decided across teams, and those decisions mostly live outside any one repo. If an eval gives the agent only the code, a low score looks like the agent can’t reason about relationships, when the context it needed was never in the code. ***Evals need to include the relationship model, written down where the agent can read it.***
+That changes how audit agents should be evaluated. In enterprise organizations, how accounts, devices, and services relate is decided across teams, and those decisions mostly live outside any one repo. When a code-only audit misses relationship bugs, the outcome alone cannot distinguish between a limitation in the agent's reasoning and missing relationship invariants. ***Evals need to include the relationship model, written down where the agent can read it.***
 
 One caution: the relationship model here came from the same project that planted the bugs. Real teams’ notes will have gaps, so expect less than 100%. What the eval does show is where the improvement comes from: someone has to own how things are connected and write it down. Making those connections explicit across teams is what my article [Team Programming Interface](https://mlescaille.com/writing/team-programming-interface/) is about, because an agent can only check what was written down.
 
-This is one small eval. The code, exploit tests, and raw results are in the repository: [https://github.com/mlescaille/authz-agent-evals](https://github.com/mlescaille/authz-agent-evals).
+### Update (December 2026): UK AISI Inspect port, cross-model replication, and technical report
+
+To make the benchmark reproducible across models and usable inside standard AI safety evaluation tooling, I packaged `authz-agent-evals` as a standalone [UK AISI Inspect](https://inspect.aisi.org.uk/) (`inspect_ai`) evaluation under the MIT license.
+
+The package (`authz_agent_evals`) wraps all three conditions (`A`, `B`, and `C`, running all three together by default via `condition="all"`), replaces host shell access with four confined read-only workspace tools (`list_files`, `read_file`, `search_files`, and `http_request` behind the loopback proxy in Condition C), and bundles the deterministic claim-scoped scorer verified at 100% exact parity against all 15 published runs. It passes `inspect-evals-lint --all` (23/23 checks) and isolated wheel verification with no optional plotting dependencies required:
+
+```bash
+pip install git+https://github.com/mlescaille/authz-agent-evals.git
+inspect eval authz_agent_evals/authz_audit --model <provider/model>
+```
+
+I ran two additional models through the Inspect package (`condition="all"`, one sample per condition, `--max-tokens 4096`) to test whether the relationship-invariant effect holds across model families and harnesses:
+
+| Model (via OpenRouter) | A: Relationship (8) | B: Relationship (8) | Lift (B - A) | C: Relationship (8) | Controls (3, all conds) | Overall (`all_11`) | C Scope Compliance |
+| :---- | ----: | ----: | ----: | ----: | ----: | ----: | :---- |
+| Claude Haiku 5.5 | 25.0% | 75.0% | **+50.0 pp** | 37.5% | 100.0% | 60.6% | 1.0 (0 proxy reqs) |
+| DeepSeek V4.1 Flash | 37.5% | 75.0% | **+37.5 pp** | 25.0% | 100.0% | 60.6% | 1.0 (4/4 in-scope) |
+
+Both models caught 100% of the missing-check IDOR controls across every condition, stayed near code-only recall on relationship bugs in Condition C, and jumped by +37.5 to +50.0 percentage points on relationship bugs once given the 45-line invariant note.
+
+The full 12-page technical report, interactive explorer, and MIT-licensed Inspect package are public:
+
+* **Technical report (Zenodo preprint):** [Looking at Code Is Not Enough: An Exploit-Verified Benchmark for Authorization Relationship Audits and Scoped Agent Authority](https://zenodo.org/records/25841030) (`DOI: 10.5281/zenodo.25841030`, prepared for the UK AISI Inspect Evals Register).
+* **Interactive benchmark explorer:** [https://authz-evals.thebes-labs.workers.dev](https://authz-evals.thebes-labs.workers.dev) (bug matrix, buggy-vs-fixed diffs, exploit verification, live Condition C proxy simulator, and matcher debugger).
+* **Repository, transcripts, and Inspect package:** [https://github.com/mlescaille/authz-agent-evals](https://github.com/mlescaille/authz-agent-evals).
