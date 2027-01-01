@@ -3,8 +3,8 @@
     "slug": "voicefirst-labs",
     "name": "VoiceFirst Labs",
     "year": 2027,
-    "tag": "agent ops",
-    "note": "Agent-operated publication lab running VoiceFirst Weekly on Cloudflare Workers across web, studio podcast audio, and a public /mcp server, with one-click founder sign-off.",
+    "tag": "agent studio",
+    "note": "Agent-operated media studio running VoiceFirst Weekly with eight specialized AI agents for daily Voice AI research, drafting, live link and fact checks, studio podcast audio, web dispatches, and a public /mcp server. Every issue waits for founder approval until switched to hands-off publishing, with the underlying engine being packaged as a BYO-model CLI.",
     "live": "https://voicefirstlabs.com"
   },
   {
