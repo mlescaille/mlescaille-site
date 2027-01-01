@@ -1,5 +1,13 @@
 [
   {
+    "slug": "voicefirst-labs",
+    "name": "VoiceFirst Labs",
+    "year": 2027,
+    "tag": "agent ops",
+    "note": "Agent-operated publication lab running VoiceFirst Weekly on Cloudflare Workers across web, studio podcast audio, and a public /mcp server, with one-click founder sign-off.",
+    "live": "https://voicefirstlabs.com"
+  },
+  {
     "slug": "a2a-auth-broker",
     "name": "a2a-auth-broker",
     "year": 2026,
